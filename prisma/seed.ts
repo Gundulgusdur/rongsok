@@ -115,19 +115,31 @@ async function main() {
       });
     }
 
-    // Varian FLAKES untuk stok jadi WH-FG (kecuali residu)
+    // Varian FLAKES untuk stok jadi WH-FG (kecuali residu) + harga jualnya
     if (cat.polymer !== "RESIDU") {
       const flakesName = `${cat.name} (Flakes)`;
-      const flakesExists = await db.orm.public.PlasticCategory
+      let flakes = await db.orm.public.PlasticCategory
         .where({ name: flakesName })
         .first();
-      if (!flakesExists) {
-        await db.orm.public.PlasticCategory.create({
+      if (!flakes) {
+        flakes = await db.orm.public.PlasticCategory.create({
           polymerCode: cat.polymer,
           color: cat.color,
           stage: "FLAKES",
           name: flakesName,
           sortOrder: sortOrder++,
+        });
+      }
+      const flakePriceCount = await db.orm.public.PriceHistory
+        .where({ categoryId: flakes.id })
+        .aggregate((a) => ({ n: a.count() }));
+      if (flakePriceCount.n === 0) {
+        await db.orm.public.PriceHistory.create({
+          categoryId: flakes.id,
+          buyPricePerKg: String(cat.buy),
+          sellPricePerKg: String(cat.sell + 1500),
+          createdById: admin.id,
+          note: "Harga seed flakes (placeholder — jual +1500 dari bahan)",
         });
       }
     }

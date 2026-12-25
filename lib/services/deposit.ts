@@ -3,6 +3,7 @@ import { db } from "@/prisma/db";
 import { nextTrxNoInTx } from "@/lib/trx-no";
 import { recordAudit } from "@/lib/audit";
 import { formatIDR } from "@/lib/format";
+import { ensureInventoryItem, addMovement, WAREHOUSES } from "./inventory";
 
 export type DepositItemInput = {
   categoryId: string;
@@ -125,6 +126,15 @@ export async function createDeposit(params: {
         conditionNote: i.conditionNote,
         subtotal: i.subtotal,
       });
+      // Mutasi stok: bahan masuk WH-SORT per kategori (FR-E1)
+      const stockItem = await ensureInventoryItem(
+        { warehouseCode: WAREHOUSES.SORT, categoryId: i.categoryId },
+        tx,
+      );
+      await addMovement(
+        { itemId: stockItem.id, refType: "DEPOSIT", refId: deposit.id, quantity: Number(i.weightKg), userId: params.adminId },
+        tx,
+      );
     }
 
     const balanceAfter = round2(Number(profile.balance) + totalAmount);
@@ -223,6 +233,29 @@ export async function reverseDeposit(params: {
       reversedOfId: original.id,
       reversalReason: params.reason.trim(),
     });
+    // Stok item asli dibalik (WH-SORT −)
+    const origItems = await tx.orm.public.DepositItem
+      .where({ transactionId: original.id })
+      .all();
+    for (const oi of origItems) {
+      const stockItem = await ensureInventoryItem(
+        { warehouseCode: WAREHOUSES.SORT, categoryId: oi.categoryId },
+        tx,
+      );
+      await addMovement(
+        {
+          itemId: stockItem.id,
+          refType: "ADJUSTMENT",
+          refId: original.id,
+          quantity: -Number(oi.weightKg),
+          note: `Pembatalan ${original.trxNo}`,
+          userId: params.adminId,
+        },
+        tx,
+      );
+    }
+
+    // Item transaksi koreksi + stok +
     for (const i of computed) {
       await tx.orm.public.DepositItem.create({
         transactionId: corrected.id,
@@ -233,6 +266,14 @@ export async function reverseDeposit(params: {
         conditionNote: i.conditionNote,
         subtotal: i.subtotal,
       });
+      const stockItem = await ensureInventoryItem(
+        { warehouseCode: WAREHOUSES.SORT, categoryId: i.categoryId },
+        tx,
+      );
+      await addMovement(
+        { itemId: stockItem.id, refType: "DEPOSIT", refId: corrected.id, quantity: Number(i.weightKg), userId: params.adminId },
+        tx,
+      );
     }
 
     const balanceAfter = round2(afterReversal + totalAmount);

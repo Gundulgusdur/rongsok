@@ -106,6 +106,15 @@ export default async function PortalHomePage() {
             Ajukan pencairan tunai / transfer
           </span>
         </Link>
+        <Link
+          href="/portal/jemput"
+          className="col-span-2 rounded-2xl border border-neutral-200 bg-white p-4 text-sm font-medium hover:border-emerald-300"
+        >
+          🛵 Penjemputan
+          <span className="mt-1 block text-[11px] font-normal text-neutral-400">
+            Sampah menumpuk? Minta admin menjemput ke rumahmu
+          </span>
+        </Link>
       </div>
     </div>
   );

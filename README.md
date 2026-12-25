@@ -160,6 +160,6 @@ Contoh: `await db.orm.public.User.where({ phone }).first()`.
 ## Roadmap
 
 - **Fase 0 (selesai):** fondasi — auth, RBAC, layout shell, contract Prisma lengkap (28 model), audit helper, seed, siap deploy Vercel+Neon.
-- **Fase 1:** Master data & harga, setoran multi-item + struk, ledger saldo, penarikan, portal nasabah penuh.
-- **Fase 2:** Produksi (batch/rendemen/no-mix), gudang 4-tahap + opname, penjualan offtaker + ekspedisi/kg, Laba/Rugi, dashboard analitik, ekspor.
-- **Fase 3:** Aset mesin & garansi, checklist onboarding, notifikasi WhatsApp, PWA offline sync, gamifikasi, multi-cabang.
+- **Fase 1 (selesai):** MVP Hulu — Master Data & Harga (effective date), Setoran multi-item + struk thermal + koreksi reversal, Ledger saldo immutable, Penarikan + upload bukti, Manajemen Nasabah, Portal Nasabah penuh. `npm run smoke:fase1` lulus.
+- **Fase 2 (selesai):** Hilir lengkap — Gudang 4-tahap (intake, sortasi + residu, mutasi, opname, low stock alert), Produksi (batch, no-mix rule, rendemen otomatis, consumables/energi → CashExpense, monitor kapasitas mesin), Penjualan (offtaker + QC + zona gratis, surat jalan + validasi kapasitas armada, ekspedisi/kg, rekonsiliasi + faktur + pembayaran), Keuangan (kas vs dana titipan + warning, L/R per jenis & warna, margin/kg, pengeluaran), Dashboard FR-H3 (target vs realisasi, chart 30 hari, top jenis), Penjemputan, Ekspor .xlsx/.pdf, Audit Log. `npm run smoke:fase2` lulus.
+- **Fase 3:** Aset mesin & garansi (jadwal servis, tiket vendor), checklist onboarding 60 hari, notifikasi WhatsApp, PWA offline sync, gamifikasi/dampak lingkungan, multi-cabang, integrasi timbangan IoT.

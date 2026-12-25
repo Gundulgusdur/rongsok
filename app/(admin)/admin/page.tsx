@@ -1,99 +1,205 @@
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
-import { formatKg, formatNumber } from "@/lib/format";
+import { getPnl, getCashPosition, getCollectionSeries } from "@/lib/services/finance";
+import { getWarehouseOverview } from "@/lib/services/inventory";
+import { formatKg, formatIDR, dateKeyWIB } from "@/lib/format";
+import { Card, Badge } from "@/components/ui";
+import { DailyWeightChart } from "@/components/charts/daily-weight-chart";
+import Link from "next/link";
 
-type Stats = {
-  nasabahAktif: number;
-  totalSetoran: number;
-  totalBeratKg: number;
-};
+export const metadata = { title: "Dashboard" };
 
-async function getStats(): Promise<Stats | null> {
-  try {
-    const [nasabah, setoran, berat] = await Promise.all([
-      db.orm.public.User
-        .where((u) =>
-          and(u.role.eq("NASABAH"), u.status.eq("ACTIVE"), u.deletedAt.isNull()),
-        )
-        .aggregate((a) => ({ n: a.count() })),
-      db.orm.public.DepositTransaction
-        .where((t) => t.deletedAt.isNull())
-        .aggregate((a) => ({ n: a.count() })),
-      db.orm.public.DepositTransaction
-        .where((t) => t.deletedAt.isNull())
-        .aggregate((a) => ({ total: a.sum("totalWeightKg") })),
-    ]);
-    return {
-      nasabahAktif: nasabah.n,
-      totalSetoran: setoran.n,
-      totalBeratKg: Number(berat.total ?? 0),
-    };
-  } catch {
-    return null; // DB belum di-init / belum jalan
-  }
-}
+const TARGET_KG_PER_WEEK = 2000; // tolok ukur bisnis: 2 ton/minggu (pemula)
 
-function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function StatCard({
+  label,
+  value,
+  hint,
+  tone = "default",
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+  tone?: "default" | "warn" | "good";
+}) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-4">
+    <div
+      className={`rounded-2xl border p-4 ${
+        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-emerald-200 bg-emerald-50" : "border-neutral-200 bg-white"
+      }`}
+    >
       <p className="text-xs font-medium text-neutral-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-neutral-900">{value}</p>
+      <p className={`mt-1 text-2xl font-semibold ${tone === "warn" ? "text-amber-800" : "text-neutral-900"}`}>
+        {value}
+      </p>
       {hint ? <p className="mt-1 text-[11px] text-neutral-400">{hint}</p> : null}
     </div>
   );
 }
 
-export default async function AdminDashboardPage() {
+export default async function AdminDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string }>;
+}) {
   const user = await requireAdmin();
-  const stats = await getStats();
+  const sp = await searchParams;
+  const period = sp.period === "week" ? "week" : "month";
+
+  const now = new Date();
+  let from: Date;
+  if (period === "week") {
+    from = new Date(now);
+    from.setDate(from.getDate() - 6);
+    from.setHours(0, 0, 0, 0);
+  } else {
+    from = new Date(now.getFullYear(), now.getMonth(), 1);
+  }
+  const to = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+
+  // Senin minggu ini (untuk target vs realisasi produksi)
+  const monday = new Date(now);
+  const dow = (monday.getDay() + 6) % 7;
+  monday.setDate(monday.getDate() - dow);
+  monday.setHours(0, 0, 0, 0);
+
+  // Chart: 30 hari terakhir
+  const chartFrom = new Date(now);
+  chartFrom.setDate(chartFrom.getDate() - 29);
+  chartFrom.setHours(0, 0, 0, 0);
+
+  const [pnl, series, cash, overview, weekBatches] = await Promise.all([
+    getPnl({ from, to }),
+    getCollectionSeries(chartFrom, to),
+    getCashPosition(),
+    getWarehouseOverview(),
+    db.orm.public.ProductionBatch
+      .where((b) => and(b.endedAt.isNotNull(), b.startedAt.gte(monday)))
+      .all(),
+  ]);
+
+  const weekOutputKg = weekBatches.reduce((s, b) => s + Number(b.outputWeightKg), 0);
+  const targetPct = Math.min(100, Math.round((weekOutputKg / TARGET_KG_PER_WEEK) * 100));
+  const fgStock = overview.perWarehouse.find((w) => w.code === "WH-FG");
+
+  const periodLabel = period === "week" ? "7 hari terakhir" : "bulan ini";
+  const chartData = Array.from({ length: 30 }, (_, i) => {
+    const d = new Date(chartFrom);
+    d.setDate(d.getDate() + i);
+    const key = dateKeyWIB(d);
+    return { day: key, kg: series.dayMap.find((x) => x.day === key)?.kg ?? 0 };
+  });
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-semibold">Dashboard Admin</h1>
-        <p className="mt-0.5 text-sm text-neutral-500">
-          Halo, {user.name} — ringkasan operasional bank sampah.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard
-          label="Nasabah Aktif"
-          value={stats ? formatNumber(stats.nasabahAktif) : "—"}
-          hint="Penabung sampah terdaftar"
-        />
-        <StatCard
-          label="Total Struk Setoran"
-          value={stats ? formatNumber(stats.totalSetoran) : "—"}
-          hint="Transaksi setor tervalidasi"
-        />
-        <StatCard
-          label="Total Berat Terkumpul"
-          value={stats ? formatKg(stats.totalBeratKg) : "—"}
-          hint="Semua jenis & warna plastik"
-        />
-      </div>
-
-      {stats === null ? (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-          Database belum siap. Jalankan{" "}
-          <code className="rounded bg-white px-1.5 py-0.5 text-xs">npm run db:init</code>{" "}
-          lalu{" "}
-          <code className="rounded bg-white px-1.5 py-0.5 text-xs">npm run db:seed</code>{" "}
-          setelah PostgreSQL tersedia (lihat README).
-        </div>
-      ) : (
-        <div className="rounded-2xl border border-neutral-200 bg-white p-4">
-          <h2 className="text-sm font-semibold">Modul tersedia</h2>
-          <p className="mt-1 text-xs text-neutral-500">
-            Fase 0 (fondasi) selesai: auth Admin/Nasabah, RBAC via proxy, audit-log helper,
-            generator nomor transaksi, dan seed master data. Modul Setoran, Master Data,
-            Penarikan, Produksi, Gudang, Penjualan, Keuangan, Laporan, dan Mesin dibangun
-            pada Fase 1–3 sesuai roadmap.
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold">Dashboard Admin</h1>
+          <p className="mt-0.5 text-sm text-neutral-500">
+            Halo, {user.name} — ringkasan {periodLabel}.
           </p>
         </div>
-      )}
+        <div className="flex gap-1.5">
+          <Link
+            href="/admin?period=week"
+            className={`rounded-full px-3 py-1.5 text-xs font-medium ${period === "week" ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-600"}`}
+          >
+            7 Hari
+          </Link>
+          <Link
+            href="/admin?period=month"
+            className={`rounded-full px-3 py-1.5 text-xs font-medium ${period === "month" ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-600"}`}
+          >
+            Bulan Ini
+          </Link>
+        </div>
+      </div>
+
+      {/* FR-H3: kartu ringkasan */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard
+          label={`Berat Terkumpul (${periodLabel})`}
+          value={formatKg(pnl.collectedWeightKg)}
+          hint={`${pnl.depositCount} struk setoran`}
+        />
+        <StatCard
+          label="Produksi & Rendemen"
+          value={pnl.production.outputKg > 0 ? formatKg(pnl.production.outputKg) : "0 kg"}
+          hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` · rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
+        />
+        <StatCard
+          label="Stok Siap Kirim (WH-FG)"
+          value={formatKg(fgStock?.totalKg ?? 0)}
+          hint="Cacahan (flakes) per jenis & warna"
+        />
+        <StatCard
+          label="Kas Bebas Operasional"
+          value={formatIDR(cash.cash)}
+          tone={cash.warning ? "warn" : "default"}
+          hint={cash.warning ? "⚠ Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
+        />
+        <StatCard
+          label="Margin / kg"
+          value={pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)}
+          tone={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "good" : "default"}
+          hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "≥ tolok ukur Rp1.000/kg ✓" : "Tolok ukur: min ± Rp1.000/kg"}
+        />
+        <div className="rounded-2xl border border-neutral-200 bg-white p-4">
+          <p className="text-xs font-medium text-neutral-500">Target vs Realisasi Produksi (minggu ini)</p>
+          <p className="mt-1 text-2xl font-semibold">
+            {formatKg(weekOutputKg)} <span className="text-sm font-normal text-neutral-400">/ {formatKg(TARGET_KG_PER_WEEK)}</span>
+          </p>
+          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-neutral-100">
+            <div
+              className={`h-full rounded-full ${targetPct >= 100 ? "bg-emerald-500" : targetPct >= 50 ? "bg-amber-400" : "bg-neutral-300"}`}
+              style={{ width: `${targetPct}%` }}
+            />
+          </div>
+          <p className="mt-1 text-[11px] text-neutral-400">{targetPct}% dari target 2 ton/minggu</p>
+        </div>
+      </div>
+
+      {/* Chart tren setoran 30 hari */}
+      <Card>
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-semibold">Tren Setoran 30 Hari (kg/hari)</h2>
+          <Badge tone="neutral">semua jenis</Badge>
+        </div>
+        <DailyWeightChart data={chartData} />
+      </Card>
+
+      {/* Top jenis & warna */}
+      <Card>
+        <h2 className="mb-2 text-sm font-semibold">Top Jenis & Warna (30 hari)</h2>
+        {series.topCategories.length === 0 ? (
+          <p className="text-sm text-neutral-400">Belum ada setoran 30 hari terakhir.</p>
+        ) : (
+          <ul className="divide-y divide-neutral-100 text-sm">
+            {series.topCategories.map((t, i) => (
+              <li key={t.categoryId} className="flex items-center justify-between gap-2 py-1.5">
+                <span>
+                  <span className="mr-2 font-mono text-xs text-neutral-400">#{i + 1}</span>
+                  {t.name}
+                </span>
+                <span className="text-neutral-500">
+                  {formatKg(t.kg)} · {formatIDR(t.value)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
+      <p className="text-[11px] text-neutral-400">
+        Navigasi cepat:{" "}
+        <Link href="/admin/setoran" className="underline">setoran</Link> ·{" "}
+        <Link href="/admin/produksi" className="underline">produksi</Link> ·{" "}
+        <Link href="/admin/gudang" className="underline">gudang</Link> ·{" "}
+        <Link href="/admin/penjualan" className="underline">penjualan</Link> ·{" "}
+        <Link href="/admin/keuangan" className="underline">keuangan</Link> ·{" "}
+        <Link href="/admin/penjemputan" className="underline">penjemputan</Link>
+      </p>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireNasabah } from "@/lib/dal";
+import { db } from "@/prisma/db";
 import { requestWithdrawal } from "@/lib/services/withdrawal";
 import { updateNasabahProfile, changeNasabahPassword } from "@/lib/services/nasabah";
 
@@ -42,7 +43,26 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
   redirect("/portal/profil");
 }
 
-/** Ganti kata sandi (verifikasi sandi lama). */
+/** Ajukan penjemputan sampah (FR-C4). */
+export async function requestPickupAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { user } = await requireNasabah();
+  const weight = Number(String(formData.get("estimatedWeightKg") ?? ""));
+  const address = String(formData.get("pickupAddress") ?? "");
+  if (!Number.isFinite(weight) || weight <= 0) return { message: "Estimasi berat tidak valid." };
+  if (!address.trim()) return { message: "Alamat penjemputan wajib diisi." };
+
+  try {
+    await db.orm.public.PickupRequest.create({
+      nasabahId: user.id,
+      estimatedWeightKg: weight.toFixed(2),
+      pickupAddress: address.trim(),
+      note: String(formData.get("note") ?? "").trim() || null,
+    });
+  } catch (e) {
+    return { message: e instanceof Error ? e.message : "Gagal mengajukan penjemputan." };
+  }
+  redirect("/portal/jemput");
+}
 export async function changePasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const { user } = await requireNasabah();
   try {
