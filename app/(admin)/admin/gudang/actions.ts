@@ -8,6 +8,7 @@ import {
   intakeSupplies,
   sortStock,
   runStockOpname,
+  bagFlakes,
 } from "@/lib/services/inventory";
 
 export type FormState = { message?: string } | undefined;
@@ -93,4 +94,21 @@ export async function opnameAction(_prev: FormState, formData: FormData): Promis
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal menjalankan opname." };
   }
+}
+
+/** Pengemasan curahan WH-FG → karung per lot. */
+export async function baggingAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin();
+  try {
+    await bagFlakes({
+      bulkItemId: String(formData.get("bulkItemId") ?? ""),
+      lotNo: String(formData.get("lotNo") ?? ""),
+      quantity: String(formData.get("quantity") ?? ""),
+      note: String(formData.get("note") ?? ""),
+      userId: admin.id,
+    });
+  } catch (e) {
+    return { message: e instanceof Error ? e.message : "Gagal mengemas lot." };
+  }
+  redirect("/admin/gudang/kemasan");
 }

@@ -1,11 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
 import { createDepositAction, type FormState } from "../actions";
 import { DepositItemEditor, type EditorCategory } from "@/components/deposit-item-editor";
 import { PrimaryButton, ErrorBanner, Field, inputCls, selectCls } from "@/components/ui";
 
 export type NasabahOption = { id: string; name: string; accountNo: string };
+
+const EditorFallback = () => <div className="h-44 animate-pulse rounded-2xl bg-neutral-100" />;
 
 export function SetoranForm({
   nasabahas,
@@ -33,7 +35,9 @@ export function SetoranForm({
 
       <div>
         <p className="mb-1 text-xs font-medium text-neutral-600">Item Setoran</p>
-        <DepositItemEditor categories={categories} />
+        <Suspense fallback={<EditorFallback />}>
+          <DepositItemEditor categories={categories} draftKey="bs-setoran-draft" />
+        </Suspense>
       </div>
 
       <Field label="Catatan (opsional)">

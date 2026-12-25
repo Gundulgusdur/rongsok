@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/dal";
+import { db } from "@/prisma/db";
 import { createBatch, completeBatch } from "@/lib/services/production";
 
 export type FormState = { message?: string } | undefined;
@@ -11,6 +12,7 @@ export type FormState = { message?: string } | undefined;
 export async function createBatchAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin();
   try {
+    const adminRow = await db.orm.public.User.where({ id: admin.id }).first();
     const batch = await createBatch({
       sourceCategoryId: String(formData.get("sourceCategoryId") ?? ""),
       machineId: String(formData.get("machineId") ?? "") || null,
@@ -20,6 +22,7 @@ export async function createBatchAction(_prev: FormState, formData: FormData): P
       inputWeightKg: String(formData.get("inputWeightKg") ?? ""),
       notes: String(formData.get("notes") ?? ""),
       adminId: admin.id,
+      branchId: adminRow?.branchId ?? null,
     });
     redirect(`/admin/produksi/${batch.id}`);
   } catch (e) {

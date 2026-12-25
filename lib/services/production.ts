@@ -31,6 +31,7 @@ export async function createBatch(params: {
   inputWeightKg: number | string;
   notes?: string;
   adminId?: string;
+  branchId?: string | null;
 }) {
   const input = round2(Number(params.inputWeightKg));
   if (!Number.isFinite(input) || input <= 0) throw new Error("Berat bahan baku masuk tidak valid.");
@@ -73,6 +74,7 @@ export async function createBatch(params: {
       startedAt: params.startedAt,
       endedAt: null,
       notes: params.notes?.trim() || null,
+      branchId: params.branchId ?? null,
     });
 
     await recordAudit(

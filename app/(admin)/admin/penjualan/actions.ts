@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/dal";
+import { db } from "@/prisma/db";
 import {
   createShipment,
   reconcileShipment,
@@ -34,6 +35,7 @@ export async function createShipmentAction(_prev: FormState, formData: FormData)
   }
 
   try {
+    const adminRow = await db.orm.public.User.where({ id: admin.id }).first();
     const shipment = await createShipment({
       offtakerId: String(formData.get("offtakerId") ?? ""),
       sentDate: formData.get("sentDate") ? new Date(String(formData.get("sentDate"))) : undefined,
@@ -46,6 +48,7 @@ export async function createShipmentAction(_prev: FormState, formData: FormData)
       freePickup: formData.get("freePickup") === "on",
       notes: String(formData.get("notes") ?? ""),
       adminId: admin.id,
+      branchId: adminRow?.branchId ?? null,
     });
     redirect(`/admin/penjualan/${shipment.id}`);
   } catch (e) {

@@ -27,6 +27,7 @@ export async function createShipment(params: {
   freePickup?: boolean;
   notes?: string;
   adminId?: string;
+  branchId?: string | null;
 }) {
   return db.transaction(async (tx) => {
     const offtaker = await tx.orm.public.Offtaker.where({ id: params.offtakerId }).first();
@@ -107,6 +108,7 @@ export async function createShipment(params: {
       qcDeduction: "0",
       status: "DISPATCHED",
       notes: params.notes?.trim() || null,
+      branchId: params.branchId ?? null,
     });
 
     for (const r of rows) {

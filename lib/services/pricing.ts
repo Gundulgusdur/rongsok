@@ -2,6 +2,8 @@ import "server-only";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
 import { recordAudit } from "@/lib/audit";
+import { formatIDR } from "@/lib/format";
+import { createAndSend } from "./notify";
 
 /** Harga aktif = PriceHistory terbaru dengan effectiveFrom <= sekarang (FR-B2). */
 export async function getActivePrice(categoryId: string) {
@@ -111,5 +113,17 @@ export async function setPrice(params: {
     oldValue: before ? { buy: before.buyPricePerKg, sell: before.sellPricePerKg } : null,
     newValue: { buy: params.buyPricePerKg, sell: params.sellPricePerKg },
   });
+
+  // Notifikasi broadcast: harga beli/jual berubah (FR-A3)
+  const category = await db.orm.public.PlasticCategory.where({ id: params.categoryId }).first();
+  await createAndSend(db, {
+    userId: null,
+    type: "PRICE_CHANGED",
+    title: "Harga plastik diperbarui",
+    body: `${category?.name ?? "Kategori"} — beli ${formatIDR(Number(params.buyPricePerKg))}/kg, jual ${formatIDR(Number(params.sellPricePerKg))}/kg.`,
+    refType: "PRICE",
+    refId: price.id,
+  });
+
   return price;
 }

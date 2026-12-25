@@ -4,6 +4,7 @@ import { nextTrxNoInTx } from "@/lib/trx-no";
 import { recordAudit } from "@/lib/audit";
 import { formatIDR } from "@/lib/format";
 import { fmt2 } from "./deposit";
+import { createAndSend } from "./notify";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -103,20 +104,24 @@ export async function setWithdrawalStatus(params: {
         .where({ id: profile.id })
         .updateFirst({ balance: fmt2(balanceAfter) });
 
-      await tx.orm.public.Notification.create({
+      await createAndSend(tx, {
         userId: req.nasabahId,
         type: "WITHDRAWAL_COMPLETED",
         title: "Penarikan selesai",
         body: `${req.trxNo} — ${formatIDR(amount)} dicairkan (${req.method === "CASH" ? "tunai" : "transfer"}).`,
+        refType: "WITHDRAWAL",
+        refId: req.id,
       });
     }
 
     if (params.status === "DITOLAK") {
-      await tx.orm.public.Notification.create({
+      await createAndSend(tx, {
         userId: req.nasabahId,
         type: "WITHDRAWAL_REJECTED",
         title: "Penarikan ditolak",
         body: `${req.trxNo}${params.rejectNote ? ` — ${params.rejectNote}` : ""}.`,
+        refType: "WITHDRAWAL",
+        refId: req.id,
       });
     }
 

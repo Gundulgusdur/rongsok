@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, use } from "react";
+import { browser } from "react-dom";
 import { formatIDR, formatKg } from "@/lib/format";
 import { SecondaryButton, inputCls, selectCls } from "@/components/ui";
 
@@ -26,20 +27,55 @@ const emptyRow = (catId: string): EditorRow => ({
 
 /**
  * Editor item setoran multi-baris. Merender <input type="hidden" name="payload">
- * berisi JSON { items: [...] } — dibackup oleh form induk (diparse server action).
+ * berisi JSON { items: [...] } — dipakai form induk (diparse server action).
+ *
+ * Browser-only (use(browser())) + draft queue di localStorage (NFR offline
+ * tolerance): baris yang belum tersimpan pulih saat form dibuka lagi.
  */
 export function DepositItemEditor({
   categories,
   defaultRows,
+  draftKey,
 }: {
   categories: EditorCategory[];
   defaultRows?: EditorRow[];
+  draftKey?: string;
 }) {
-  const [rows, setRows] = useState<EditorRow[]>(
-    defaultRows && defaultRows.length > 0
-      ? defaultRows
-      : [emptyRow(categories[0]?.id ?? "")],
-  );
+  use(browser());
+
+  const [rows, setRows] = useState<EditorRow[]>(() => {
+    if (draftKey) {
+      try {
+        const raw = window.localStorage.getItem(draftKey);
+        if (raw) {
+          const parsed = JSON.parse(raw) as unknown;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((r) => {
+              const row = (r ?? {}) as Partial<EditorRow>;
+              return {
+                categoryId: row.categoryId ? String(row.categoryId) : "",
+                weightKg: row.weightKg != null ? String(row.weightKg) : "",
+                discountPct: row.discountPct != null ? String(row.discountPct) : "0",
+                conditionNote: row.conditionNote ? String(row.conditionNote) : "",
+              };
+            });
+          }
+        }
+      } catch {
+        // draft rusak — pakai default
+      }
+    }
+    return defaultRows && defaultRows.length > 0 ? defaultRows : [emptyRow(categories[0]?.id ?? "")];
+  });
+
+  useEffect(() => {
+    if (!draftKey) return;
+    try {
+      window.localStorage.setItem(draftKey, JSON.stringify(rows));
+    } catch {
+      // storage penuh / private mode — abaikan
+    }
+  }, [draftKey, rows]);
 
   const update = (idx: number, patch: Partial<EditorRow>) =>
     setRows((prev) => prev.map((r, i) => (i === idx ? { ...r, ...patch } : r)));

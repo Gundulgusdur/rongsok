@@ -326,6 +326,62 @@ export async function runStockOpname(params: {
   });
 }
 
+/**
+ * Pengemasan (FR langkah 4): pindahkan stok WH-FG curahan (tanpa lot)
+ * menjadi karung per lot (lotNo) — jenis & warna tetap sama (no-mix).
+ */
+export async function bagFlakes(params: {
+  bulkItemId: string;
+  lotNo: string;
+  quantity: number | string;
+  note?: string;
+  userId?: string;
+}) {
+  const qty = Number(params.quantity);
+  if (!Number.isFinite(qty) || qty <= 0) throw new Error("Jumlah pengemasan tidak valid.");
+  const lotNo = params.lotNo.trim();
+  if (!lotNo) throw new Error("Nomor lot wajib diisi.");
+
+  return db.transaction(async (tx) => {
+    const bulk = await tx.orm.public.InventoryItem
+      .where({ id: params.bulkItemId })
+      .forUpdate()
+      .first();
+    if (!bulk || !bulk.categoryId) {
+      throw new Error("Item curahan tidak valid — harus item WH-FG per kategori (tanpa lot).");
+    }
+    if (qty > Number(bulk.quantity) + 0.005) {
+      throw new Error(`Stok curahan hanya ${fmt2(Number(bulk.quantity))} kg.`);
+    }
+
+    const lotItem = await ensureInventoryItem(
+      { warehouseCode: WAREHOUSES.FG, categoryId: bulk.categoryId, lotNo },
+      tx,
+    );
+
+    await addMovement(
+      { itemId: bulk.id, refType: "PRODUCTION", quantity: -qty, note: `Pengemasan → lot ${lotNo}`, userId: params.userId },
+      tx,
+    );
+    await addMovement(
+      { itemId: lotItem.id, refType: "PRODUCTION", quantity: qty, note: `Pengemasan dari curahan${params.note ? ` — ${params.note}` : ""}`, userId: params.userId },
+      tx,
+    );
+
+    await recordAudit(
+      {
+        userId: params.userId ?? null,
+        action: "CREATE",
+        tableName: "InventoryItem",
+        recordId: lotItem.id,
+        newValue: { lotNo, quantity: fmt2(qty), fromBulk: bulk.id },
+      },
+      tx,
+    );
+    return lotItem;
+  });
+}
+
 /** Ringkasan per gudang + low stock alert (FR-E3). */
 export async function getWarehouseOverview() {
   const warehouses = await db.orm.public.Warehouse.all();

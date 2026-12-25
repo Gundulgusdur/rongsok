@@ -4,6 +4,7 @@ import { nextTrxNoInTx } from "@/lib/trx-no";
 import { recordAudit } from "@/lib/audit";
 import { formatIDR } from "@/lib/format";
 import { ensureInventoryItem, addMovement, WAREHOUSES } from "./inventory";
+import { createAndSend } from "./notify";
 
 export type DepositItemInput = {
   categoryId: string;
@@ -151,11 +152,13 @@ export async function createDeposit(params: {
       .where({ id: profile.id })
       .updateFirst({ balance: fmt2(balanceAfter) });
 
-    await tx.orm.public.Notification.create({
+    await createAndSend(tx, {
       userId: profile.userId,
       type: "DEPOSIT_VERIFIED",
       title: "Setoran tercatat",
       body: `${trxNo} — ${fmt2(totalWeightKg)} kg senilai ${formatIDR(totalAmount)}. Saldo diperbarui.`,
+      refType: "DEPOSIT",
+      refId: deposit.id,
     });
 
     await recordAudit(

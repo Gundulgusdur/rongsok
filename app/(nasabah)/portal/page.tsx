@@ -1,5 +1,6 @@
 import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
+import { or } from "@prisma/orm-postgres/orm-client";
 import { formatIDR, formatKg, formatNumber, formatDateTimeWIB } from "@/lib/format";
 import Link from "next/link";
 
@@ -35,12 +36,44 @@ export default async function PortalHomePage() {
   if (profile) {
     try {
       notifications = await db.orm.public.Notification
-        .where({ userId: user.id })
+        .where((n) => or(n.userId.eq(user.id), n.userId.isNull()))
         .orderBy((n) => n.createdAt.desc())
         .limit(5)
         .all();
     } catch {
       notifications = [];
+    }
+  }
+
+  // FR-I4: dampak lingkungan & papan peringkat
+  const CO2E_PER_KG = 1.5; // referensi placeholder: kg CO2e dicegah per kg plastik didaur ulang
+  let leaderboard: Array<{ rank: number; name: string; kg: number; isMe: boolean }> = [];
+  let myRank: number | null = null;
+  if (profile) {
+    try {
+      const rows = await db.orm.public.DepositTransaction
+        .where((t) => t.deletedAt.isNull())
+        .groupBy("nasabahId")
+        .aggregate((a) => ({ kg: a.sum("totalWeightKg") }));
+      const sorted = rows
+        .map((r) => ({ nasabahId: r.nasabahId, kg: Number(r.kg ?? 0) }))
+        .filter((r) => r.kg > 0)
+        .sort((a, b) => b.kg - a.kg);
+      const top = sorted.slice(0, 5);
+      const topUsers = top.length
+        ? await db.orm.public.User.where((u) => u.id.in(top.map((t) => t.nasabahId))).all()
+        : [];
+      const nameMap = new Map(topUsers.map((u) => [u.id, u.name]));
+      leaderboard = top.map((r, i) => ({
+        rank: i + 1,
+        name: nameMap.get(r.nasabahId) ?? "—",
+        kg: r.kg,
+        isMe: r.nasabahId === user.id,
+      }));
+      const idx = sorted.findIndex((r) => r.nasabahId === user.id);
+      myRank = idx >= 0 ? idx + 1 : null;
+    } catch {
+      // DB belum siap — abaikan
     }
   }
 
@@ -83,6 +116,51 @@ export default async function PortalHomePage() {
                 <p className="mt-1 text-[10px] text-neutral-400">{formatDateTimeWIB(n.createdAt)}</p>
               </div>
             ))}
+          </div>
+        </section>
+      ) : null}
+
+      {profile && summary ? (
+        <section className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+          <h2 className="text-sm font-semibold text-emerald-900">🌱 Dampak Lingkungan Kamu</h2>
+          <div className="mt-2 grid grid-cols-3 gap-2 text-center">
+            <div>
+              <p className="text-lg font-bold text-emerald-800">{formatKg(summary.totalKg)}</p>
+              <p className="text-[10px] text-emerald-600">plastik terselamatkan</p>
+            </div>
+            <div>
+              <p className="text-lg font-bold text-emerald-800">{formatKg(summary.totalKg * CO2E_PER_KG)}</p>
+              <p className="text-[10px] text-emerald-600">estimasi CO₂e dicegah*</p>
+            </div>
+            <div>
+              <p className="text-lg font-bold text-emerald-800">#{myRank ?? "—"}</p>
+              <p className="text-[10px] text-emerald-600">peringkat penabung</p>
+            </div>
+          </div>
+          <p className="mt-2 text-[10px] text-emerald-600">
+            *estimasi {CO2E_PER_KG} kg CO₂e per kg plastik didaur ulang (referensi)
+          </p>
+        </section>
+      ) : null}
+
+      {leaderboard.length > 0 ? (
+        <section>
+          <h2 className="mb-2 text-sm font-semibold">Papan Peringkat Penabung</h2>
+          <div className="rounded-2xl border border-neutral-200 bg-white p-3">
+            <ol className="space-y-1.5 text-sm">
+              {leaderboard.map((l) => (
+                <li
+                  key={l.rank}
+                  className={`flex justify-between gap-2 ${l.isMe ? "font-semibold text-emerald-700" : ""}`}
+                >
+                  <span>
+                    #{l.rank} {l.name}
+                    {l.isMe ? " (kamu)" : ""}
+                  </span>
+                  <span className="text-neutral-500">{formatKg(l.kg)}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       ) : null}

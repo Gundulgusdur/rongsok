@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/dal";
+import { db } from "@/prisma/db";
 import { createDeposit, reverseDeposit, type DepositItemInput } from "@/lib/services/deposit";
 
 export type FormState = { message?: string } | undefined;
@@ -40,11 +41,13 @@ export async function createDepositAction(_prev: FormState, formData: FormData):
   if ("message" in payload) return { message: payload.message };
 
   try {
+    const adminRow = await db.orm.public.User.where({ id: admin.id }).first();
     const deposit = await createDeposit({
       nasabahUserId: nasabahId,
       items: payload.items,
       adminId: admin.id,
       note: String(formData.get("note") ?? ""),
+      branchId: adminRow?.branchId ?? null,
     });
     redirect(`/admin/setoran/${deposit.id}/struk`);
   } catch (e) {

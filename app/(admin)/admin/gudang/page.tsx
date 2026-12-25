@@ -32,6 +32,7 @@ export default async function GudangPage({
             <Link href="/admin/gudang/stok"><SecondaryButton>📋 Daftar Stok</SecondaryButton></Link>
             <Link href="/admin/gudang/masuk"><SecondaryButton>📥 Pemasukan</SecondaryButton></Link>
             <Link href="/admin/gudang/sortasi"><SecondaryButton>🔀 Sortasi</SecondaryButton></Link>
+            <Link href="/admin/gudang/kemasan"><SecondaryButton>📦 Kemasan Lot</SecondaryButton></Link>
             <Link href="/admin/gudang/opname"><SecondaryButton>🧮 Opname</SecondaryButton></Link>
           </div>
         }

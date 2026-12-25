@@ -1,9 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
 import { reverseDepositAction, type FormState } from "../actions";
 import { DepositItemEditor, type EditorCategory, type EditorRow } from "@/components/deposit-item-editor";
 import { PrimaryButton, ErrorBanner, Field, inputCls } from "@/components/ui";
+
+const EditorFallback = () => <div className="h-44 animate-pulse rounded-2xl bg-neutral-100" />;
 
 export function KoreksiForm({
   transactionId,
@@ -26,7 +28,13 @@ export function KoreksiForm({
 
       <div>
         <p className="mb-1 text-xs font-medium text-neutral-600">Item yang benar</p>
-        <DepositItemEditor categories={categories} defaultRows={defaultRows} />
+        <Suspense fallback={<EditorFallback />}>
+          <DepositItemEditor
+            categories={categories}
+            defaultRows={defaultRows}
+            draftKey={`bs-koreksi-draft-${transactionId}`}
+          />
+        </Suspense>
       </div>
 
       <Field label="Catatan (opsional)">

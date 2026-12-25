@@ -119,7 +119,7 @@ Sumber kebenaran skema: **`prisma/contract.prisma`**. Setelah mengubahnya:
 | `npm run db:update` | Sinkronkan DB dev ke contract (tanpa migrasi) |
 | `npm run db:plan` / `db:migrate` | Plan & apply migrasi (produksi) |
 | `npm run db:seed` | Seed master data |
-| `npm run smoke:fase1` | Smoke test service flow Fase 1 (butuh DB dev) |
+| `npm run smoke:fase1` / `smoke:fase2` / `smoke:fase3` | Smoke test service flow per fase (butuh DB dev) |
 | `npm run db:studio` | Prisma Studio |
 
 ## Struktur Proyek
@@ -135,10 +135,11 @@ prisma/
 app/
 ├── (auth)/              # halaman login
 ├── (admin)/             # dashboard & modul admin (RBAC: ADMIN)
-│   └── admin/           # setoran, nasabah, master-data, penarikan, produksi,
-│                        # gudang, penjualan, keuangan, laporan, mesin, audit-log
+│   └── admin/           # setoran, nasabah, penjemputan, master-data, penarikan,
+│                        # produksi, gudang (+kemasan/opname), penjualan (+offtaker),
+│                        # keuangan (+pengeluaran), laporan, mesin, cabang, audit-log
 ├── (nasabah)/           # portal penabung (RBAC: NASABAH)
-│   └── portal/          # beranda, riwayat, harga, tarik, profil
+│   └── portal/          # beranda, riwayat, harga, tarik, jemput, profil
 ├── actions/             # server actions (logout, dst.)
 └── api/                 # route handlers (NextAuth)
 components/
@@ -162,4 +163,4 @@ Contoh: `await db.orm.public.User.where({ phone }).first()`.
 - **Fase 0 (selesai):** fondasi — auth, RBAC, layout shell, contract Prisma lengkap (28 model), audit helper, seed, siap deploy Vercel+Neon.
 - **Fase 1 (selesai):** MVP Hulu — Master Data & Harga (effective date), Setoran multi-item + struk thermal + koreksi reversal, Ledger saldo immutable, Penarikan + upload bukti, Manajemen Nasabah, Portal Nasabah penuh. `npm run smoke:fase1` lulus.
 - **Fase 2 (selesai):** Hilir lengkap — Gudang 4-tahap (intake, sortasi + residu, mutasi, opname, low stock alert), Produksi (batch, no-mix rule, rendemen otomatis, consumables/energi → CashExpense, monitor kapasitas mesin), Penjualan (offtaker + QC + zona gratis, surat jalan + validasi kapasitas armada, ekspedisi/kg, rekonsiliasi + faktur + pembayaran), Keuangan (kas vs dana titipan + warning, L/R per jenis & warna, margin/kg, pengeluaran), Dashboard FR-H3 (target vs realisasi, chart 30 hari, top jenis), Penjemputan, Ekspor .xlsx/.pdf, Audit Log. `npm run smoke:fase2` lulus.
-- **Fase 3:** Aset mesin & garansi (jadwal servis, tiket vendor), checklist onboarding 60 hari, notifikasi WhatsApp, PWA offline sync, gamifikasi/dampak lingkungan, multi-cabang, integrasi timbangan IoT.
+- **Fase 3 (selesai):** Optimasi & skalabilitas — Aset mesin (registrasi, investasi, garansi) + log perawatan/servis + sparepart; checklist onboarding 60 hari (tenggat + peringatan lewat tenggat); notifikasi in-app + **WhatsApp gateway** (opsional via `WA_WEBHOOK_URL`); **PWA** (manifest + service worker network-first + draft queue form setoran di localStorage — offline tolerance); **dampak lingkungan & papan peringkat** penabung (portal); **multi-cabang** (CRUD cabang + `branchId` tercatat di setoran/batch/pengiriman); stub `WeighingService` (integrasi timbangan IoT menyusul). `npm run smoke:fase3` lulus.
