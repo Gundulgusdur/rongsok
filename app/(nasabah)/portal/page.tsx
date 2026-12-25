@@ -1,6 +1,6 @@
 import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
-import { formatIDR, formatKg, formatNumber } from "@/lib/format";
+import { formatIDR, formatKg, formatNumber, formatDateTimeWIB } from "@/lib/format";
 import Link from "next/link";
 
 export default async function PortalHomePage() {
@@ -31,6 +31,19 @@ export default async function PortalHomePage() {
     }
   }
 
+  let notifications: Array<{ id: string; title: string; body: string | null; createdAt: Date }> = [];
+  if (profile) {
+    try {
+      notifications = await db.orm.public.Notification
+        .where({ userId: user.id })
+        .orderBy((n) => n.createdAt.desc())
+        .limit(5)
+        .all();
+    } catch {
+      notifications = [];
+    }
+  }
+
   return (
     <div className="space-y-4">
       {!profile ? (
@@ -58,6 +71,21 @@ export default async function PortalHomePage() {
           <p className="mt-1 text-xl font-semibold">{formatNumber(summary?.totalTransaksi ?? 0)}</p>
         </div>
       </div>
+
+      {notifications.length > 0 ? (
+        <section>
+          <h2 className="mb-2 text-sm font-semibold">Notifikasi Terbaru</h2>
+          <div className="space-y-2">
+            {notifications.map((n) => (
+              <div key={n.id} className="rounded-2xl border border-neutral-200 bg-white p-3">
+                <p className="text-sm font-medium">{n.title}</p>
+                {n.body ? <p className="mt-0.5 text-xs text-neutral-500">{n.body}</p> : null}
+                <p className="mt-1 text-[10px] text-neutral-400">{formatDateTimeWIB(n.createdAt)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-3">
         <Link

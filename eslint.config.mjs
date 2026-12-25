@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Bukan kode proyek: skill agent Prisma & artefak generated:
+    ".agents/**",
+    ".claude/**",
+    ".cursor/**",
+    ".devin/**",
+    ".vinxi/**",
+    "prisma/contract.d.ts",
+    "migrations/snapshots/**",
   ]),
 ]);
 

@@ -1,13 +1,33 @@
-import { ModuleStub } from "@/components/module-stub";
+import { requireNasabah } from "@/lib/dal";
+import { PageHeader, Card } from "@/components/ui";
+import { ProfileForm, PasswordForm } from "./forms";
 
 export const metadata = { title: "Profil" };
 
-export default function PortalProfilPage() {
+export default async function PortalProfilPage() {
+  const { user, profile } = await requireNasabah();
+
   return (
-    <ModuleStub
-      title="Profil & Pengaturan"
-      phase={1}
-      description="Edit data profil dasar (nama, alamat, rekening) dan ganti kata sandi."
-    />
+    <div className="space-y-4">
+      <PageHeader title="Profil & Pengaturan" />
+
+      {!profile ? (
+        <Card>
+          <p className="text-sm text-neutral-500">
+            Profil penabung belum dibuat oleh Admin (nomor rekening tabungan). Hubungi petugas.
+          </p>
+        </Card>
+      ) : (
+        <ProfileForm
+          name={user.name}
+          address={profile.address}
+          bankName={profile.bankName}
+          bankAccountNo={profile.bankAccountNo}
+          defaultMethod={profile.defaultMethod}
+        />
+      )}
+
+      <PasswordForm />
+    </div>
   );
 }

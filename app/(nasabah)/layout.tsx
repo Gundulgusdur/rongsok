@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PortalBottomNav } from "@/components/shell/portal-bottom-nav";
 import { LogoutButton } from "@/components/shell/logout-button";
 import { requireNasabah } from "@/lib/dal";

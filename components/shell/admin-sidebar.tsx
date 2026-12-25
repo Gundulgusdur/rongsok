@@ -10,7 +10,7 @@ export function AdminSidebar() {
   return (
     <>
       {/* Sidebar desktop */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-neutral-200 bg-white md:flex">
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-neutral-200 bg-white md:flex print:hidden">
         <div className="flex items-center gap-2 border-b border-neutral-200 px-4 py-4">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-sm font-bold text-white">
             BS
@@ -43,7 +43,7 @@ export function AdminSidebar() {
       </aside>
 
       {/* Nav chip horizontal untuk mobile/tablet */}
-      <div className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-neutral-200 bg-white px-3 py-2 md:hidden">
+      <div className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-neutral-200 bg-white px-3 py-2 md:hidden print:hidden">
         {ADMIN_NAV.map((item) => {
           const active =
             item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);

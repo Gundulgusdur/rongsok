@@ -119,6 +119,7 @@ Sumber kebenaran skema: **`prisma/contract.prisma`**. Setelah mengubahnya:
 | `npm run db:update` | Sinkronkan DB dev ke contract (tanpa migrasi) |
 | `npm run db:plan` / `db:migrate` | Plan & apply migrasi (produksi) |
 | `npm run db:seed` | Seed master data |
+| `npm run smoke:fase1` | Smoke test service flow Fase 1 (butuh DB dev) |
 | `npm run db:studio` | Prisma Studio |
 
 ## Struktur Proyek
