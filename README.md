@@ -18,14 +18,39 @@ Dokumen acuan: [`prd_erp_bank_sampah_daur_ulang_plastik.md`](./prd_erp_bank_samp
 
 ## Menjalankan Development
 
-Prasyarat: **Node.js 20.9+** dan koneksi **Neon** (atau PostgreSQL lokal ≥ 15 — PG bawaan Odoo versi 12 terlalu tua untuk Prisma 8).
+Prasyarat: **Node.js 20.9+** dan database **PostgreSQL ≥ 15** (PG bawaan Odoo versi 12 terlalu tua untuk Prisma 8).
+
+### Database lokal (tanpa admin / UAC)
+
+Project ini memakai **PostgreSQL 17 biner** di `%USERPROFILE%\pgsql17` (port **5433**, bukan service — jalan manual):
+
+```powershell
+# sekali saat pertama (initdb + trust auth):
+powershell -File scripts/dev-db.ps1 -Init
+
+# sehari-hari:
+powershell -File scripts/dev-db.ps1 -Start
+powershell -File scripts/dev-db.ps1 -Status
+powershell -File scripts/dev-db.ps1 -Stop
+```
+
+Buat databasenya sekali:
+`& "$env:USERPROFILE\pgsql17\pgsql\bin\createdb.exe" -h localhost -p 5433 -U postgres banksampah`
+
+Lalu di `.env`:
+```
+DATABASE_URL="postgresql://postgres@localhost:5433/banksampah"
+```
+
+> Produksi/cloud memakai **Neon** — ganti `DATABASE_URL` dengan connection string pooler Neon (lihat bagian Deploy).
 
 ```bash
 # 1. Install dependensi
 npm install
 
 # 2. Environment: salin .env.example → .env lalu isi
-#    DATABASE_URL  — connection string Neon (pakai host *pooler* + ?sslmode=require)
+#    DATABASE_URL  — lokal: postgresql://postgres@localhost:5433/banksampah
+#                    Neon/produksi: connection string host *pooler* + ?sslmode=require
 #    AUTH_SECRET   — npx auth secret / node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 #    AUTH_TRUST_HOST=true
 
@@ -66,18 +91,21 @@ Sumber kebenaran skema: **`prisma/contract.prisma`**. Setelah mengubahnya:
 
 ## Deploy (Vercel + Neon)
 
-1. **Neon:** buat project, salin connection string. Gunakan host **pooler** (`...-pooler.<region>.aws.neon.tech`) dan tambahkan `?sslmode=require`.
-2. **Vercel:** import repo ini. Environment Variables:
+1. **GitHub:** buat repo baru, lalu `git remote add origin <url>` + `git push -u origin main` (gh CLI belum terpasang; manual lewat github.com juga bisa upload).
+2. **Neon:** buat project, salin connection string. Gunakan host **pooler** (`...-pooler.<region>.aws.neon.tech`) dan tambahkan `?sslmode=require`.
+3. **Vercel:** import repo GitHub ini (framework terdeteksi Next.js otomatis; `vercel.json` sudah mengunci region `sin1`/Singapore). Environment Variables:
    - `DATABASE_URL` = connection string Neon (pooler)
    - `AUTH_SECRET` = nilai yang sama dengan `.env` lokal (generate ulang bila perlu)
    - `AUTH_TRUST_HOST` = `true`
-3. Build otomatis menjalankan `prisma contract emit` via `prebuild` — tidak perlu langkah tambahan.
-4. Setelah deploy pertama: jalankan migrasi/seed sekali terhadap Neon (lokal pun tidak apa-apa, cukup tunjuk `DATABASE_URL` Neon):
+4. Build otomatis menjalankan `prisma contract emit` via `prebuild` — tidak perlu langkah tambahan.
+5. Setelah deploy pertama: jalankan migrasi/seed sekali terhadap Neon (dari mesin lokal pun tidak apa-apa, cukup tunjuk `DATABASE_URL` Neon):
    ```bash
    npm run db:init   # atau db:migrate bila database sudah punya riwayat
    npm run db:seed
    ```
-5. Runtime Vercel adalah Node serverless per-invocation; `prisma/db.ts` memakai **singleton pool** seumur container — cocok dengan Neon pooler. (Pola serverless per-request tersedia via `@prisma/orm-postgres/serverless` bila nanti pindah ke Edge.)
+6. Runtime Vercel adalah Node serverless per-invocation; `prisma/db.ts` memakai **singleton pool** seumur container — cocok dengan Neon pooler. (Pola serverless per-request tersedia via `@prisma/orm-postgres/serverless` bila nanti pindah ke Edge.)
+
+> **Neon branching (opsional):** buat branch dev dari Neon untuk iterasi lokal, branch main untuk produksi — ganti `DATABASE_URL` sesuai branch.
 
 ## Skrip
 
