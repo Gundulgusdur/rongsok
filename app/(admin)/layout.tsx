@@ -1,0 +1,26 @@
+import { AdminSidebar } from "@/components/shell/admin-sidebar";
+import { LogoutButton } from "@/components/shell/logout-button";
+import { requireAdmin } from "@/lib/dal";
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const user = await requireAdmin();
+
+  return (
+    <div className="flex min-h-screen flex-col md:flex-row">
+      <AdminSidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 py-2.5 md:px-6">
+          <p className="min-w-0 truncate text-xs text-neutral-500 md:text-sm">
+            Masuk sebagai{" "}
+            <span className="font-medium text-neutral-800">{user.name}</span>{" "}
+            <span className="rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-500">
+              Admin
+            </span>
+          </p>
+          <LogoutButton />
+        </header>
+        <main className="flex-1 p-4 md:p-6">{children}</main>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,659 @@
+// use prisma-8
+//
+// Contract — ERP Bank Sampah & Pengolahan Limbah Plastik (PT. Majestic Buana Group)
+// Sumber: prd_erp_bank_sampah_daur_ulang_plastik.md (§8 ERD) + plan project.
+//
+// Konvensi:
+//  - Berat & rupiah: Decimal(precision: 12|14, scale: 2, as: string) — presisi 2 desimal.
+//  - Append-only: wallet_ledgers, inventory_movements, audit_logs.
+//  - Soft delete: deletedAt; koreksi keuangan via reversal (bukan hapus permanen).
+//  - branchId nullable sejak awal (persiapan multi-cabang, Fase 3).
+//  - Setelah edit: npx prisma contract emit (lalu db update / migration plan+db migrate).
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+// ============ ENUM ============
+
+enum user_role {
+  @@type("pg/text@1")
+  ADMIN = "ADMIN"
+  NASABAH = "NASABAH"
+}
+
+enum user_status {
+  @@type("pg/text@1")
+  ACTIVE = "ACTIVE"
+  INACTIVE = "INACTIVE"
+  PENDING = "PENDING" // registrasi mandiri menunggu approval admin (FR-A2)
+}
+
+enum polymer_code {
+  @@type("pg/text@1")
+  PET = "PET"
+  PP = "PP"
+  LD = "LD"
+  HDPE = "HDPE"
+  RESIDU = "RESIDU"
+}
+
+enum category_stage {
+  @@type("pg/text@1")
+  RAW = "RAW" // belum disortir (WH-RAW)
+  SORTED = "SORTED" // terpilah per jenis & warna (WH-SORT)
+  FLAKES = "FLAKES" // cacahan siap kirim (WH-FG)
+}
+
+enum withdrawal_method {
+  @@type("pg/text@1")
+  CASH = "CASH"
+  TRANSFER = "TRANSFER"
+}
+
+enum withdrawal_status {
+  @@type("pg/text@1")
+  DIAJUKAN = "DIAJUKAN"
+  DIPROSES = "DIPROSES"
+  SELESAI = "SELESAI"
+  DITOLAK = "DITOLAK"
+}
+
+enum ledger_type {
+  @@type("pg/text@1")
+  CREDIT = "CREDIT" // saldo bertambah (setoran)
+  DEBIT = "DEBIT" // saldo berkurang (penarikan)
+  REVERSAL = "REVERSAL" // jurnal pembalik koreksi (FR-C2)
+}
+
+enum expense_type {
+  @@type("pg/text@1")
+  CONSUMABLE = "CONSUMABLE"
+  ENERGY = "ENERGY"
+  LABOR = "LABOR"
+  FREIGHT = "FREIGHT"
+  SPAREPART = "SPAREPART"
+  OTHER = "OTHER"
+}
+
+enum shipment_status {
+  @@type("pg/text@1")
+  DISPATCHED = "DISPATCHED"
+  RECEIVED = "RECEIVED"
+  RECONCILED = "RECONCILED"
+  INVOICED = "INVOICED"
+}
+
+enum invoice_status {
+  @@type("pg/text@1")
+  DRAFT = "DRAFT"
+  SENT = "SENT"
+  PAID = "PAID"
+}
+
+enum maintenance_type {
+  @@type("pg/text@1")
+  PREVENTIVE = "PREVENTIVE"
+  REPAIR = "REPAIR"
+  SHARPENING = "SHARPENING"
+  SPAREPART = "SPAREPART"
+}
+
+enum stock_opname_status {
+  @@type("pg/text@1")
+  DRAFT = "DRAFT"
+  DONE = "DONE"
+}
+
+enum movement_ref_type {
+  @@type("pg/text@1")
+  DEPOSIT = "DEPOSIT"
+  SORTASI = "SORTASI"
+  PRODUCTION = "PRODUCTION"
+  SHIPMENT = "SHIPMENT"
+  ADJUSTMENT = "ADJUSTMENT"
+  PURCHASE = "PURCHASE"
+  OPENING = "OPENING"
+}
+
+// ============ ORGANISASI & USER ============
+
+model Branch {
+  id        Uuid    @id @onCreate(uuid(7))
+  code      String  @unique
+  name      String
+  address   String?
+  createdAt temporal.CreatedAt
+  updatedAt temporal.UpdatedAt
+  deletedAt DateTime?
+
+  users               User[]
+  depositTransactions DepositTransaction[]
+  productionBatches   ProductionBatch[]
+  shipments           OfftakerShipment[]
+}
+
+model User {
+  id           Uuid       @id @onCreate(uuid(7))
+  role         user_role
+  name         String
+  phone        String     @unique // login identifier (FR-A1: nomor WhatsApp/email)
+  email        String?    @unique
+  passwordHash String
+  status       user_status
+  branchId     Uuid?
+  branch       Branch?    @relation(fields: [branchId], references: [id])
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+  deletedAt    DateTime?
+
+  profile NasabahProfile?
+
+  pricesCreated       PriceHistory[]      @relation("PriceCreatedBy")
+  depositsCreated     DepositTransaction[] @relation("DepositCreatedBy")
+  ledgerEntriesCreated WalletLedger[]     @relation("LedgerCreatedBy")
+  withdrawalsApproved WithdrawalRequest[] @relation("WithdrawalApprovedBy")
+  inventoryMovements  InventoryMovement[] @relation("MovementCreatedBy")
+  opnamesAuthorized   StockOpname[]       @relation("OpnameAuthorizedBy")
+  expensesCreated     CashExpense[]       @relation("ExpenseCreatedBy")
+  auditLogs           AuditLog[]
+}
+
+model NasabahProfile {
+  id            Uuid              @id @onCreate(uuid(7))
+  userId        Uuid              @unique
+  user          User              @relation(fields: [userId], references: [id])
+  accountNo     String            @unique // nomor rekening unik bank sampah
+  nik           String?
+  address       String?
+  bankName      String?
+  bankAccountNo String?
+  defaultMethod withdrawal_method
+  balance       Decimal(precision: 14, scale: 2, as: string) // cache; kebenaran = wallet_ledgers
+  joinedAt      temporal.CreatedAt
+
+  deposits           DepositTransaction[]
+  ledgerEntries      WalletLedger[]
+  withdrawalRequests WithdrawalRequest[]
+  pickupRequests     PickupRequest[]
+}
+
+// ============ MASTER DATA PLASTIK & HARGA (Modul B) ============
+
+model PlasticCategory {
+  id          Uuid           @id @onCreate(uuid(7))
+  polymerCode polymer_code
+  color       String? // sub-kategori warna (bening, biru muda, hijau, ...)
+  stage       category_stage
+  name        String // contoh: "PET Bening (Terpilah)"
+  description String?
+  isActive    Boolean        @default(true)
+  sortOrder   Int            @default(0)
+  createdAt   temporal.CreatedAt
+  updatedAt   temporal.UpdatedAt
+
+  @@unique([name])
+
+  prices           PriceHistory[]
+  depositItems     DepositItem[]
+  sourceBatches    ProductionBatch[] @relation("BatchSource")
+  outputBatches    ProductionBatch[] @relation("BatchOutput")
+  inventoryItems   InventoryItem[]
+  shipmentItems    ShipmentItem[]
+}
+
+model PriceHistory {
+  id             Uuid            @id @onCreate(uuid(7))
+  categoryId     Uuid
+  category       PlasticCategory @relation(fields: [categoryId], references: [id])
+  buyPricePerKg  Decimal(precision: 12, scale: 2, as: string) // harga ke nasabah
+  sellPricePerKg Decimal(precision: 12, scale: 2, as: string) // harga ke offtaker
+  effectiveFrom  DateTime        @onCreate(now()) // FR-B2: histori harga
+  note           String?
+  createdById    Uuid?
+  createdBy      User?           @relation("PriceCreatedBy", fields: [createdById], references: [id])
+  createdAt      temporal.CreatedAt
+
+  @@index([categoryId, effectiveFrom])
+}
+
+// ============ TRANSAKSI BANK SAMPAH (Modul C) ============
+
+model DepositTransaction {
+  id             Uuid           @id @onCreate(uuid(7))
+  trxNo          String         @unique // STN-YYYYMMDD-####
+  nasabahId      Uuid
+  nasabah        NasabahProfile @relation(fields: [nasabahId], references: [userId])
+  trxDate        DateTime       @default(now())
+  totalWeightKg  Decimal(precision: 12, scale: 2, as: string)
+  totalAmount    Decimal(precision: 14, scale: 2, as: string)
+  note           String?
+  branchId       Uuid?
+  branch         Branch?        @relation(fields: [branchId], references: [id])
+  createdById    Uuid?
+  createdBy      User?          @relation("DepositCreatedBy", fields: [createdById], references: [id])
+  reversedOfId   Uuid?
+  reversedOf     DepositTransaction? @relation("DepositReversal", fields: [reversedOfId], references: [id])
+  reversalOf     DepositTransaction[] @relation("DepositReversal")
+  reversalReason String? // wajib saat koreksi (FR-C2)
+  deletedAt      DateTime? // soft delete / pembatalan berjurnal
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+
+  items DepositItem[]
+  // Ledger terhubung via WalletLedger.refId/refType (polimorfik, tanpa FK)
+
+  @@index([nasabahId, trxDate])
+}
+
+model DepositItem {
+  id            Uuid             @id @onCreate(uuid(7))
+  transactionId Uuid
+  transaction   DepositTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  categoryId    Uuid
+  category      PlasticCategory  @relation(fields: [categoryId], references: [id])
+  weightKg      Decimal(precision: 12, scale: 2, as: string)
+  unitPrice     Decimal(precision: 12, scale: 2, as: string) // snapshot harga saat transaksi
+  discountPct   Decimal(precision: 5, scale: 2, as: string) // potongan kondisi (kotor/label)
+  conditionNote String?
+  subtotal      Decimal(precision: 14, scale: 2, as: string)
+
+  @@index([transactionId])
+}
+
+model WalletLedger {
+  id           Uuid          @id @onCreate(uuid(7))
+  nasabahId    Uuid
+  nasabah      NasabahProfile @relation(fields: [nasabahId], references: [userId])
+  type         ledger_type
+  refType      String // DEPOSIT | WITHDRAWAL | ADJUSTMENT (polimorfik, tanpa FK)
+  refId        Uuid?
+  amount       Decimal(precision: 14, scale: 2, as: string) // selalu positif; arah dari `type`
+  balanceAfter Decimal(precision: 14, scale: 2, as: string)
+  note         String?
+  reason       String? // wajib untuk REVERSAL
+  createdById  Uuid?
+  createdBy    User?         @relation("LedgerCreatedBy", fields: [createdById], references: [id])
+  createdAt    temporal.CreatedAt
+
+  @@index([nasabahId, createdAt])
+  @@unique([refType, refId, type]) // idempoten: satu jurnal per referensi
+}
+
+model WithdrawalRequest {
+  id           Uuid              @id @onCreate(uuid(7))
+  trxNo        String            @unique // TRF-YYYYMMDD-####
+  nasabahId    Uuid
+  nasabah      NasabahProfile    @relation(fields: [nasabahId], references: [userId])
+  amount       Decimal(precision: 14, scale: 2, as: string)
+  method       withdrawal_method
+  status       withdrawal_status
+  proofUrl     String? // bukti transfer/kwitansi
+  note         String?
+  rejectNote   String?
+  approvedById Uuid?
+  approvedBy   User?             @relation("WithdrawalApprovedBy", fields: [approvedById], references: [id])
+  processedAt  DateTime?
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+
+  @@index([nasabahId, createdAt])
+}
+
+// Penjadwalan penjemputan (FR-C4, Fase 2)
+model PickupRequest {
+  id                Uuid          @id @onCreate(uuid(7))
+  nasabahId         Uuid
+  nasabah           NasabahProfile @relation(fields: [nasabahId], references: [userId])
+  estimatedWeightKg Decimal(precision: 12, scale: 2, as: string)
+  pickupAddress     String
+  scheduledDate     DateTime?
+  note              String?
+  isCompleted       Boolean       @default(false)
+  createdAt         temporal.CreatedAt
+  updatedAt         temporal.UpdatedAt
+}
+
+// ============ PRODUKSI (Modul D) ============
+
+model Machine {
+  id             Uuid     @id @onCreate(uuid(7))
+  modelName      String // contoh: "MB MC20 inch"
+  serialNo       String?  @unique
+  capacityMinKg  Decimal(precision: 10, scale: 2, as: string) // kg per 8 jam (referensi seed)
+  capacityMaxKg  Decimal(precision: 10, scale: 2, as: string)
+  powerType      String? // "Motor 20 HP 3 phase / diesel 28 PK"
+  purchaseValue  Decimal(precision: 14, scale: 2, as: string)?
+  dpAmount       Decimal(precision: 14, scale: 2, as: string)?
+  purchaseDate   DateTime?
+  warrantyStatus String? // kepatuhan kemitraan (FR-G3)
+  warrantyUntil  DateTime?
+  notes          String?
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+  deletedAt      DateTime?
+
+  batches          ProductionBatch[]
+  usageLogs        MachineUsageLog[]
+  maintenanceLogs  MaintenanceLog[]
+}
+
+model MachineUsageLog {
+  id        Uuid     @id @onCreate(uuid(7))
+  machineId Uuid
+  machine   Machine  @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  batchId   Uuid? // plain FK (tanpa relasi bolak-balik)
+  logDate   DateTime @default(now())
+  hours     Decimal(precision: 6, scale: 2, as: string)
+  notes     String?
+}
+
+model ProductionBatch {
+  id               Uuid            @id @onCreate(uuid(7))
+  batchNo          String          @unique // PRD-YYYYMMDD-####
+  machineId        Uuid?
+  machine          Machine?        @relation(fields: [machineId], references: [id])
+  sourceCategoryId Uuid
+  sourceCategory   PlasticCategory @relation("BatchSource", fields: [sourceCategoryId], references: [id])
+  outputCategoryId Uuid?
+  outputCategory   PlasticCategory? @relation("BatchOutput", fields: [outputCategoryId], references: [id])
+  inputWeightKg    Decimal(precision: 12, scale: 2, as: string)
+  outputWeightKg   Decimal(precision: 12, scale: 2, as: string)
+  residueWeightKg  Decimal(precision: 12, scale: 2, as: string)
+  yieldPct         Decimal(precision: 5, scale: 2, as: string) // output/input*100 (FR-D2)
+  operatorName     String
+  shift            String? // contoh: "08:00-17:00"
+  startedAt        DateTime
+  endedAt          DateTime?
+  notes            String?
+  branchId         Uuid?
+  branch           Branch?         @relation(fields: [branchId], references: [id])
+  createdAt        temporal.CreatedAt
+  updatedAt        temporal.UpdatedAt
+
+  consumables BatchConsumable[]
+  // Stok terhubung via InventoryMovement.refId/refType = PRODUCTION (polimorfik)
+
+  @@index([startedAt])
+}
+
+model BatchConsumable {
+  id       Uuid            @id @onCreate(uuid(7))
+  batchId  Uuid
+  batch    ProductionBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  kind     String // CHEMICAL (caustic/texapon) | ENERGY (kWh/solar) | WATER
+  itemId   Uuid?
+  item     ConsumableItem? @relation(fields: [itemId], references: [id])
+  label    String? // catatan bebas mis. "solar 20 L"
+  quantity Decimal(precision: 12, scale: 2, as: string)
+  unit     String // kg | L | kWh | PCS
+  cost     Decimal(precision: 14, scale: 2, as: string)?
+
+  @@index([batchId])
+}
+
+// ============ GUDANG MULTI-TAHAP (Modul E) ============
+
+model Warehouse {
+  id        Uuid   @id @onCreate(uuid(7))
+  code      String @unique // WH-RAW | WH-SORT | WH-FG | WH-SUP
+  name      String
+  createdAt temporal.CreatedAt
+
+  items InventoryItem[]
+}
+
+model ConsumableItem {
+  id         Uuid   @id @onCreate(uuid(7))
+  name       String @unique // Caustic, Texapon, vanbelt, pisau, karung...
+  unit       String // kg | PCS | L
+  minStock   Decimal(precision: 12, scale: 2, as: string) // low stock alert (FR-E3)
+  isActive   Boolean @default(true)
+  createdAt  temporal.CreatedAt
+  updatedAt  temporal.UpdatedAt
+
+  inventoryItems    InventoryItem[]
+  batchConsumables  BatchConsumable[]
+}
+
+model InventoryItem {
+  id           Uuid            @id @onCreate(uuid(7))
+  warehouseId  Uuid
+  warehouse    Warehouse       @relation(fields: [warehouseId], references: [id])
+  categoryId   Uuid? // plastik (WH-RAW/SORT/FG)
+  category     PlasticCategory? @relation(fields: [categoryId], references: [id])
+  consumableId Uuid? // WH-SUP
+  consumable   ConsumableItem?  @relation(fields: [consumableId], references: [id])
+  lotNo        String? // nomor karung/lot (WH-FG)
+  unit         String           @default("kg")
+  quantity     Decimal(precision: 14, scale: 2, as: string) // balance cache; kebenaran = movements
+  isActive     Boolean          @default(true)
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+
+  movements InventoryMovement[]
+
+  @@unique([warehouseId, categoryId, consumableId, lotNo])
+  @@index([warehouseId])
+}
+
+model InventoryMovement {
+  id          Uuid             @id @onCreate(uuid(7))
+  itemId      Uuid
+  item        InventoryItem    @relation(fields: [itemId], references: [id])
+  warehouseId Uuid
+  warehouse   Warehouse        @relation(fields: [warehouseId], references: [id])
+  refType     movement_ref_type
+  refId       Uuid?
+  quantity    Decimal(precision: 14, scale: 2, as: string) // bertanda: + masuk, - keluar
+  note        String?
+  createdById Uuid?
+  createdBy   User?            @relation("MovementCreatedBy", fields: [createdById], references: [id])
+  createdAt   temporal.CreatedAt
+
+  @@index([itemId, createdAt])
+  @@index([warehouseId, createdAt])
+}
+
+model StockOpname {
+  id             Uuid                @id @onCreate(uuid(7))
+  opnameNo       String              @unique // OPM-YYYYMMDD-####
+  warehouseId    Uuid
+  warehouse      Warehouse           @relation(fields: [warehouseId], references: [id])
+  status         stock_opname_status
+  authorizedById Uuid?
+  authorizedBy   User?               @relation("OpnameAuthorizedBy", fields: [authorizedById], references: [id])
+  notes          String?
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+
+  items StockOpnameItem[]
+}
+
+model StockOpnameItem {
+  id          Uuid           @id @onCreate(uuid(7))
+  opnameId    Uuid
+  opname      StockOpname    @relation(fields: [opnameId], references: [id], onDelete: Cascade)
+  itemId      Uuid
+  systemQty   Decimal(precision: 14, scale: 2, as: string)
+  physicalQty Decimal(precision: 14, scale: 2, as: string)
+  diffQty     Decimal(precision: 14, scale: 2, as: string) // physical - system
+
+  @@index([opnameId])
+}
+
+// ============ PENJUALAN OFFTAKER & LOGISTIK (Modul F) ============
+
+model Offtaker {
+  id              Uuid    @id @onCreate(uuid(7))
+  name            String  @unique // contoh: PT. Majestic Buana Group
+  contactPhone    String?
+  address         String?
+  qcSpecs         String? // standar kebersihan/kadar air, spesifikasi 100% terserap (FR-F1)
+  freePickupZones String[] // zona gratis jemput, contoh: ["Jakarta", "Bekasi"]
+  truckCapacityKg Decimal(precision: 12, scale: 2, as: string)? // muatan maksimal armada
+  isActive        Boolean @default(true)
+  createdAt       temporal.CreatedAt
+  updatedAt       temporal.UpdatedAt
+
+  shipments OfftakerShipment[]
+  invoices  Invoice[]
+}
+
+model OfftakerShipment {
+  id               Uuid            @id @onCreate(uuid(7))
+  sjNo             String          @unique // SJ-YYYYMMDD-####
+  offtakerId       Uuid
+  offtaker         Offtaker        @relation(fields: [offtakerId], references: [id])
+  sentDate         DateTime        @default(now())
+  truckCapacityKg  Decimal(precision: 12, scale: 2, as: string)?
+  freightCost      Decimal(precision: 14, scale: 2, as: string) // total sewa armada (FR-F3)
+  freightPerKg     Decimal(precision: 12, scale: 2, as: string) // = freightCost / muatan; 0 zona gratis
+  sentWeightKg     Decimal(precision: 12, scale: 2, as: string)
+  receivedWeightKg Decimal(precision: 12, scale: 2, as: string)? // timbangan terima offtaker (FR-F4)
+  qcDeduction      Decimal(precision: 12, scale: 2, as: string) // reject/kelembaban
+  status           shipment_status
+  notes            String?
+  branchId         Uuid?
+  branch           Branch?         @relation(fields: [branchId], references: [id])
+  createdAt        temporal.CreatedAt
+  updatedAt        temporal.UpdatedAt
+
+  items    ShipmentItem[]
+  invoices Invoice[]
+
+  @@index([offtakerId, sentDate])
+}
+
+model ShipmentItem {
+  id              Uuid             @id @onCreate(uuid(7))
+  shipmentId      Uuid
+  shipment        OfftakerShipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  inventoryItemId Uuid? // plain FK ke inventory item (lot karung)
+  categoryId      Uuid
+  category        PlasticCategory  @relation(fields: [categoryId], references: [id])
+  lotNo           String?
+  bags            Int? // jumlah karung (manifest FR-F2)
+  netWeightKg     Decimal(precision: 12, scale: 2, as: string)
+  unitPrice       Decimal(precision: 12, scale: 2, as: string)? // snapshot harga jual offtaker
+  subtotal        Decimal(precision: 14, scale: 2, as: string)?
+
+  @@index([shipmentId])
+}
+
+model Invoice {
+  id          Uuid             @id @onCreate(uuid(7))
+  invNo       String           @unique // INV-YYYYMMDD-####
+  offtakerId  Uuid
+  offtaker    Offtaker         @relation(fields: [offtakerId], references: [id])
+  shipmentId  Uuid?
+  shipment    OfftakerShipment? @relation(fields: [shipmentId], references: [id])
+  issuedDate  DateTime         @default(now())
+  totalAmount Decimal(precision: 14, scale: 2, as: string)
+  status      invoice_status
+  paidAmount  Decimal(precision: 14, scale: 2, as: string)
+  paymentDate DateTime?
+  notes       String?
+  createdAt   temporal.CreatedAt
+  updatedAt   temporal.UpdatedAt
+
+  payments Payment[]
+}
+
+model Payment {
+  id           Uuid    @id @onCreate(uuid(7))
+  invoiceId    Uuid?
+  invoice      Invoice? @relation(fields: [invoiceId], references: [id])
+  receivedDate DateTime @default(now())
+  amount       Decimal(precision: 14, scale: 2, as: string)
+  method       String? // TRANSFER | CASH
+  notes        String?
+  createdAt    temporal.CreatedAt
+}
+
+// ============ PENGELUARAN KAS (Modul H) ============
+
+model CashExpense {
+  id          Uuid            @id @onCreate(uuid(7))
+  date        DateTime        @default(now())
+  expenseType expense_type
+  amount      Decimal(precision: 14, scale: 2, as: string)
+  refBatchId  Uuid?
+  refBatch    ProductionBatch? @relation(fields: [refBatchId], references: [id])
+  notes       String?
+  createdById Uuid?
+  createdBy   User?           @relation("ExpenseCreatedBy", fields: [createdById], references: [id])
+  createdAt   temporal.CreatedAt
+
+  @@index([date])
+  @@index([expenseType, date])
+}
+
+// ============ ASET & KEPATUHAN (Modul G, Fase 3) ============
+
+model MaintenanceLog {
+  id            Uuid            @id @onCreate(uuid(7))
+  machineId     Uuid
+  machine       Machine         @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  logDate       DateTime        @default(now())
+  type          maintenance_type
+  description   String
+  cost          Decimal(precision: 14, scale: 2, as: string)?
+  sparepartUsed String?
+  vendorTicket  String? // tiket servis ke vendor/offtaker (FR-G3)
+  createdAt     temporal.CreatedAt
+
+  @@index([machineId, logDate])
+}
+
+model OnboardingChecklistItem {
+  id        Uuid   @id @onCreate(uuid(7))
+  sortKey   Int    @default(0)
+  label     String // contoh: "DP mesin", "Pelatihan 6 hari bersama trainer"
+  dueDate   DateTime?
+  isDone    Boolean @default(false)
+  notes     String?
+  createdAt temporal.CreatedAt
+  updatedAt temporal.UpdatedAt
+}
+
+// ============ SUPPORT ============
+
+model AuditLog {
+  id        Uuid    @id @onCreate(uuid(7))
+  userId    Uuid?
+  user      User?   @relation(fields: [userId], references: [id])
+  action    String // CREATE | UPDATE | DELETE | APPROVE | REVERSAL | OPNAME | PRICE_CHANGE
+  tableName String
+  recordId  Uuid?
+  oldValue  Json?
+  newValue  Json?
+  createdAt temporal.CreatedAt
+
+  @@index([tableName, recordId])
+  @@index([createdAt])
+}
+
+model Notification {
+  id        Uuid    @id @onCreate(uuid(7))
+  userId    Uuid?
+  type      String // DEPOSIT_VERIFIED | WITHDRAWAL_APPROVED | PRICE_CHANGED | LOW_STOCK
+  title     String
+  body      String?
+  refType   String?
+  refId     Uuid?
+  isRead    Boolean @default(false)
+  createdAt temporal.CreatedAt
+
+  @@index([userId, isRead, createdAt])
+}
+
+model TrxSequence {
+  id      Uuid @id @onCreate(uuid(7))
+  prefix  String // STN | TRF | PRD | SJ | INV | OPM
+  dateKey String // YYYYMMDD (WIB)
+  lastNo  Int  @default(0)
+
+  @@unique([prefix, dateKey])
+}
