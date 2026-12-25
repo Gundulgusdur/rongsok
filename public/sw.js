@@ -1,5 +1,5 @@
 /* Service Worker sederhana — network-first + fallback cache (offline tolerance). */
-const CACHE = "banksampah-v1";
+const CACHE = "banksampah-v2-retro";
 
 self.addEventListener("install", () => self.skipWaiting());
 

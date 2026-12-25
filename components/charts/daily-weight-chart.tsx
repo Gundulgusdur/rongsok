@@ -27,7 +27,7 @@ export function DailyWeightChart({ data }: { data: Array<{ day: string; kg: numb
             formatter={(value, name) => [`${Number(value).toFixed(2)} kg`, String(name)]}
             labelFormatter={(label) => `Tanggal ${String(label)}`}
           />
-          <Bar dataKey="kg" fill="#059669" radius={[3, 3, 0, 0]} />
+          <Bar dataKey="kg" fill="#3d6141" radius={[3, 3, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

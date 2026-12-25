@@ -12,11 +12,11 @@ export function AdminSidebar() {
       {/* Sidebar desktop */}
       <aside className="hidden w-60 shrink-0 flex-col border-r border-neutral-200 bg-white md:flex print:hidden">
         <div className="flex items-center gap-2 border-b border-neutral-200 px-4 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-sm font-bold text-white">
-            BS
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-lg text-white">
+            ♻
           </div>
           <div>
-            <p className="text-sm font-semibold leading-tight">Bank Sampah</p>
+            <p className="font-display text-sm font-semibold leading-tight tracking-tight">Bank Sampah</p>
             <p className="text-[11px] text-neutral-400">Panel Admin</p>
           </div>
         </div>

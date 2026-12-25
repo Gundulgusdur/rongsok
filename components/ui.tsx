@@ -14,7 +14,7 @@ export function PageHeader({
   return (
     <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h1 className="text-xl font-semibold">{title}</h1>
+        <h1 className="font-display text-xl font-semibold tracking-tight">{title}</h1>
         {description ? <p className="mt-0.5 text-sm text-neutral-500">{description}</p> : null}
       </div>
       {action}
@@ -41,7 +41,7 @@ export function Badge({
     blue: "bg-blue-50 text-blue-700",
   };
   return (
-    <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium ${tones[tone]}`}>
+    <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${tones[tone]}`}>
       {children}
     </span>
   );

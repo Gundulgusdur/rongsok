@@ -36,7 +36,7 @@ export default async function StrukPage({ params }: { params: Promise<{ id: stri
     <div className="min-h-screen bg-neutral-100 py-8 print:bg-white print:py-0">
       <div className="mx-auto w-[320px] rounded-xl bg-white p-5 font-mono text-[13px] leading-relaxed text-neutral-800 shadow print:w-full print:max-w-none print:rounded-none print:p-0 print:shadow-none">
         <div className="text-center">
-          <p className="text-base font-bold">BANK SAMPAH</p>
+          <p className="font-display text-base font-bold tracking-tight">BANK SAMPAH</p>
           <p className="text-[11px]">PT. Majestic Buana Group</p>
           <p className="text-[11px]">Daur Ulang Plastik — Jakarta / Bekasi</p>
         </div>

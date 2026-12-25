@@ -1,12 +1,85 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: #fafaf9;
-  --color-foreground: #171717;
+/*
+ * Tema: RETRO CLEAN × RECYCLE
+ * - Kertas hangat (paper) + tinta gelap, bukan abu digital.
+ * - Hijau daur ulang muted (forest) menggantikan emerald neon.
+ * - Ochre/terracotta/slate untuk aksen semantik (hangat, vintage).
+ * - Display serif "Fraunces" untuk judul; body sans bersih (Geist).
+ * Kelas utilitas lama (emerald-*, neutral-*, red-*, amber-*, blue-*)
+ * tetap dipakai — paletnya yang di-override di sini.
+ */
+
+@theme {
+  /* Paper & ink */
+  --color-white: #fffdf8;
+  --color-paper: #f7f4ec;
+  --color-ink: #29241c;
+
+  /* Neutral hangat (menggantikan abu default) */
+  --color-neutral-50: #f7f4ec;
+  --color-neutral-100: #efeadd;
+  --color-neutral-200: #e2dbca;
+  --color-neutral-300: #cbc3ae;
+  --color-neutral-400: #a79d86;
+  --color-neutral-500: #857b66;
+  --color-neutral-600: #675e4d;
+  --color-neutral-700: #4f483b;
+  --color-neutral-800: #383227;
+  --color-neutral-900: #29241c;
+  --color-neutral-950: #1b1710;
+
+  /* Hijau daur ulang — forest muted */
+  --color-emerald-50: #edf2ec;
+  --color-emerald-100: #d9e3d7;
+  --color-emerald-200: #b7cbb5;
+  --color-emerald-300: #90ae8e;
+  --color-emerald-400: #6b926c;
+  --color-emerald-500: #4f7752;
+  --color-emerald-600: #3d6141;
+  --color-emerald-700: #314e35;
+  --color-emerald-800: #283f2b;
+  --color-emerald-900: #203223;
+  --color-emerald-950: #17241a;
+
+  /* Ochre (amber hangat) */
+  --color-amber-50: #f8efdc;
+  --color-amber-200: #ecd9a8;
+  --color-amber-300: #e0c377;
+  --color-amber-400: #d3a94f;
+  --color-amber-700: #8a6a1f;
+  --color-amber-800: #6f5518;
+
+  /* Terracotta (merah hangat) */
+  --color-red-50: #f7e9e4;
+  --color-red-200: #e8c4b8;
+  --color-red-300: #dba392;
+  --color-red-600: #b04a32;
+  --color-red-700: #933c28;
+
+  /* Slate blue (biru redup) */
+  --color-blue-50: #e9edf1;
+  --color-blue-200: #c3cfda;
+  --color-blue-600: #4c6e8d;
+  --color-blue-700: #3d5871;
+
+  /* Tipografi */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
 }
 
-body {
-  font-family: var(--font-sans), system-ui, sans-serif;
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+  ::selection {
+    background-color: #cfe0cd;
+    color: #22301f;
+  }
 }

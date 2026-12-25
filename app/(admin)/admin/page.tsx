@@ -95,7 +95,7 @@ export default async function AdminDashboardPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Dashboard Admin</h1>
+          <h1 className="font-display text-xl font-semibold tracking-tight">Dashboard Admin</h1>
           <p className="mt-0.5 text-sm text-neutral-500">
             Halo, {user.name} — ringkasan {periodLabel}.
           </p>
