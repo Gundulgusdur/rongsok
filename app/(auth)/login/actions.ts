@@ -1,7 +1,6 @@
 "use server";
 
 import { signIn } from "@/lib/auth";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -34,23 +33,11 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     return { message: "Nomor/email atau kata sandi salah. Coba lagi." };
   }
 
-  // Anti-senyap: pastikan cookie sesi benar-benar tertanam di request ini.
-  // Catatan: auth() TIDAK bisa dipakai di sini — ia membaca header request masuk,
-  // bukan cookie yang baru di-set signIn pada request yang sama (false negative).
-  const cookieStore = await cookies();
-  const sessionCookie = cookieStore
-    .getAll()
-    .find((c) => c.name.endsWith("-auth-token") && c.value);
-  if (!sessionCookie) {
-    return {
-      message:
-        "Login berhasil tetapi sesi tidak tersimpan. Izinkan cookie untuk situs ini (keluar dari mode privat/Incognito), lalu coba lagi.",
-    };
-  }
-
-  // Redirect ke rumah role lewat "/" (cookie sudah terbukti ada → request
-  // berikutnya terautentikasi; RootPage yang memilih /admin atau /portal
-  // berdasarkan area role).
+  // Verifikasi sesi DITUNDA ke request berikutnya (RootPage / proxy / DAL):
+  // cookie sesi tidak selalu terbaca dari store di request yang sama dengan
+  // signIn (false negative), tapi pasti terkirim di request berikutnya.
+  // Kalau sesi benar-benar tidak terbentuk, halaman tujuan memantul ke
+  // /login?error=SessionMissing yang menampilkan pesan — tidak pernah senyap.
   const cb = parsed.data.callbackUrl;
   const safeCb =
     cb && cb.startsWith("/") && !cb.startsWith("//") && cb !== "/" ? cb : null;
