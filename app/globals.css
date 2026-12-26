@@ -1,72 +1,83 @@
 @import "tailwindcss";
 
 /*
- * Tema: RETRO CLEAN × RECYCLE
- * - Kertas hangat (paper) + tinta gelap, bukan abu digital.
- * - Hijau daur ulang muted (forest) menggantikan emerald neon.
- * - Ochre/terracotta/slate untuk aksen semantik (hangat, vintage).
- * - Display serif "Fraunces" untuk judul; body sans bersih (Geist).
+ * Tema: NEO-BRUTALIS FRESH × RETRO
+ * - Paper cream hangat + kartu putih bersih + ink gelap → kontras tinggi.
+ * - Hijau vivid (bukan forest muted) + highlight lime → terasa fresh.
+ * - Terracotta / ochre / slate tetap keluarga retro tapi saturasi naik.
+ * - Judul & body: Bricolage Grotesque (chunky 800); mono: Space Mono.
+ * - Kartu/tombol: border tegas + hard offset shadow (khas neo-brutalis).
  * Kelas utilitas lama (emerald-*, neutral-*, red-*, amber-*, blue-*)
  * tetap dipakai — paletnya yang di-override di sini.
  */
 
 @theme {
-  /* Paper & ink */
-  --color-white: #fffdf8;
-  --color-paper: #f7f4ec;
-  --color-ink: #29241c;
+  /* Paper & ink — cream terang vs hitam hangat pekat */
+  --color-white: #ffffff;
+  --color-paper: #f5f1e4;
+  --color-ink: #191611;
 
-  /* Neutral hangat (menggantikan abu default) */
-  --color-neutral-50: #f7f4ec;
-  --color-neutral-100: #efeadd;
-  --color-neutral-200: #e2dbca;
-  --color-neutral-300: #cbc3ae;
-  --color-neutral-400: #a79d86;
-  --color-neutral-500: #857b66;
-  --color-neutral-600: #675e4d;
-  --color-neutral-700: #4f483b;
-  --color-neutral-800: #383227;
-  --color-neutral-900: #29241c;
-  --color-neutral-950: #1b1710;
+  /* Neutral hangat — lebih gelap untuk kontras teks & border */
+  --color-neutral-50: #f5f1e4;
+  --color-neutral-100: #eae4d2;
+  --color-neutral-200: #d6cdb4;
+  --color-neutral-300: #b4a98c;
+  --color-neutral-400: #8f8569;
+  --color-neutral-500: #6e6549;
+  --color-neutral-600: #554d38;
+  --color-neutral-700: #403a2b;
+  --color-neutral-800: #2c2820;
+  --color-neutral-900: #191611;
+  --color-neutral-950: #100e0a;
 
-  /* Hijau daur ulang — forest muted */
-  --color-emerald-50: #edf2ec;
-  --color-emerald-100: #d9e3d7;
-  --color-emerald-200: #b7cbb5;
-  --color-emerald-300: #90ae8e;
-  --color-emerald-400: #6b926c;
-  --color-emerald-500: #4f7752;
-  --color-emerald-600: #3d6141;
-  --color-emerald-700: #314e35;
-  --color-emerald-800: #283f2b;
-  --color-emerald-900: #203223;
-  --color-emerald-950: #17241a;
+  /* Hijau vivid (fresh) — primary */
+  --color-emerald-50: #effaf0;
+  --color-emerald-100: #d7f4dc;
+  --color-emerald-200: #aeeab9;
+  --color-emerald-300: #7adc90;
+  --color-emerald-400: #3ecb63;
+  --color-emerald-500: #17b24a;
+  --color-emerald-600: #0f9a3e;
+  --color-emerald-700: #0c7c33;
+  --color-emerald-800: #0a632a;
+  --color-emerald-900: #085023;
+  --color-emerald-950: #06401b;
 
-  /* Ochre (amber hangat) */
-  --color-amber-50: #f8efdc;
-  --color-amber-200: #ecd9a8;
-  --color-amber-300: #e0c377;
-  --color-amber-400: #d3a94f;
-  --color-amber-700: #8a6a1f;
-  --color-amber-800: #6f5518;
+  /* Lime — aksen highlight neo-brutalis */
+  --color-lime-100: #ecfccb;
+  --color-lime-200: #d9f99d;
+  --color-lime-300: #bef264;
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
 
-  /* Terracotta (merah hangat) */
-  --color-red-50: #f7e9e4;
-  --color-red-200: #e8c4b8;
-  --color-red-300: #dba392;
-  --color-red-600: #b04a32;
-  --color-red-700: #933c28;
+  /* Terracotta (merah hangat, lebih hidup) */
+  --color-red-50: #fceae3;
+  --color-red-100: #f8d9cc;
+  --color-red-200: #f3c4b2;
+  --color-red-300: #e79c82;
+  --color-red-600: #c64a22;
+  --color-red-700: #a83a17;
 
-  /* Slate blue (biru redup) */
-  --color-blue-50: #e9edf1;
-  --color-blue-200: #c3cfda;
-  --color-blue-600: #4c6e8d;
-  --color-blue-700: #3d5871;
+  /* Ochre (kuning hangat, lebih hidup) */
+  --color-amber-50: #fdf0d5;
+  --color-amber-100: #fbe6b8;
+  --color-amber-200: #f7de9a;
+  --color-amber-300: #f2c85b;
+  --color-amber-400: #eab308;
+  --color-amber-700: #9a6b0c;
+  --color-amber-800: #7c560b;
 
-  /* Tipografi — retro clean × recycle */
-  --font-sans: var(--font-zilla-slab), "Zilla Slab", Georgia, serif;
-  --font-mono: var(--font-courier-prime), "Courier New", monospace;
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  /* Slate blue (lebih hidup) */
+  --color-blue-50: #e8eef4;
+  --color-blue-100: #d3e0ea;
+  --color-blue-200: #bfd2e2;
+  --color-blue-600: #2e6e9e;
+  --color-blue-700: #245879;
+
+  /* Tipografi — neo-brutalis fresh */
+  --font-sans: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
 }
 
 @layer base {
@@ -79,12 +90,13 @@
     color: var(--color-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
   }
-  /* Semua judul → Fraunces soft-wonk (serif 70-an) */
+  /* Semua judul → Bricolage Grotesque chunky 800 (neo-brutalis) */
   h1,
   h2,
   .font-display {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 60, "WONK" 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     font-optical-sizing: auto;
   }
   ::selection {
@@ -112,21 +124,32 @@
     background-color: var(--color-neutral-50);
   }
 
-  /* Kartu aksi cepat ala referensi (tap target besar, feedback aktif) */
+  /* Kartuneo-brutalis: border tegas + hard offset shadow (dipakai luas) */
+  .nb-card {
+    border-radius: 1.5rem;
+    border: 2px solid var(--color-neutral-300);
+    background-color: var(--color-white);
+    box-shadow: 4px 4px 0 0 rgba(25, 22, 17, 0.1);
+  }
+
+  /* Kartu aksi cepat ala referensi — neo-brutalis: border tegas + hard shadow */
   .quick-action {
     display: block;
     border-radius: 1.25rem;
-    border: 1px solid var(--color-neutral-200);
+    border: 2px solid var(--color-neutral-300);
     background-color: var(--color-white);
     padding: 1rem;
+    box-shadow: 3px 3px 0 0 rgba(25, 22, 17, 0.12);
     transition:
       transform 0.12s ease,
       border-color 0.12s ease,
       box-shadow 0.12s ease;
   }
+  .quick-action:hover {
+    border-color: var(--color-emerald-400);
+  }
   .quick-action:active {
-    transform: scale(0.97);
-    border-color: var(--color-emerald-300);
-    box-shadow: 0 2px 8px rgba(41, 36, 28, 0.08);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 rgba(25, 22, 17, 0.12);
   }
 }

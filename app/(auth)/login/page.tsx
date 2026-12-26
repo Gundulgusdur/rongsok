@@ -27,7 +27,7 @@ export default async function LoginPage({
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-700 text-2xl text-white">
             ♻
           </div>
-          <h1 className="font-display text-xl font-semibold tracking-tight">Bank Sampah ERP</h1>
+          <h1 className="font-display text-xl font-extrabold tracking-tight">Bank Sampah ERP</h1>
           <p className="mt-1 text-sm text-neutral-500">
             Masuk dengan nomor WhatsApp / email &amp; kata sandi
           </p>

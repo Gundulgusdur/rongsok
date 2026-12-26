@@ -94,7 +94,7 @@ export default async function KeuanganPage({
             <p className="flex justify-between"><span>(−) Tenaga Kerja</span><span>−{formatIDR(pnl.expenses.labor)}</span></p>
             <p className="flex justify-between"><span>(−) Ekspedisi</span><span>−{formatIDR(pnl.expenses.freight)}</span></p>
             <p className="flex justify-between"><span>(−) Sparepart & Lain-lain</span><span>−{formatIDR(pnl.expenses.sparepart + pnl.expenses.other)}</span></p>
-            <p className="flex justify-between border-t border-neutral-200 pt-2 text-base">
+            <p className="flex justify-between border-t border-neutral-300 pt-2 text-base">
               <span className="font-semibold">Margin Bersih</span>
               <strong className={pnl.margin >= 0 ? "text-emerald-700" : "text-red-600"}>{formatIDR(pnl.margin)}</strong>
             </p>

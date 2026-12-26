@@ -15,7 +15,7 @@ export function LoginForm({
   const message = state?.message ?? initialError;
 
   return (
-    <form action={action} className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <form action={action} className="nb-card p-5 shadow-sm">
       {callbackUrl ? (
         <input type="hidden" name="callbackUrl" value={callbackUrl} />
       ) : null}

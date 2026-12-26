@@ -11,7 +11,7 @@ type ConsOption = { id: string; name: string; unit: string };
 export function RawIntakeForm({ categories }: { categories: CatOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(intakeRawAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <h2 className="text-sm font-semibold">Bahan Baku → WH-RAW</h2>
       <p className="text-xs text-neutral-500">
         Pembelian/sampah kolektor yang belum disortir. Pilih kategori jenisnya (akan disortasi terpisah).
@@ -38,7 +38,7 @@ export function RawIntakeForm({ categories }: { categories: CatOption[] }) {
 export function SuppliesIntakeForm({ consumables }: { consumables: ConsOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(intakeSuppliesAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <h2 className="text-sm font-semibold">Bahan Habis Pakai / Suku Cadang → WH-SUP</h2>
       <p className="text-xs text-neutral-500">
         Caustic, Texapon, vanbelt, pisau, karung, solar, dll. Biaya total otomatis tercatat sebagai pengeluaran CONSUMABLE.

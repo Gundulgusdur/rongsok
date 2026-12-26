@@ -97,7 +97,7 @@ export function DepositItemEditor({
   );
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-3">
+    <div className="nb-card p-3">
       <input
         type="hidden"
         name="payload"

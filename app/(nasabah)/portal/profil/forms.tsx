@@ -20,7 +20,7 @@ export function ProfileForm({
   const [state, action, pending] = useActionState<FormState, FormData>(updateProfileAction, undefined);
 
   return (
-    <form action={action} className="space-y-1 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-1 nb-card p-4">
       <h2 className="mb-2 text-sm font-semibold">Profil Dasar</h2>
       <Field label="Nama">
         <input name="name" required defaultValue={name} className={inputCls} />
@@ -52,7 +52,7 @@ export function PasswordForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(changePasswordAction, undefined);
 
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <h2 className="mb-1 text-sm font-semibold">Ganti Kata Sandi</h2>
       <Field label="Kata Sandi Saat Ini">
         <input name="currentPassword" type="password" required className={inputCls} />

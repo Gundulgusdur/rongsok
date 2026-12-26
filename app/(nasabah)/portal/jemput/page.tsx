@@ -25,7 +25,7 @@ export default async function PortalJemputPage() {
         <h2 className="mb-2 text-sm font-semibold">Riwayat Pengajuan ({requests.length})</h2>
         <div className="space-y-2">
           {requests.map((r) => (
-            <div key={r.id} className="rounded-2xl border border-neutral-200 bg-white p-3 text-sm">
+            <div key={r.id} className="nb-card p-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium">{formatKg(Number(r.estimatedWeightKg))}</span>
                 {r.isCompleted ? (

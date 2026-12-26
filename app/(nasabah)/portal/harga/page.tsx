@@ -71,7 +71,7 @@ export default async function PortalHargaPage() {
         <h2 className="mb-2 text-sm font-semibold">Panduan Pemilahan</h2>
         <div className="space-y-2">
           {GUIDE.map((g) => (
-            <div key={g.title} className="rounded-2xl border border-neutral-200 bg-white p-3">
+            <div key={g.title} className="nb-card p-3">
               <p className="text-sm font-semibold">{g.title}</p>
               <p className="mt-0.5 text-xs text-neutral-500">{g.items}</p>
             </div>

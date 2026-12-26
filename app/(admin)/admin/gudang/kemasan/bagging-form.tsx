@@ -9,7 +9,7 @@ type BulkOption = { id: string; label: string; balanceKg: number };
 export function BaggingForm({ bulks }: { bulks: BulkOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(baggingAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <h2 className="text-sm font-semibold">Kemas Cacahan → Lot Karung</h2>
       <p className="text-xs text-neutral-500">
         Pindahkan stok curahan WH-FG menjadi karung per lot (label kode karung berwarna, FR risiko-3). Jenis &amp; warna tidak boleh campur.

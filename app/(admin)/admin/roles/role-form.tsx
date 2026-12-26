@@ -85,7 +85,7 @@ export function RoleForm({ role }: RoleFormProps) {
               className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
                 perms.includes(m.key)
                   ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                  : "border-neutral-200 text-neutral-600"
+                  : "border-neutral-300 text-neutral-600"
               }`}
             >
               <input

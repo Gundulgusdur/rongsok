@@ -11,7 +11,7 @@ export function PortalBottomNav({ permissions }: { permissions: readonly string[
   );
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-300 bg-white pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto flex max-w-lg">
         {items.map((item) => {
           const active =

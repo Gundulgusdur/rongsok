@@ -14,7 +14,7 @@ import { formatIDR } from "@/lib/format";
 export function ReconcileForm({ shipmentId, sentWeightKg }: { shipmentId: string; sentWeightKg: number }) {
   const [state, action, pending] = useActionState<FormState, FormData>(reconcileAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <input type="hidden" name="shipmentId" value={shipmentId} />
       <h2 className="text-sm font-semibold">Rekonsiliasi Timbangan Offtaker</h2>
       <p className="text-xs text-neutral-500">Berat kirim: {sentWeightKg.toFixed(2)} kg</p>
@@ -57,7 +57,7 @@ export function IssueInvoiceForm({ shipmentId }: { shipmentId: string }) {
 export function PaymentForm({ invoiceId, shipmentId, remaining }: { invoiceId: string; shipmentId: string; remaining: number }) {
   const [state, action, pending] = useActionState<FormState, FormData>(paymentAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <input type="hidden" name="invoiceId" value={invoiceId} />
       <input type="hidden" name="shipmentId" value={shipmentId} />
       <h2 className="text-sm font-semibold">Catat Pembayaran</h2>

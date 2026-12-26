@@ -107,7 +107,7 @@ export default async function PortalRiwayatPage({
           {deposits.map((d) => {
             const dItems = itemByTrx.get(d.id) ?? [];
             return (
-              <details key={d.id} className="rounded-2xl border border-neutral-200 bg-white p-3">
+              <details key={d.id} className="nb-card p-3">
                 <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm">
                   <span className="font-medium">{d.trxNo}</span>
                   <span className="text-neutral-500">{formatDateTimeWIB(d.trxDate)}</span>

@@ -55,14 +55,14 @@ export function OpnameForm({ items }: { items: OpnameItem[] }) {
         </Field>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+      <div className="overflow-x-auto nb-card">
         <table className="w-full text-left text-sm">
           <thead>
             <tr>
-              <th className="border-b border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Item</th>
-              <th className="border-b border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Saldo Sistem</th>
-              <th className="border-b border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Qty Fisik</th>
-              <th className="border-b border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Selisih</th>
+              <th className="border-b border-neutral-300 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Item</th>
+              <th className="border-b border-neutral-300 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Saldo Sistem</th>
+              <th className="border-b border-neutral-300 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Qty Fisik</th>
+              <th className="border-b border-neutral-300 bg-neutral-50 px-3 py-2 text-xs font-semibold text-neutral-500">Selisih</th>
             </tr>
           </thead>
           <tbody>

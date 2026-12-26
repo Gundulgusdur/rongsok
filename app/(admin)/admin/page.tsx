@@ -26,7 +26,7 @@ function StatCard({
   return (
     <div
       className={`rounded-2xl border p-4 ${
-        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-emerald-200 bg-emerald-50" : "border-neutral-200 bg-white"
+        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-emerald-200 bg-emerald-50" : "border-neutral-300 bg-white"
       }`}
     >
       <p className="text-xs font-medium text-neutral-500">{label}</p>
@@ -95,7 +95,7 @@ export default async function AdminDashboardPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold tracking-tight">Dashboard Admin</h1>
+          <h1 className="font-display text-xl font-extrabold tracking-tight">Dashboard Admin</h1>
           <p className="mt-0.5 text-sm text-neutral-500">
             Halo, {user.name} — ringkasan {periodLabel}.
           </p>
@@ -145,7 +145,7 @@ export default async function AdminDashboardPage({
           tone={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "good" : "default"}
           hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "≥ tolok ukur Rp1.000/kg ✓" : "Tolok ukur: min ± Rp1.000/kg"}
         />
-        <div className="rounded-2xl border border-neutral-200 bg-white p-4">
+        <div className="nb-card p-4">
           <p className="text-xs font-medium text-neutral-500">Target vs Realisasi Produksi (minggu ini)</p>
           <p className="mt-1 text-2xl font-semibold">
             {formatKg(weekOutputKg)} <span className="text-sm font-normal text-neutral-400">/ {formatKg(TARGET_KG_PER_WEEK)}</span>

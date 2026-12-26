@@ -12,7 +12,7 @@ export function SortForm({ rawItems }: { rawItems: RawOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(sortAction, undefined);
 
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <Field label="Bahan Baku (WH-RAW)">
         <select name="rawItemId" required className={selectCls} defaultValue="">
           <option value="" disabled>— pilih bahan —</option>

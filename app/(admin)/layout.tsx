@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="flex min-h-screen flex-col md:flex-row">
       <AdminSidebar permissions={user.permissions} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 py-2.5 md:px-6 print:hidden">
+        <header className="flex items-center justify-between gap-3 border-b border-neutral-300 bg-white px-4 py-2.5 md:px-6 print:hidden">
           <p className="min-w-0 truncate text-xs text-neutral-500 md:text-sm">
             Masuk sebagai{" "}
             <span className="font-medium text-neutral-800">{user.name}</span>{" "}

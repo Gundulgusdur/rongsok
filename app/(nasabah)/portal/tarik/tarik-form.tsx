@@ -9,7 +9,7 @@ export function TarikForm({ balance }: { balance: number }) {
   const [state, action, pending] = useActionState<FormState, FormData>(requestWithdrawalAction, undefined);
 
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <p className="text-xs text-neutral-500">
         Saldo aktif: <strong className="text-emerald-700">{formatIDR(balance)}</strong>
       </p>

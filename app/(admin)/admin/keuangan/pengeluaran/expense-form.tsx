@@ -7,7 +7,7 @@ import { PrimaryButton, ErrorBanner, Field, inputCls, selectCls, textareaCls } f
 export function ExpenseForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(addExpenseAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <h2 className="text-sm font-semibold">Catat Pengeluaran</h2>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Jenis">

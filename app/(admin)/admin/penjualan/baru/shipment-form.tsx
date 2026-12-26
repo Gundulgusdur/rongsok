@@ -124,7 +124,7 @@ export function ShipmentForm({ offtakers, lots }: { offtakers: OfftakerOption[];
         <input name="notes" className={inputCls} />
       </Field>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white p-3 text-sm">
+      <div className="nb-card p-3 text-sm">
         <p>
           Total muatan: <strong>{totalWeight.toFixed(2)} kg</strong>
           {capacity ? (

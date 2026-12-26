@@ -13,13 +13,13 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
   return (
     <>
       {/* Sidebar desktop */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-neutral-200 bg-white md:flex print:hidden">
-        <div className="flex items-center gap-2 border-b border-neutral-200 px-4 py-4">
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-neutral-300 bg-white md:flex print:hidden">
+        <div className="flex items-center gap-2 border-b border-neutral-300 px-4 py-4">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-lg text-white">
             ♻
           </div>
           <div>
-            <p className="font-display text-sm font-semibold leading-tight tracking-tight">Bank Sampah</p>
+            <p className="font-display text-sm font-extrabold leading-tight tracking-tight">Bank Sampah</p>
             <p className="text-[11px] text-neutral-400">Panel Admin</p>
           </div>
         </div>
@@ -46,7 +46,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
       </aside>
 
       {/* Nav chip horizontal untuk mobile/tablet */}
-      <div className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-neutral-200 bg-white px-3 py-2 md:hidden print:hidden">
+      <div className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-neutral-300 bg-white px-3 py-2 md:hidden print:hidden">
         {items.map((item) => {
           const active =
             item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);

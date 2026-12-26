@@ -61,7 +61,7 @@ export default async function AkunDetailPage({
             <Link href="/admin/akun">
               <button
                 type="button"
-                className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50"
+                className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50"
               >
                 ← Kembali
               </button>

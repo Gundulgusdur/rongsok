@@ -7,7 +7,7 @@ export default async function PortalLayout({ children }: { children: React.React
 
   return (
     <div className="min-h-screen pb-20">
-      <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white px-4 py-3">
+      <header className="sticky top-0 z-10 border-b border-neutral-300 bg-white px-4 py-3">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[11px] text-neutral-400">Portal Penabung Sampah</p>

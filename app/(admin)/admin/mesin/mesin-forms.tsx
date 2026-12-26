@@ -10,7 +10,7 @@ type MachineOption = { id: string; modelName: string };
 export function MaintenanceLogForm({ machines }: { machines: MachineOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(addMaintenanceLogAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <h2 className="text-sm font-semibold">Catat Perawatan</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Mesin">
@@ -70,7 +70,7 @@ export function ChecklistItemForm({
     <form
       action={action}
       className={`flex flex-wrap items-center gap-2 rounded-xl border p-2 ${
-        overdue && !isDone ? "border-red-300 bg-red-50" : "border-neutral-200 bg-white"
+        overdue && !isDone ? "border-red-300 bg-red-50" : "border-neutral-300 bg-white"
       }`}
     >
       <input type="hidden" name="id" value={id} />

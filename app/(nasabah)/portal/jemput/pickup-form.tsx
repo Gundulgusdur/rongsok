@@ -7,7 +7,7 @@ import { PrimaryButton, ErrorBanner, Field, inputCls, textareaCls } from "@/comp
 export function PickupForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(requestPickupAction, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+    <form action={action} className="space-y-3 nb-card p-4">
       <h2 className="text-sm font-semibold">Ajukan Penjemputan</h2>
       <p className="text-xs text-neutral-500">
         Sampahmu terlalu banyak? Admin akan menjemput ke alamatmu.
