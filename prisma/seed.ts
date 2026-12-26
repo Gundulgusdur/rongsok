@@ -4,9 +4,35 @@
  * Idempoten: aman dijalankan berulang.
  */
 import bcrypt from "bcryptjs";
+import { MENUS } from "@/lib/menu";
 import { db } from "./db";
 
 async function main() {
+  // ---------- Role bawaan (role dinamis — bisa ditambah lewat /admin/roles) ----------
+  const adminPerms = MENUS.filter((m) => m.area === "ADMIN").map((m) => m.key);
+  const portalPerms = MENUS.filter((m) => m.area === "PORTAL").map((m) => m.key);
+
+  let adminRole = await db.orm.public.Role.where({ name: "ADMIN" }).first();
+  if (!adminRole) {
+    adminRole = await db.orm.public.Role.create({
+      name: "ADMIN",
+      label: "Admin",
+      area: "ADMIN",
+      permissions: adminPerms,
+      isSystem: true,
+    });
+  }
+  let nasabahRole = await db.orm.public.Role.where({ name: "NASABAH" }).first();
+  if (!nasabahRole) {
+    nasabahRole = await db.orm.public.Role.create({
+      name: "NASABAH",
+      label: "Nasabah",
+      area: "PORTAL",
+      permissions: portalPerms,
+      isSystem: true,
+    });
+  }
+
   // ---------- Cabang default ----------
   let branch = await db.orm.public.Branch.where({ code: "BS01" }).first();
   if (!branch) {
@@ -21,7 +47,7 @@ async function main() {
   let admin = await db.orm.public.User.where({ phone: "081100000000" }).first();
   if (!admin) {
     admin = await db.orm.public.User.create({
-      role: "ADMIN",
+      role: adminRole.name,
       name: "Admin Bank Sampah",
       phone: "081100000000",
       email: "admin@banksampah.test",
@@ -37,7 +63,7 @@ async function main() {
     .first();
   if (!existingNasabah) {
     const nasabah = await db.orm.public.User.create({
-      role: "NASABAH",
+      role: nasabahRole.name,
       name: "Budi Santoso",
       phone: "081234567890",
       email: "budi@contoh.test",

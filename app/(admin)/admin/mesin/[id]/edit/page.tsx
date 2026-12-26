@@ -8,7 +8,7 @@ import { MachineForm } from "../../machine-form";
 export const metadata = { title: "Edit Mesin" };
 
 export default async function EditMachinePage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireAdmin("mesin");
   const { id } = await params;
   if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 

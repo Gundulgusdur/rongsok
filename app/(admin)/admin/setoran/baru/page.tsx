@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
+import { roleNamesByArea } from "@/lib/roles";
 import { listCatalog } from "@/lib/services/pricing";
 import { PageHeader } from "@/components/ui";
 import { SetoranForm } from "./setoran-form";
@@ -8,11 +9,12 @@ import { SetoranForm } from "./setoran-form";
 export const metadata = { title: "Setoran Baru" };
 
 export default async function NewSetoranPage() {
-  await requireAdmin();
+  await requireAdmin("setoran");
 
+  const portalRoleNames = await roleNamesByArea("PORTAL");
   const [users, catalog] = await Promise.all([
     db.orm.public.User
-      .where((u) => and(u.role.eq("NASABAH"), u.status.eq("ACTIVE"), u.deletedAt.isNull()))
+      .where((u) => and(u.role.in(portalRoleNames), u.status.eq("ACTIVE"), u.deletedAt.isNull()))
       .include("profile")
       .orderBy((u) => u.name.asc())
       .all(),

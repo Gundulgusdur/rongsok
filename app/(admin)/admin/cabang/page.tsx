@@ -7,7 +7,7 @@ import { deactivateBranchAction } from "./actions";
 export const metadata = { title: "Cabang" };
 
 export default async function CabangPage() {
-  await requireAdmin();
+  await requireAdmin("cabang");
 
   const [branches, users] = await Promise.all([
     db.orm.public.Branch.orderBy((b) => b.code.asc()).all(),

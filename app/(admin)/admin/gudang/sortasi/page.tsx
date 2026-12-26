@@ -9,7 +9,7 @@ import { SortForm } from "./sort-form";
 export const metadata = { title: "Sortasi" };
 
 export default async function GudangSortasiPage() {
-  await requireAdmin();
+  await requireAdmin("gudang");
 
   const rawWh = await db.orm.public.Warehouse.where({ code: WAREHOUSES.RAW }).first();
   const rawItems = rawWh

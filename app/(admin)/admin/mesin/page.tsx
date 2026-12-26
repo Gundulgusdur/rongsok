@@ -16,7 +16,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 export default async function MesinPage() {
-  await requireAdmin();
+  await requireAdmin("mesin");
 
   const [machines, logs, checklist] = await Promise.all([
     db.orm.public.Machine

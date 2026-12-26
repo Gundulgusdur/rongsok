@@ -5,7 +5,7 @@ import { formatIDR, formatKg, formatNumber, formatDateTimeWIB } from "@/lib/form
 import Link from "next/link";
 
 export default async function PortalHomePage() {
-  const { user, profile } = await requireNasabah();
+  const { user, profile } = await requireNasabah("portal");
 
   let summary: { saldo: number; totalKg: number; totalTransaksi: number } | null = null;
   if (profile) {

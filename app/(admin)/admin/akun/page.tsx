@@ -3,21 +3,23 @@ import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and, or } from "@prisma/orm-postgres/orm-client";
 import { formatDateWIB } from "@/lib/format";
+import { listRoles } from "@/lib/roles";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
 
 export const metadata = { title: "Akun & Role" };
-
-const ROLE_TONE: Record<string, "blue" | "green"> = { ADMIN: "blue", NASABAH: "green" };
 
 export default async function AkunListPage({
   searchParams,
 }: {
   searchParams: Promise<{ q?: string; role?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("akun");
   const sp = await searchParams;
   const query = sp.q?.trim();
-  const roleFilter = sp.role === "ADMIN" || sp.role === "NASABAH" ? sp.role : null;
+  const roles = await listRoles();
+  const roleFilter = roles.some((r) => r.name === sp.role) ? sp.role! : null;
+  const roleLabel = new Map(roles.map((r) => [r.name, r.label]));
+  const roleArea = new Map(roles.map((r) => [r.name, r.area]));
 
   const users = await db.orm.public.User
     .where((u) =>
@@ -39,17 +41,11 @@ export default async function AkunListPage({
     .orderBy((u) => u.createdAt.desc())
     .all();
 
-  const tabs = [
-    { key: "", label: "Semua" },
-    { key: "ADMIN", label: "Admin" },
-    { key: "NASABAH", label: "Nasabah" },
-  ];
-
   return (
     <div>
       <PageHeader
         title="Akun & Role"
-        description="Buat, edit, nonaktifkan akun Admin & Nasabah, serta reset kata sandi."
+        description="Buat, edit, nonaktifkan akun, dan terapkan role dinamis ke tiap akun."
         action={
           <Link href="/admin/akun/new">
             <SecondaryButton>+ Buat Akun</SecondaryButton>
@@ -69,18 +65,30 @@ export default async function AkunListPage({
           <SecondaryButton type="submit">Cari</SecondaryButton>
         </form>
         <div className="flex flex-wrap gap-1.5">
-          {tabs.map((t) => {
-            const active = (roleFilter ?? "") === t.key;
-            const href = t.key ? `/admin/akun?role=${t.key}` : "/admin/akun";
+          <Link
+            href={query ? `/admin/akun?q=${encodeURIComponent(query)}` : "/admin/akun"}
+            className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+              !roleFilter
+                ? "bg-emerald-600 text-white"
+                : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+            }`}
+          >
+            Semua
+          </Link>
+          {roles.map((r) => {
+            const active = roleFilter === r.name;
+            const href = `/admin/akun?role=${r.name}${query ? `&q=${encodeURIComponent(query)}` : ""}`;
             return (
               <Link
-                key={t.key}
-                href={query ? `${href}${t.key ? "&" : "?"}q=${encodeURIComponent(query)}` : href}
+                key={r.name}
+                href={href}
                 className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-                  active ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                  active
+                    ? "bg-emerald-600 text-white"
+                    : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
                 }`}
               >
-                {t.label}
+                {r.label}
               </Link>
             );
           })}
@@ -107,7 +115,9 @@ export default async function AkunListPage({
               <Td>{u.phone}</Td>
               <Td>{u.email ?? "—"}</Td>
               <Td>
-                <Badge tone={ROLE_TONE[u.role] ?? "neutral"}>{u.role}</Badge>
+                <Badge tone={roleArea.get(u.role) === "ADMIN" ? "blue" : "green"}>
+                  {roleLabel.get(u.role) ?? u.role}
+                </Badge>
               </Td>
               <Td>
                 {u.status === "ACTIVE" ? (

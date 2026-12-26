@@ -96,6 +96,10 @@
       "model": "ProductionBatch",
       "namespace": "public"
     },
+    "Role": {
+      "model": "Role",
+      "namespace": "public"
+    },
     "ShipmentItem": {
       "model": "ShipmentItem",
       "namespace": "public"
@@ -292,6 +296,19 @@
               }
             ]
           },
+          "role_area": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "ADMIN",
+                "value": "ADMIN"
+              },
+              {
+                "name": "PORTAL",
+                "value": "PORTAL"
+              }
+            ]
+          },
           "shipment_status": {
             "codecId": "pg/text@1",
             "members": [
@@ -323,19 +340,6 @@
               {
                 "name": "DONE",
                 "value": "DONE"
-              }
-            ]
-          },
-          "user_role": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "ADMIN",
-                "value": "ADMIN"
-              },
-              {
-                "name": "NASABAH",
-                "value": "NASABAH"
               }
             ]
           },
@@ -4183,6 +4187,125 @@
               "table": "ProductionBatch"
             }
           },
+          "Role": {
+            "fields": {
+              "area": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "role_area",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "deletedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "isSystem": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "label": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "permissions": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "area": {
+                  "column": "area"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "deletedAt": {
+                  "column": "deletedAt"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "isSystem": {
+                  "column": "isSystem"
+                },
+                "label": {
+                  "column": "label"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "permissions": {
+                  "column": "permissions"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Role"
+            }
+          },
           "ShipmentItem": {
             "fields": {
               "bags": {
@@ -4700,12 +4823,6 @@
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "user_role",
-                  "namespaceId": "public",
-                  "plane": "domain"
                 }
               },
               "status": {
@@ -8319,6 +8436,103 @@
                 }
               ]
             },
+            "Role": {
+              "checks": [
+                {
+                  "expression": "\"area\" IN ('ADMIN', 'PORTAL')",
+                  "name": "Role_area_check_62815c00",
+                  "prefix": "Role_area_check"
+                },
+                {
+                  "expression": "array_position(\"permissions\", NULL) IS NULL",
+                  "name": "Role_permissions_elem_not_null_318e2952",
+                  "prefix": "Role_permissions_elem_not_null"
+                }
+              ],
+              "columns": {
+                "area": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "role_area",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "deletedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "isSystem": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "label": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "permissions": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "many": {
+                    "elementNullable": false
+                  },
+                  "nullable": false
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "name"
+                  ]
+                }
+              ]
+            },
             "ShipmentItem": {
               "columns": {
                 "bags": {
@@ -8708,11 +8922,6 @@
             "User": {
               "checks": [
                 {
-                  "expression": "\"role\" IN ('ADMIN', 'NASABAH')",
-                  "name": "User_role_check_a44d964f",
-                  "prefix": "User_role_check"
-                },
-                {
                   "expression": "\"status\" IN ('ACTIVE', 'INACTIVE', 'PENDING')",
                   "name": "User_status_check_1d940031",
                   "prefix": "User_status_check"
@@ -8768,13 +8977,7 @@
                 "role": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false,
-                  "valueSet": {
-                    "entityKind": "valueSet",
-                    "entityName": "user_role",
-                    "namespaceId": "public",
-                    "plane": "storage"
-                  }
+                  "nullable": false
                 },
                 "status": {
                   "codecId": "pg/text@1",
@@ -9303,6 +9506,13 @@
                 "RESIDU"
               ]
             },
+            "role_area": {
+              "kind": "valueSet",
+              "values": [
+                "ADMIN",
+                "PORTAL"
+              ]
+            },
             "shipment_status": {
               "kind": "valueSet",
               "values": [
@@ -9317,13 +9527,6 @@
               "values": [
                 "DRAFT",
                 "DONE"
-              ]
-            },
-            "user_role": {
-              "kind": "valueSet",
-              "values": [
-                "ADMIN",
-                "NASABAH"
               ]
             },
             "user_status": {
@@ -9356,10 +9559,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b6160cb49093d1719396395ce5704c5e248605e068deb98e4dc4b537bc11e108"
+    "storageHash": "4f794dce6e5bb05841b10cddb8662aeee22af0b8fc2b608279d9c87451517989"
   },
   "execution": {
-    "executionHash": "3cc5dd30f615a713389ea570141988656b40b2b630cfc5b4241f9f4b81522459",
+    "executionHash": "c20039b9c0beb63d13b15277d56109abf2c30b720307d82414038f33123b2598",
     "mutations": {
       "defaults": [
         {
@@ -10157,6 +10360,52 @@
           },
           "ref": {
             "entry": "ProductionBatch",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "Role",
+            "field": "createdAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "Role",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "Role",
             "field": "updatedAt",
             "namespace": "public"
           }

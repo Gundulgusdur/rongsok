@@ -21,7 +21,7 @@ export default async function LaporanPage({
 }: {
   searchParams: Promise<{ from?: string; to?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("laporan");
   const sp = await searchParams;
   const def = monthRange();
   const from = sp.from ? new Date(`${sp.from}T00:00:00`) : def.from;

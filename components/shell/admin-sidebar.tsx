@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ADMIN_NAV } from "./nav-data";
+import { MENUS } from "@/lib/menu";
 
-export function AdminSidebar() {
+export function AdminSidebar({ permissions }: { permissions: readonly string[] }) {
   const pathname = usePathname();
+  const items = MENUS.filter(
+    (m) => m.area === "ADMIN" && m.inNav && permissions.includes(m.key),
+  );
 
   return (
     <>
@@ -21,7 +24,7 @@ export function AdminSidebar() {
           </div>
         </div>
         <nav className="flex-1 space-y-0.5 overflow-y-auto p-2">
-          {ADMIN_NAV.map((item) => {
+          {items.map((item) => {
             const active =
               item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
             return (
@@ -44,7 +47,7 @@ export function AdminSidebar() {
 
       {/* Nav chip horizontal untuk mobile/tablet */}
       <div className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-neutral-200 bg-white px-3 py-2 md:hidden print:hidden">
-        {ADMIN_NAV.map((item) => {
+        {items.map((item) => {
           const active =
             item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
           return (

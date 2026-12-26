@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'b6160cb49093d1719396395ce5704c5e248605e068deb98e4dc4b537bc11e108'>;
+  StorageHashBase<'4f794dce6e5bb05841b10cddb8662aeee22af0b8fc2b608279d9c87451517989'>;
 export type ExecutionHash =
-  ExecutionHashBase<'3cc5dd30f615a713389ea570141988656b40b2b630cfc5b4241f9f4b81522459'>;
+  ExecutionHashBase<'c20039b9c0beb63d13b15277d56109abf2c30b720307d82414038f33123b2598'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -353,14 +353,13 @@ type FieldTypeOverrides = {
           readonly input: 'RAW' | 'SORTED' | 'FLAKES';
         };
       };
+      readonly Role: {
+        readonly area: { readonly output: 'ADMIN' | 'PORTAL'; readonly input: 'ADMIN' | 'PORTAL' };
+      };
       readonly StockOpname: {
         readonly status: { readonly output: 'DRAFT' | 'DONE'; readonly input: 'DRAFT' | 'DONE' };
       };
       readonly User: {
-        readonly role: {
-          readonly output: 'ADMIN' | 'NASABAH';
-          readonly input: 'ADMIN' | 'NASABAH';
-        };
         readonly status: {
           readonly output: 'ACTIVE' | 'INACTIVE' | 'PENDING';
           readonly input: 'ACTIVE' | 'INACTIVE' | 'PENDING';
@@ -451,11 +450,13 @@ type ColumnTypeOverrides = {
         readonly input: 'RAW' | 'SORTED' | 'FLAKES';
       };
     };
+    readonly Role: {
+      readonly area: { readonly output: 'ADMIN' | 'PORTAL'; readonly input: 'ADMIN' | 'PORTAL' };
+    };
     readonly StockOpname: {
       readonly status: { readonly output: 'DRAFT' | 'DONE'; readonly input: 'DRAFT' | 'DONE' };
     };
     readonly User: {
-      readonly role: { readonly output: 'ADMIN' | 'NASABAH'; readonly input: 'ADMIN' | 'NASABAH' };
       readonly status: {
         readonly output: 'ACTIVE' | 'INACTIVE' | 'PENDING';
         readonly input: 'ACTIVE' | 'INACTIVE' | 'PENDING';
@@ -857,6 +858,18 @@ export namespace Models {
     readonly [RelationKeys]?:
       'branch' | 'consumables' | 'machine' | 'outputCategory' | 'sourceCategory';
   };
+  export type public_Role = {
+    area: FieldOutputTypes['public']['Role']['area'];
+    createdAt: FieldOutputTypes['public']['Role']['createdAt'];
+    deletedAt: FieldOutputTypes['public']['Role']['deletedAt'];
+    id: FieldOutputTypes['public']['Role']['id'];
+    isSystem: FieldOutputTypes['public']['Role']['isSystem'];
+    label: FieldOutputTypes['public']['Role']['label'];
+    name: FieldOutputTypes['public']['Role']['name'];
+    permissions: FieldOutputTypes['public']['Role']['permissions'];
+    updatedAt: FieldOutputTypes['public']['Role']['updatedAt'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_ShipmentItem = {
     bags: FieldOutputTypes['public']['ShipmentItem']['bags'];
     categoryId: FieldOutputTypes['public']['ShipmentItem']['categoryId'];
@@ -1005,6 +1018,7 @@ export declare const models: {
     PlasticCategory: Models.public_PlasticCategory;
     PriceHistory: Models.public_PriceHistory;
     ProductionBatch: Models.public_ProductionBatch;
+    Role: Models.public_Role;
     ShipmentItem: Models.public_ShipmentItem;
     StockOpname: Models.public_StockOpname;
     StockOpnameItem: Models.public_StockOpnameItem;
@@ -3376,6 +3390,75 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly Role: {
+              columns: {
+                readonly area: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly deletedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly isSystem: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly label: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly permissions: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: { readonly elementNullable: false };
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['name'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly ShipmentItem: {
               columns: {
                 readonly bags: {
@@ -4111,6 +4194,10 @@ type ContractBase = Omit<
               readonly kind: 'valueSet';
               readonly values: readonly ['PET', 'PP', 'LD', 'HDPE', 'RESIDU'];
             };
+            readonly role_area: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['ADMIN', 'PORTAL'];
+            };
             readonly shipment_status: {
               readonly kind: 'valueSet';
               readonly values: readonly ['DISPATCHED', 'RECEIVED', 'RECONCILED', 'INVOICED'];
@@ -4118,10 +4205,6 @@ type ContractBase = Omit<
             readonly stock_opname_status: {
               readonly kind: 'valueSet';
               readonly values: readonly ['DRAFT', 'DONE'];
-            };
-            readonly user_role: {
-              readonly kind: 'valueSet';
-              readonly values: readonly ['ADMIN', 'NASABAH'];
             };
             readonly user_status: {
               readonly kind: 'valueSet';
@@ -4220,6 +4303,7 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ProductionBatch';
     };
+    readonly Role: { readonly namespace: 'public' & NamespaceId; readonly model: 'Role' };
     readonly ShipmentItem: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ShipmentItem';
@@ -6661,6 +6745,75 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly Role: {
+            readonly fields: {
+              readonly area: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly deletedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly isSystem: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly label: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly permissions: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly many: { readonly elementNullable: false };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'Role';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly area: { readonly column: 'area' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly deletedAt: { readonly column: 'deletedAt' };
+                readonly id: { readonly column: 'id' };
+                readonly isSystem: { readonly column: 'isSystem' };
+                readonly label: { readonly column: 'label' };
+                readonly name: { readonly column: 'name' };
+                readonly permissions: { readonly column: 'permissions' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
           readonly ShipmentItem: {
             readonly fields: {
               readonly bags: {
@@ -7463,6 +7616,13 @@ type ContractBase = Omit<
               { readonly name: 'RESIDU'; readonly value: 'RESIDU' },
             ];
           };
+          readonly role_area: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+              { readonly name: 'PORTAL'; readonly value: 'PORTAL' },
+            ];
+          };
           readonly shipment_status: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -7477,13 +7637,6 @@ type ContractBase = Omit<
             readonly members: readonly [
               { readonly name: 'DRAFT'; readonly value: 'DRAFT' },
               { readonly name: 'DONE'; readonly value: 'DONE' },
-            ];
-          };
-          readonly user_role: {
-            readonly codecId: 'pg/text@1';
-            readonly members: readonly [
-              { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
-              { readonly name: 'NASABAH'; readonly value: 'NASABAH' },
             ];
           };
           readonly user_status: {
@@ -7557,6 +7710,10 @@ type ContractBase = Omit<
             { readonly name: 'HDPE'; readonly value: 'HDPE' },
             { readonly name: 'RESIDU'; readonly value: 'RESIDU' },
           ];
+          readonly role_area: readonly [
+            { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+            { readonly name: 'PORTAL'; readonly value: 'PORTAL' },
+          ];
           readonly shipment_status: readonly [
             { readonly name: 'DISPATCHED'; readonly value: 'DISPATCHED' },
             { readonly name: 'RECEIVED'; readonly value: 'RECEIVED' },
@@ -7566,10 +7723,6 @@ type ContractBase = Omit<
           readonly stock_opname_status: readonly [
             { readonly name: 'DRAFT'; readonly value: 'DRAFT' },
             { readonly name: 'DONE'; readonly value: 'DONE' },
-          ];
-          readonly user_role: readonly [
-            { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
-            { readonly name: 'NASABAH'; readonly value: 'NASABAH' },
           ];
           readonly user_status: readonly [
             { readonly name: 'ACTIVE'; readonly value: 'ACTIVE' },
@@ -8256,6 +8409,43 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'ProductionBatch';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Role';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv7'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Role';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Role';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };

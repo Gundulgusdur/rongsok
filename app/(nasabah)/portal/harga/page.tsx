@@ -29,7 +29,7 @@ const GUIDE = [
 ];
 
 export default async function PortalHargaPage() {
-  const { profile } = await requireNasabah();
+  const { profile } = await requireNasabah("harga");
   const catalog = await listCatalog({ stage: "SORTED", onlyActive: true });
   void profile;
 

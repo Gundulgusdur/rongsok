@@ -4,7 +4,10 @@ declare module "next-auth" {
   interface Session {
     user: {
       id: string;
-      role: "ADMIN" | "NASABAH";
+      /** Nama role (Role.name) — role dinamis. */
+      role: string;
+      /** Area akses role. */
+      area: "ADMIN" | "PORTAL";
       name: string;
     } & DefaultSession["user"];
   }
@@ -15,6 +18,7 @@ declare module "next-auth" {
 declare module "@auth/core/jwt" {
   interface JWT {
     uid?: string;
-    role?: "ADMIN" | "NASABAH";
+    role?: string;
+    area?: "ADMIN" | "PORTAL";
   }
 }

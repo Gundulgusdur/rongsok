@@ -18,7 +18,7 @@ export default async function PortalRiwayatPage({
 }: {
   searchParams: Promise<{ from?: string; to?: string }>;
 }) {
-  const { user, profile } = await requireNasabah();
+  const { user, profile } = await requireNasabah("riwayat");
   const sp = await searchParams;
 
   if (!profile) {

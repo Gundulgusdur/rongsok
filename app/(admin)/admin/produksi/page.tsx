@@ -8,7 +8,7 @@ import { PageHeader, Card, Badge, Table, Th, Td, EmptyRow, SecondaryButton } fro
 export const metadata = { title: "Produksi" };
 
 export default async function ProduksiPage() {
-  await requireAdmin();
+  await requireAdmin("produksi");
 
   const [batches, machines, capacity] = await Promise.all([
     db.orm.public.ProductionBatch

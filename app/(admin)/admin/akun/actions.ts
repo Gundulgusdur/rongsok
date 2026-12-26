@@ -22,7 +22,7 @@ export async function createAkunAction(_prev: FormState, formData: FormData): Pr
   let userId: string;
   try {
     const { user } = await createAkun({
-      role: formData.get("role") === "NASABAH" ? "NASABAH" : "ADMIN",
+      role: String(formData.get("role") ?? ""),
       name: String(formData.get("name") ?? ""),
       phone: String(formData.get("phone") ?? ""),
       email: String(formData.get("email") ?? ""),
@@ -48,7 +48,7 @@ export async function updateAkunAction(_prev: FormState, formData: FormData): Pr
       name: String(formData.get("name") ?? ""),
       phone: String(formData.get("phone") ?? ""),
       email: String(formData.get("email") ?? ""),
-      role: formData.get("role") === "NASABAH" ? "NASABAH" : "ADMIN",
+      role: String(formData.get("role") ?? ""),
       branchId: String(formData.get("branchId") ?? ""),
       status: (["ACTIVE", "INACTIVE", "PENDING"] as const).includes(
         String(formData.get("status")) as AkunStatus,

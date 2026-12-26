@@ -6,7 +6,7 @@ import { OpnameForm } from "./opname-form";
 export const metadata = { title: "Stock Opname" };
 
 export default async function GudangOpnamePage() {
-  await requireAdmin();
+  await requireAdmin("gudang");
 
   const [warehouses, items] = await Promise.all([
     db.orm.public.Warehouse.all(),

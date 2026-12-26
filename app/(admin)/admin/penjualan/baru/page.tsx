@@ -8,7 +8,7 @@ import { ShipmentForm } from "./shipment-form";
 export const metadata = { title: "Surat Jalan Baru" };
 
 export default async function NewShipmentPage() {
-  await requireAdmin();
+  await requireAdmin("penjualan");
 
   const [offtakers, fgWh] = await Promise.all([
     db.orm.public.Offtaker

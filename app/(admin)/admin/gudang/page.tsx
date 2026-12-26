@@ -18,7 +18,7 @@ export default async function GudangPage({
 }: {
   searchParams: Promise<{ opname?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("gudang");
   const { opname } = await searchParams;
   const { perWarehouse, lowStock } = await getWarehouseOverview();
 

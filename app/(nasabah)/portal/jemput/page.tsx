@@ -7,7 +7,7 @@ import { PickupForm } from "./pickup-form";
 export const metadata = { title: "Penjemputan" };
 
 export default async function PortalJemputPage() {
-  const { user } = await requireNasabah();
+  const { user } = await requireNasabah("jemput");
 
   const requests = await db.orm.public.PickupRequest
     .where({ nasabahId: user.id })

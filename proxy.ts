@@ -24,17 +24,17 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const role = session.user.role;
+  const area = session.user.area;
 
   if (pathname === "/" || pathname === "/login") {
-    return NextResponse.redirect(new URL(role === "ADMIN" ? "/admin" : "/portal", request.nextUrl));
+    return NextResponse.redirect(new URL(area === "ADMIN" ? "/admin" : "/portal", request.nextUrl));
   }
 
-  if (isAdminArea && role !== "ADMIN") {
+  if (isAdminArea && area !== "ADMIN") {
     return NextResponse.redirect(new URL("/portal", request.nextUrl));
   }
 
-  if (isPortalArea && role !== "NASABAH") {
+  if (isPortalArea && area !== "PORTAL") {
     return NextResponse.redirect(new URL("/admin", request.nextUrl));
   }
 

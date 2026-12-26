@@ -68,10 +68,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         attempts.delete(identifier.toLowerCase());
+        // Ambil area role dari tabel Role (role dinamis) — fallback PORTAL.
+        const roleRow = await db.orm.public.Role.where({ name: user.role }).first();
         return {
           id: user.id,
           name: user.name,
-          role: user.role,
+          role: roleRow?.name ?? user.role,
+          area: roleRow?.area ?? "PORTAL",
         };
       },
     }),
@@ -80,7 +83,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     jwt({ token, user }) {
       if (user) {
         token.uid = user.id;
-        token.role = (user as { role?: "ADMIN" | "NASABAH" }).role;
+        token.role = (user as { role?: string }).role;
+        token.area = (user as { area?: "ADMIN" | "PORTAL" }).area;
         token.name = user.name ?? "";
       }
       return token;
@@ -89,6 +93,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (session.user) {
         session.user.id = token.uid ?? "";
         session.user.role = token.role ?? "NASABAH";
+        // Sesi lama (sebelum area ada di JWT): turunkan dari role.
+        session.user.area =
+          token.area ?? (token.role === "ADMIN" ? "ADMIN" : "PORTAL");
         session.user.name = token.name ?? session.user.name ?? "";
       }
       return session;

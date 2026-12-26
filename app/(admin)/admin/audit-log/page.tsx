@@ -23,7 +23,7 @@ export default async function AuditLogPage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("audit-log");
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page ?? "1") || 1);
 

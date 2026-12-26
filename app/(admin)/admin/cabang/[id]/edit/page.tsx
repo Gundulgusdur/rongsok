@@ -8,7 +8,7 @@ import { BranchForm } from "../../branch-form";
 export const metadata = { title: "Edit Cabang" };
 
 export default async function EditBranchPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireAdmin("cabang");
   const { id } = await params;
   if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 

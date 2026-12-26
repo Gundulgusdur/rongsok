@@ -18,7 +18,7 @@ export default async function PenarikanPage({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("penarikan");
   const sp = await searchParams;
   const status = sp.status ?? "all";
 

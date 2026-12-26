@@ -49,7 +49,8 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
 
   // Redirect ke rumah role lewat "/" (cookie sudah terbukti ada → request
-  // berikutnya terautentikasi; RootPage yang memilih /admin atau /portal).
+  // berikutnya terautentikasi; RootPage yang memilih /admin atau /portal
+  // berdasarkan area role).
   const cb = parsed.data.callbackUrl;
   const safeCb =
     cb && cb.startsWith("/") && !cb.startsWith("//") && cb !== "/" ? cb : null;

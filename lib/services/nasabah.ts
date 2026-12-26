@@ -30,6 +30,8 @@ export async function registerNasabah(params: {
   defaultMethod?: "CASH" | "TRANSFER";
   accountNo?: string;
   adminId?: string;
+  /** Nama role (Role.name) — default NASABAH; bisa role portal lain. */
+  roleName?: string;
 }) {
   const phone = params.phone.trim();
   const email = params.email?.trim() || null;
@@ -49,7 +51,7 @@ export async function registerNasabah(params: {
     if (accountExists) throw new Error(`Nomor rekening ${accountNo} sudah dipakai.`);
 
     const user = await tx.orm.public.User.create({
-      role: "NASABAH",
+      role: params.roleName ?? "NASABAH",
       name: params.name.trim(),
       phone,
       email,
@@ -73,7 +75,7 @@ export async function registerNasabah(params: {
         action: "CREATE",
         tableName: "User",
         recordId: user.id,
-        newValue: { name: params.name, phone, accountNo, role: "NASABAH" },
+        newValue: { name: params.name, phone, accountNo, role: params.roleName ?? "NASABAH" },
       },
       tx,
     );

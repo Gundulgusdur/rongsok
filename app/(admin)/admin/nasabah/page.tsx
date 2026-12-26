@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and, or } from "@prisma/orm-postgres/orm-client";
+import { roleNamesByArea } from "@/lib/roles";
 import { formatIDR, formatDateWIB } from "@/lib/format";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
 
@@ -14,15 +15,16 @@ export default async function NasabahListPage({
   params: Promise<Record<string, string>>;
   searchParams: Promise<{ q?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("nasabah");
   const { q } = await searchParams;
   void params;
 
   const query = q?.trim();
+  const portalRoleNames = await roleNamesByArea("PORTAL");
   const users = await db.orm.public.User
     .where((u) =>
       and(
-        u.role.eq("NASABAH"),
+        u.role.in(portalRoleNames),
         u.deletedAt.isNull(),
         ...(query
           ? [or(u.name.ilike(`%${query}%`), u.phone.ilike(`%${query}%`))]

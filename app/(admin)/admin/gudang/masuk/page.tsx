@@ -7,7 +7,7 @@ import { RawIntakeForm, SuppliesIntakeForm } from "./intake-forms";
 export const metadata = { title: "Pemasukan Gudang" };
 
 export default async function GudangMasukPage() {
-  await requireAdmin();
+  await requireAdmin("gudang");
 
   const [catalog, consumables] = await Promise.all([
     listCatalog({ onlyActive: true }),

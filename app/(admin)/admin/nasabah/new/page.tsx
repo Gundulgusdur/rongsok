@@ -5,7 +5,7 @@ import { NasabahForm } from "../nasabah-form";
 export const metadata = { title: "Daftar Nasabah" };
 
 export default async function NewNasabahPage() {
-  await requireAdmin();
+  await requireAdmin("nasabah");
   return (
     <div>
       <PageHeader

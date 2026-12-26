@@ -9,7 +9,7 @@ import { BaggingForm } from "./bagging-form";
 export const metadata = { title: "Pengemasan Lot" };
 
 export default async function KemasanPage() {
-  await requireAdmin();
+  await requireAdmin("gudang");
 
   const fgWh = await db.orm.public.Warehouse.where({ code: WAREHOUSES.FG }).first();
   const fgItems = fgWh

@@ -12,7 +12,7 @@ export default async function SetoranListPage({
 }: {
   searchParams: Promise<{ q?: string; from?: string; to?: string; status?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("setoran");
   const sp = await searchParams;
   const q = sp.q?.trim();
   const status = sp.status ?? "all";

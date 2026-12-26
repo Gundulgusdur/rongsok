@@ -13,7 +13,7 @@ const STAGE_LABEL: Record<string, { label: string; tone: "neutral" | "green" | "
 };
 
 export default async function MasterDataPage() {
-  await requireAdmin();
+  await requireAdmin("master-data");
   const catalog = await listCatalog();
 
   return (

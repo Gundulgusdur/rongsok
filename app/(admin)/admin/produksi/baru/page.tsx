@@ -9,7 +9,7 @@ import { BatchForm } from "./batch-form";
 export const metadata = { title: "Batch Produksi Baru" };
 
 export default async function NewBatchPage() {
-  await requireAdmin();
+  await requireAdmin("produksi");
 
   const [catalog, machines, sortWh] = await Promise.all([
     listCatalog({ stage: "SORTED", onlyActive: true }),

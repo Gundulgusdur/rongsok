@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isUuid } from "@/lib/uuid";
 import { requireAdmin } from "@/lib/dal";
+import { getRoleByName } from "@/lib/roles";
 import { db } from "@/prisma/db";
 import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Card, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
@@ -17,12 +18,13 @@ const WITHDRAWAL_TONE: Record<string, "amber" | "blue" | "green" | "red"> = {
 };
 
 export default async function NasabahDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireAdmin("nasabah");
   const { id } = await params;
   if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 
   const user = await db.orm.public.User.where({ id }).include("profile").first();
-  if (!user || user.role !== "NASABAH") notFound();
+  const userRole = user ? await getRoleByName(user.role) : null;
+  if (!user || !userRole || userRole.area !== "PORTAL") notFound();
   const profile = user.profile;
 
   const [ledgers, deposits, withdrawals] = await Promise.all([

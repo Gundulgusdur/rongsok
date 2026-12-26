@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata = { title: "Penjemputan" };
 
 export default async function PenjemputanPage() {
-  await requireAdmin();
+  await requireAdmin("penjemputan");
 
   const requests = await db.orm.public.PickupRequest
     .include("nasabah")

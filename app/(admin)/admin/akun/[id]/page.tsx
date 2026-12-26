@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
+import { isUuid } from "@/lib/uuid";
+import { listRoles } from "@/lib/roles";
 import { formatDateWIB } from "@/lib/format";
 import { PageHeader, Card, Badge, Field } from "@/components/ui";
 import { AkunEditForm } from "../edit-form";
@@ -20,13 +22,17 @@ export default async function AkunDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("akun");
   const { id } = await params;
+  if (!isUuid(id)) notFound();
 
-  const user = await db.orm.public.User
-    .where((u) => u.id.eq(id))
-    .include("branch")
-    .first();
+  const [user, roles] = await Promise.all([
+    db.orm.public.User
+      .where((u) => u.id.eq(id))
+      .include("branch")
+      .first(),
+    listRoles(),
+  ]);
   if (!user || user.deletedAt) notFound();
 
   const branches = await db.orm.public.Branch
@@ -34,7 +40,11 @@ export default async function AkunDetailPage({
     .orderBy((b) => b.name.asc())
     .all();
 
-  const profile = user.role === "NASABAH"
+  const roleMap = new Map(roles.map((r) => [r.name, r]));
+  const role = roleMap.get(user.role);
+  const isPortal = role?.area === "PORTAL";
+
+  const profile = isPortal
     ? await db.orm.public.NasabahProfile.where((p) => p.userId.eq(user.id)).first()
     : null;
 
@@ -45,7 +55,7 @@ export default async function AkunDetailPage({
     <div className="space-y-6">
       <PageHeader
         title={user.name}
-        description={`Detail akun ${user.role === "ADMIN" ? "Admin" : "Nasabah"} · dibuat ${formatDateWIB(user.createdAt)}`}
+        description={`Detail akun ${role?.label ?? user.role} · dibuat ${formatDateWIB(user.createdAt)}`}
         action={
           <div className="flex gap-2">
             <Link href="/admin/akun">
@@ -62,7 +72,7 @@ export default async function AkunDetailPage({
 
       <Card>
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <Badge tone={user.role === "ADMIN" ? "blue" : "green"}>{user.role}</Badge>
+          <Badge tone={isPortal ? "green" : "blue"}>{role?.label ?? user.role}</Badge>
           <Badge tone={statusInfo.tone}>{statusInfo.text}</Badge>
           {user.branch ? <Badge tone="neutral">{user.branch.name}</Badge> : null}
           {isSelf ? <Badge tone="amber">Akun kamu</Badge> : null}
@@ -97,11 +107,11 @@ export default async function AkunDetailPage({
             name: user.name,
             phone: user.phone,
             email: user.email,
-            role: user.role as "ADMIN" | "NASABAH",
-            status: user.status as "ACTIVE" | "INACTIVE" | "PENDING",
+            role: user.role,
             branchId: user.branchId,
           }}
           branches={branches.map((b) => ({ id: b.id, name: b.name }))}
+          roles={roles.map((r) => ({ name: r.name, label: r.label, area: r.area }))}
           isSelf={isSelf}
         />
       </Card>

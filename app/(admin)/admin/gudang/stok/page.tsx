@@ -6,7 +6,7 @@ import { PageHeader, Table, Th, Td, EmptyRow, Badge } from "@/components/ui";
 export const metadata = { title: "Daftar Stok" };
 
 export default async function GudangStokPage() {
-  await requireAdmin();
+  await requireAdmin("gudang");
 
   const [warehouses, items, movements] = await Promise.all([
     db.orm.public.Warehouse.all(),

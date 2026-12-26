@@ -7,7 +7,7 @@ import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/c
 export const metadata = { title: "Master Offtaker" };
 
 export default async function OfftakerListPage() {
-  await requireAdmin();
+  await requireAdmin("penjualan");
 
   const offtakers = await db.orm.public.Offtaker
     .orderBy((o) => o.name.asc())

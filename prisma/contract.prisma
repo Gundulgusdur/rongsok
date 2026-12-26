@@ -17,10 +17,10 @@ capabilities {
 
 // ============ ENUM ============
 
-enum user_role {
+enum role_area {
   @@type("pg/text@1")
-  ADMIN = "ADMIN"
-  NASABAH = "NASABAH"
+  ADMIN = "ADMIN" // role yang mengakses panel admin (/admin)
+  PORTAL = "PORTAL" // role yang mengakses portal penabung (/portal)
 }
 
 enum user_status {
@@ -119,6 +119,20 @@ enum movement_ref_type {
 
 // ============ ORGANISASI & USER ============
 
+// Role DINAMIS (CRUD dari UI): kunci programatik = `name`, dipakai di session
+// & query user (User.role = nama role). Permissions = kunci menu (lihat nav-data).
+model Role {
+  id          Uuid       @id @onCreate(uuid(7))
+  name        String     @unique
+  label       String
+  area        role_area
+  permissions String[]
+  isSystem    Boolean    @default(false) // role bawaan (ADMIN/NASABAH): tak bisa dihapus
+  createdAt   temporal.CreatedAt
+  updatedAt   temporal.UpdatedAt
+  deletedAt   DateTime?
+}
+
 model Branch {
   id        Uuid    @id @onCreate(uuid(7))
   code      String  @unique
@@ -136,7 +150,7 @@ model Branch {
 
 model User {
   id           Uuid       @id @onCreate(uuid(7))
-  role         user_role
+  role         String // nama role (Role.name) — role dinamis, bukan enum lagi
   name         String
   phone        String     @unique // login identifier (FR-A1: nomor WhatsApp/email)
   email        String?    @unique

@@ -14,7 +14,7 @@ const SHIP_TONE: Record<string, "amber" | "blue" | "green"> = {
 };
 
 export default async function PenjualanPage() {
-  await requireAdmin();
+  await requireAdmin("penjualan");
 
   const [shipments, invoices, offtakers] = await Promise.all([
     db.orm.public.OfftakerShipment

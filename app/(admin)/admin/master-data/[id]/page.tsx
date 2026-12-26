@@ -11,7 +11,7 @@ import { PriceForm } from "./price-form";
 export const metadata = { title: "Kelola Kategori" };
 
 export default async function CategoryDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireAdmin("master-data");
   const { id } = await params;
   if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 

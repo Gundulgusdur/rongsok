@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useActionState } from "react";
+import { useState, useActionState } from "react";
 import Link from "next/link";
 import { createAkunAction, type FormState } from "./actions";
 import {
@@ -14,10 +13,20 @@ import {
 } from "@/components/ui";
 
 type BranchOption = { id: string; name: string };
+type RoleOption = { name: string; label: string; area: "ADMIN" | "PORTAL" };
 
-export function AkunForm({ branches }: { branches: BranchOption[] }) {
+export function AkunForm({
+  branches,
+  roles,
+}: {
+  branches: BranchOption[];
+  roles: RoleOption[];
+}) {
   const [state, action, pending] = useActionState<FormState, FormData>(createAkunAction, undefined);
-  const [role, setRole] = useState<"ADMIN" | "NASABAH">("ADMIN");
+  const defaultRole = roles.find((r) => r.area === "ADMIN") ?? roles[0];
+  const [roleName, setRoleName] = useState<string>(defaultRole?.name ?? "");
+
+  const selectedArea = roles.find((r) => r.name === roleName)?.area ?? "ADMIN";
 
   return (
     <form action={action} className="max-w-2xl">
@@ -25,16 +34,19 @@ export function AkunForm({ branches }: { branches: BranchOption[] }) {
         <Field label="Role">
           <select
             name="role"
-            value={role}
-            onChange={(e) => setRole(e.target.value === "NASABAH" ? "NASABAH" : "ADMIN")}
+            value={roleName}
+            onChange={(e) => setRoleName(e.target.value)}
             className={selectCls}
           >
-            <option value="ADMIN">Admin (akses panel admin)</option>
-            <option value="NASABAH">Nasabah (akses portal penabung)</option>
+            {roles.map((r) => (
+              <option key={r.name} value={r.name}>
+                {r.label} ({r.area === "ADMIN" ? "panel admin" : "portal"})
+              </option>
+            ))}
           </select>
         </Field>
         <Field label="Nama Lengkap">
-          <input name="name" required className={inputCls} placeholder="mis. Budi Santoso" />
+          <input name="name" required className={inputCls} placeholder="mis. Siti Aminah" />
         </Field>
         <Field label="Nomor WhatsApp (login)">
           <input name="phone" required className={inputCls} placeholder="0812345678" />
@@ -42,10 +54,10 @@ export function AkunForm({ branches }: { branches: BranchOption[] }) {
         <Field label="Email (opsional)">
           <input name="email" type="email" className={inputCls} />
         </Field>
-        <Field label="Kata Sandi Awal" hint="minimal 6 karakter">
+        <Field label="Kata Sandi Awal" hint="minimal 6 karakter; bisa diganti sendiri nanti">
           <input name="password" required minLength={6} className={inputCls} />
         </Field>
-        {role === "ADMIN" ? (
+        {selectedArea === "ADMIN" ? (
           <Field label="Cabang (opsional)">
             <select name="branchId" defaultValue="" className={selectCls}>
               <option value="">— Pusat (tanpa cabang) —</option>
@@ -59,9 +71,9 @@ export function AkunForm({ branches }: { branches: BranchOption[] }) {
         ) : null}
       </div>
 
-      {role === "NASABAH" ? (
+      {selectedArea === "PORTAL" ? (
         <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
-          Akun Nasabah otomatis mendapat nomor rekening tabungan (BS-0001, …) dan langsung bisa
+          Role area Portal otomatis mendapat nomor rekening tabungan (BS-…) dan langsung bisa
           masuk portal.
         </p>
       ) : null}

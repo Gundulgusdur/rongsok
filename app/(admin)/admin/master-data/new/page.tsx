@@ -5,7 +5,7 @@ import { CategoryForm } from "../category-form";
 export const metadata = { title: "Tambah Kategori" };
 
 export default async function NewCategoryPage() {
-  await requireAdmin();
+  await requireAdmin("master-data");
   return (
     <div>
       <PageHeader title="Tambah Kategori Plastik" description="Jenis (polimer) × warna × tahap." />

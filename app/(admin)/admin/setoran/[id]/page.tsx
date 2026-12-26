@@ -12,7 +12,7 @@ import { KoreksiForm } from "./koreksi-form";
 export const metadata = { title: "Detail Setoran" };
 
 export default async function SetoranDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireAdmin("setoran");
   const { id } = await params;
   if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 

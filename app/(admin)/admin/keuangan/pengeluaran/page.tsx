@@ -17,7 +17,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 export default async function PengeluaranPage() {
-  await requireAdmin();
+  await requireAdmin("keuangan");
 
   const expenses = await db.orm.public.CashExpense
     .orderBy((e) => e.date.desc())

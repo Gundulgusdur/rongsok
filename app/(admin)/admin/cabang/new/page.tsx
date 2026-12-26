@@ -5,7 +5,7 @@ import { BranchForm } from "../branch-form";
 export const metadata = { title: "Tambah Cabang" };
 
 export default async function NewBranchPage() {
-  await requireAdmin();
+  await requireAdmin("cabang");
   return (
     <div>
       <PageHeader title="Tambah Cabang" />

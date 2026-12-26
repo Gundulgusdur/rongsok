@@ -14,7 +14,7 @@ const STATUS_TONE: Record<string, "amber" | "blue" | "green" | "red"> = {
 };
 
 export default async function PortalTarikPage() {
-  const { user, profile } = await requireNasabah();
+  const { user, profile } = await requireNasabah("tarik");
 
   if (!profile) {
     return (

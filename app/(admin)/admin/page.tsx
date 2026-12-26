@@ -43,7 +43,7 @@ export default async function AdminDashboardPage({
 }: {
   searchParams: Promise<{ period?: string }>;
 }) {
-  const user = await requireAdmin();
+  const user = await requireAdmin("dashboard");
   const sp = await searchParams;
   const period = sp.period === "week" ? "week" : "month";
 

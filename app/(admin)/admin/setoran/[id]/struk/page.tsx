@@ -10,7 +10,7 @@ import { PrintButton } from "./print-button";
 export const metadata = { title: "Struk" };
 
 export default async function StrukPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireAdmin("setoran");
   const { id } = await params;
   if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 

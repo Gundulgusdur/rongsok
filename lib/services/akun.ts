@@ -3,9 +3,11 @@ import bcrypt from "bcryptjs";
 import { and } from "@prisma/orm-postgres/orm-client";
 import { db } from "@/prisma/db";
 import { recordAudit } from "@/lib/audit";
+import { getRoleByName, roleNamesByArea, type RoleArea } from "@/lib/roles";
 import { registerNasabah, resetNasabahPassword, nextAccountNo, type TxClient } from "./nasabah";
 
-export type AkunRole = "ADMIN" | "NASABAH";
+/** Nama role (Role.name) — role dinamis, bukan enum lagi. */
+export type AkunRole = string;
 export type AkunStatus = "ACTIVE" | "INACTIVE" | "PENDING";
 
 /** Cek unik phone/email (kecuali milik user sendiri). */
@@ -27,10 +29,27 @@ async function assertUnique(
   }
 }
 
+/** Jumlah admin aktif selain akun tertentu (guard "minimal satu admin"). */
+async function activeAdminCount(excludeUserId: string): Promise<number> {
+  const adminRoleNames = await roleNamesByArea("ADMIN");
+  if (adminRoleNames.length === 0) return 0;
+  const users = await db.orm.public.User
+    .where((u) =>
+      and(
+        u.role.in(adminRoleNames),
+        u.status.eq("ACTIVE"),
+        u.deletedAt.isNull(),
+        u.id.neq(excludeUserId),
+      ),
+    )
+    .aggregate((a) => ({ n: a.count() }));
+  return users.n;
+}
+
 /**
- * Buat akun baru (FR: Manajemen Akun & Role).
- * - NASABAH → delegasi ke registerNasabah (user + profil + no. rekening otomatis).
- * - ADMIN → user murni (tanpa profil penabung).
+ * Buat akun baru (Manajemen Akun & Role).
+ * - Role area PORTAL → delegasi ke registerNasabah (user + profil + no. rekening otomatis).
+ * - Role area ADMIN → user murni (tanpa profil penabung).
  */
 export async function createAkun(params: {
   role: AkunRole;
@@ -51,12 +70,16 @@ export async function createAkun(params: {
     throw new Error("Kata sandi minimal 6 karakter.");
   }
 
-  if (params.role === "NASABAH") {
+  const roleRow = await getRoleByName(params.role);
+  if (!roleRow) throw new Error("Role tidak dikenal — pilih role yang valid.");
+
+  if (roleRow.area === "PORTAL") {
     return registerNasabah({
       name,
       phone,
       email: email ?? undefined,
       password: params.password,
+      roleName: roleRow.name,
       adminId: params.adminId,
     });
   }
@@ -64,7 +87,7 @@ export async function createAkun(params: {
   return db.transaction(async (tx) => {
     await assertUnique(tx, { phone, email });
     const user = await tx.orm.public.User.create({
-      role: "ADMIN" as const,
+      role: roleRow.name,
       name,
       phone,
       email,
@@ -78,7 +101,7 @@ export async function createAkun(params: {
         action: "CREATE",
         tableName: "User",
         recordId: user.id,
-        newValue: { name, phone, email, role: "ADMIN", status: "ACTIVE" },
+        newValue: { name, phone, email, role: roleRow.name, status: "ACTIVE" },
       },
       tx,
     );
@@ -88,8 +111,9 @@ export async function createAkun(params: {
 
 /**
  * Edit akun: nama, WA, email, role, cabang, status.
- * Guard: tak bisa ubah role/status diri sendiri; jaga ≥1 ADMIN aktif;
- * ADMIN → NASABAH otomatis dapat profil + no. rekening.
+ * Guard: tak bisa ubah role/status diri sendiri (bila role-nya area ADMIN);
+ * jaga ≥1 akun ADMIN-area aktif; turun ke role PORTAL → otomatis dibikinkan
+ * profil tabungan.
  */
 export async function updateAkun(params: {
   userId: string;
@@ -99,30 +123,34 @@ export async function updateAkun(params: {
   email?: string | null;
   role?: AkunRole;
   branchId?: string | null;
-  status?: AkunStatus;
+  status?: "ACTIVE" | "INACTIVE" | "PENDING";
 }) {
   const target = await db.orm.public.User.where({ id: params.userId }).first();
   if (!target || target.deletedAt) throw new Error("Akun tidak ditemukan.");
 
-  const isSelf = target.id === params.currentAdminId;
-  const nextRole = params.role ?? target.role;
-  const nextStatus = params.status ?? target.status;
+  const targetRole = await getRoleByName(target.role);
+  if (!targetRole) throw new Error("Role akun tidak dikenal — perbaiki dulu di /admin/roles.");
 
-  if (isSelf && (nextRole !== "ADMIN" || nextStatus !== "ACTIVE")) {
+  const nextRoleName = params.role ?? target.role;
+  const nextRole = await getRoleByName(nextRoleName);
+  if (!nextRole) throw new Error("Role tujuan tidak dikenal.");
+
+  const nextStatus = params.status ?? target.status;
+  const isSelf = target.id === params.currentAdminId;
+  const staysAdmin = targetRole.area === "ADMIN" && nextRole.area === "ADMIN";
+
+  if (
+    isSelf &&
+    targetRole.area === "ADMIN" &&
+    (nextRole.area !== "ADMIN" || nextStatus !== "ACTIVE")
+  ) {
     throw new Error("Tidak dapat mengubah role/status akun sendiri — minta admin lain.");
   }
 
-  // Selalu jaga minimal satu ADMIN aktif selain akun yang diubah.
-  if (target.role === "ADMIN" && (nextRole !== "ADMIN" || nextStatus !== "ACTIVE")) {
-    const otherAdmin = await db.orm.public.User.where((u) =>
-      and(
-        u.role.eq("ADMIN"),
-        u.status.eq("ACTIVE"),
-        u.deletedAt.isNull(),
-        u.id.neq(target.id),
-      ),
-    ).first();
-    if (!otherAdmin) {
+  // Selalu jaga minimal satu akun ADMIN-area aktif selain akun yang diubah.
+  if (targetRole.area === "ADMIN" && !staysAdmin) {
+    const other = await activeAdminCount(target.id);
+    if (other === 0) {
       throw new Error("Minimal satu akun ADMIN aktif harus tetap ada.");
     }
   }
@@ -147,21 +175,21 @@ export async function updateAkun(params: {
       name?: string;
       phone?: string;
       email?: string | null;
-      role?: AkunRole;
+      role?: string;
       branchId?: string | null;
-      status?: AkunStatus;
+      status?: "ACTIVE" | "INACTIVE" | "PENDING";
     } = {};
     if (name !== undefined) data.name = name;
     if (phone !== undefined) data.phone = phone;
     if (email !== undefined) data.email = email;
-    if (params.role !== undefined) data.role = params.role;
+    if (params.role !== undefined) data.role = nextRole.name;
     if (params.branchId !== undefined) data.branchId = params.branchId || null;
     if (params.status !== undefined) data.status = params.status;
 
     await tx.orm.public.User.where({ id: target.id }).updateFirst(data);
 
-    // Demosi ADMIN → NASABAH: siapkan profil penabung agar portal-nya valid.
-    if (target.role === "ADMIN" && nextRole === "NASABAH") {
+    // Turun ke role PORTAL: siapkan profil penabung agar portal-nya valid.
+    if (targetRole.area === "ADMIN" && nextRole.area === "PORTAL") {
       const existing = await tx.orm.public.NasabahProfile
         .where({ userId: target.id })
         .first();
@@ -215,16 +243,11 @@ export async function softDeleteAkun(params: { userId: string; currentAdminId: s
   if (target.id === params.currentAdminId) {
     throw new Error("Tidak dapat menghapus akun sendiri — minta admin lain.");
   }
-  if (target.role === "ADMIN") {
-    const otherAdmin = await db.orm.public.User.where((u) =>
-      and(
-        u.role.eq("ADMIN"),
-        u.status.eq("ACTIVE"),
-        u.deletedAt.isNull(),
-        u.id.neq(target.id),
-      ),
-    ).first();
-    if (!otherAdmin) throw new Error("Minimal satu akun ADMIN aktif harus tetap ada.");
+
+  const targetRole = await getRoleByName(target.role);
+  if (targetRole?.area === "ADMIN") {
+    const other = await activeAdminCount(target.id);
+    if (other === 0) throw new Error("Minimal satu akun ADMIN aktif harus tetap ada.");
   }
 
   return db.transaction(async (tx) => {
@@ -245,3 +268,6 @@ export async function softDeleteAkun(params: { userId: string; currentAdminId: s
     );
   });
 }
+
+/** Tipe exported untuk halaman. */
+export type { RoleArea };

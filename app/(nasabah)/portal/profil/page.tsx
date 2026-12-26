@@ -5,7 +5,7 @@ import { ProfileForm, PasswordForm } from "./forms";
 export const metadata = { title: "Profil" };
 
 export default async function PortalProfilPage() {
-  const { user, profile } = await requireNasabah();
+  const { user, profile } = await requireNasabah("profil");
 
   return (
     <div className="space-y-4">

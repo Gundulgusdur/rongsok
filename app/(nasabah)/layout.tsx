@@ -19,7 +19,7 @@ export default async function PortalLayout({ children }: { children: React.React
         </div>
       </header>
       <main className="mx-auto max-w-lg p-4">{children}</main>
-      <PortalBottomNav />
+      <PortalBottomNav permissions={user.permissions} />
     </div>
   );
 }
