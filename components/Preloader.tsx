@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LuRecycle } from "react-icons/lu";
 
 const KEY = "banksampah-preloaded";
 
@@ -35,7 +36,9 @@ export function Preloader() {
 
   return (
     <div className="preloader" aria-hidden>
-      <div className="preloader-mark">♻</div>
+      <div className="preloader-mark">
+        <LuRecycle className="h-7 w-7" strokeWidth={2.4} aria-hidden />
+      </div>
       <div className="preloader-bar">
         <span />
       </div>

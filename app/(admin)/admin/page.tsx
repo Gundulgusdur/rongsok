@@ -28,7 +28,7 @@ function StatCard({
   return (
     <div
       className={`rounded-2xl border p-4 ${
-        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-emerald-200 bg-emerald-50" : "border-neutral-300 bg-surface"
+        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-green-200 bg-green-50" : "border-neutral-200 bg-surface"
       }`}
     >
       <p className="text-xs font-medium text-neutral-500">{label}</p>
@@ -167,7 +167,7 @@ export default async function AdminDashboardPage({
           </p>
           <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-neutral-100">
             <div
-              className={`h-full rounded-full ${targetPct >= 100 ? "bg-emerald-500" : targetPct >= 50 ? "bg-amber-400" : "bg-neutral-300"}`}
+              className={`h-full rounded-full ${targetPct >= 100 ? "bg-green-500" : targetPct >= 50 ? "bg-amber-400" : "bg-neutral-300"}`}
               style={{ width: `${targetPct}%` }}
             />
           </div>

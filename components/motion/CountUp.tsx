@@ -2,16 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
+import { formatIDR, formatKg, formatNumber } from "@/lib/format";
+
+/** Format angka di dalam client (function prop tidak bisa lintas server→client). */
+const FORMATS = {
+  kg: (n: number) => formatKg(n),
+  int: (n: number) => formatNumber(n),
+  idr: (n: number) => formatIDR(n),
+} as const;
 
 /** Angka count-up saat masuk viewport (kartu statistik). */
 export function CountUp({
   value,
-  format = (n: number) => Math.round(n).toLocaleString("id-ID"),
+  kind = "int",
   duration = 900,
   className = "",
 }: {
   value: number;
-  format?: (n: number) => string;
+  kind?: keyof typeof FORMATS;
   duration?: number;
   className?: string;
 }) {
@@ -40,7 +48,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className}>
-      {format(n)}
+      {FORMATS[kind](n)}
     </span>
   );
 }

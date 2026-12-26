@@ -1,6 +1,5 @@
 import { AdminSidebar } from "@/components/shell/admin-sidebar";
 import { LogoutButton } from "@/components/shell/logout-button";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { requireAdmin } from "@/lib/dal";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +18,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </span>
           </p>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             <LogoutButton />
           </div>
         </header>

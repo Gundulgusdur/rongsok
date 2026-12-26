@@ -1,6 +1,5 @@
 import { PortalBottomNav } from "@/components/shell/portal-bottom-nav";
 import { LogoutButton } from "@/components/shell/logout-button";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { CONTENT } from "@/lib/content";
 import { requireNasabah } from "@/lib/dal";
 
@@ -18,7 +17,6 @@ export default async function PortalLayout({ children }: { children: React.React
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             <LogoutButton />
           </div>
         </div>

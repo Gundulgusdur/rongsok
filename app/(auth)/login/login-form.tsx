@@ -56,7 +56,7 @@ export function LoginForm({
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-xl border-2 border-emerald-800 bg-emerald-600 px-4 py-3 text-base font-bold text-white shadow-[3px_3px_0_0_#191611] transition hover:bg-emerald-700 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_0_#191611] disabled:opacity-60 disabled:shadow-none"
+          className="w-full rounded-full bg-emerald-600 px-4 py-3 text-base font-bold text-white transition hover:bg-emerald-700 active:translate-y-px disabled:opacity-60"
         >
           {pending ? "Memproses…" : "Masuk"}
         </button>

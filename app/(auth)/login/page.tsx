@@ -1,6 +1,6 @@
 import { LoginForm } from "./login-form";
 import { ScrambleText } from "@/components/motion/ScrambleText";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { NavIcon } from "@/components/shell/nav-icons";
 import { CONTENT } from "@/lib/content";
 
 /** Pesan ramah untuk kode error Auth.js pada query string (?error=...). */
@@ -25,13 +25,10 @@ export default async function LoginPage({
     : undefined;
   return (
     <main className="relative flex min-h-screen items-center justify-center bg-gradient-to-b from-emerald-50 to-neutral-50 p-4">
-      <div className="absolute right-4 top-4">
-        <ThemeToggle />
-      </div>
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-700 text-2xl text-white">
-            ♻
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[18px] bg-emerald-600 text-white shadow-md">
+            <NavIcon name="recycle" className="h-7 w-7" strokeWidth={2.4} />
           </div>
           <h1 className="font-display text-xl font-extrabold tracking-tight">
             <ScrambleText text="Bank Sampah ERP" />

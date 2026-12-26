@@ -1,14 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Space_Mono } from "next/font/google";
+import { Inter, Inter_Tight, Space_Mono } from "next/font/google";
 import { SwRegister } from "@/components/pwa/sw-register";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Cursor } from "@/components/Cursor";
 import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
-// Display & body: Bricolage Grotesque — grotesk chunky (200–800), neo-brutalis
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Body: Inter — grotesk netral (samakan abel-portfolio)
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+// Display: Inter Tight — judul chunky (samakan abel-portfolio)
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
   weight: "variable",
 });
@@ -37,16 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      suppressHydrationWarning
-      className={`${bricolage.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${interTight.variable} ${spaceMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-neutral-50 text-neutral-900">
-        {/* Set data-theme sebelum paint (anti-FOUC dark mode) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("banksampah-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){}})();`,
-          }}
-        />
         <SmoothScroll />
         <Cursor />
         <Preloader />

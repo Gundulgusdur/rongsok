@@ -1,10 +1,11 @@
 import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { or } from "@prisma/orm-postgres/orm-client";
-import { formatIDR, formatKg, formatNumber, formatDateTimeWIB } from "@/lib/format";
+import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
 import { CountUp } from "@/components/motion/CountUp";
 import { Spotlight } from "@/components/motion/Spotlight";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { NavIcon } from "@/components/shell/nav-icons";
 import Link from "next/link";
 
 export default async function PortalHomePage() {
@@ -89,7 +90,7 @@ export default async function PortalHomePage() {
         </div>
       ) : (
         <Spotlight className="rounded-3xl border-2 border-emerald-800 bg-emerald-600 p-5 text-white shadow-[4px_4px_0_0_rgba(25,22,17,0.18)]">
-          <span className="inline-block rounded-lg bg-lime-300 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-ink">
+          <span className="inline-block rounded-lg bg-white/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
             Saldo Tabungan
           </span>
           <p className="font-display mt-1 text-3xl font-extrabold">{formatIDR(summary?.saldo ?? 0)}</p>
@@ -105,10 +106,10 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/tarik" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
                 aria-hidden
               >
-                💸
+                <NavIcon name="tarik" className="h-5 w-5" />
               </span>
               <span className="mt-1.5 block text-sm font-semibold">Tarik Saldo</span>
               <span className="mt-0.5 block text-[11px] text-neutral-500">Tunai / transfer</span>
@@ -117,10 +118,10 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/jemput" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
                 aria-hidden
               >
-                🛵
+                <NavIcon name="jemput" className="h-5 w-5" />
               </span>
               <span className="mt-1.5 block text-sm font-semibold">Minta Jemput</span>
               <span className="mt-0.5 block text-[11px] text-neutral-500">Sampah di rumah</span>
@@ -129,10 +130,10 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/riwayat" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
                 aria-hidden
               >
-                🧾
+                <NavIcon name="riwayat" className="h-5 w-5" />
               </span>
               <span className="mt-1.5 block text-sm font-semibold">Riwayat</span>
               <span className="mt-0.5 block text-[11px] text-neutral-500">Setoran & penarikan</span>
@@ -141,10 +142,10 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/harga" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
                 aria-hidden
               >
-                🏷️
+                <NavIcon name="harga" className="h-5 w-5" />
               </span>
               <span className="mt-1.5 block text-sm font-semibold">Harga Hari Ini</span>
               <span className="mt-0.5 block text-[11px] text-neutral-500">Katalog & pemilahan</span>
@@ -158,7 +159,7 @@ export default async function PortalHomePage() {
           <div className="nb-card p-4">
             <p className="text-xs font-medium text-neutral-500">Total Sampah Disetor</p>
             <p className="mt-1 text-xl font-semibold">
-              <CountUp value={summary?.totalKg ?? 0} format={(n) => formatKg(n)} />
+              <CountUp value={summary?.totalKg ?? 0} kind="kg" />
             </p>
           </div>
         </RevealItem>
@@ -166,7 +167,7 @@ export default async function PortalHomePage() {
           <div className="nb-card p-4">
             <p className="text-xs font-medium text-neutral-500">Jumlah Transaksi</p>
             <p className="mt-1 text-xl font-semibold">
-              <CountUp value={summary?.totalTransaksi ?? 0} format={(n) => formatNumber(n)} />
+              <CountUp value={summary?.totalTransaksi ?? 0} kind="int" />
             </p>
           </div>
         </RevealItem>
@@ -188,23 +189,25 @@ export default async function PortalHomePage() {
       ) : null}
 
       {profile && summary ? (
-        <section className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-          <h2 className="text-sm font-semibold text-emerald-900">🌱 Dampak Lingkungan Kamu</h2>
+        <section className="rounded-2xl border border-green-200 bg-green-50/60 p-4">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-green-900">
+            <NavIcon name="leaf" className="h-4 w-4 text-green-600" /> Dampak Lingkungan Kamu
+          </h2>
           <div className="mt-2 grid grid-cols-3 gap-2 text-center">
             <div>
-              <p className="text-lg font-bold text-emerald-800">{formatKg(summary.totalKg)}</p>
-              <p className="text-[10px] text-emerald-600">plastik terselamatkan</p>
+              <p className="text-lg font-bold text-green-800">{formatKg(summary.totalKg)}</p>
+              <p className="text-[10px] text-green-600">plastik terselamatkan</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-emerald-800">{formatKg(summary.totalKg * CO2E_PER_KG)}</p>
-              <p className="text-[10px] text-emerald-600">estimasi CO₂e dicegah*</p>
+              <p className="text-lg font-bold text-green-800">{formatKg(summary.totalKg * CO2E_PER_KG)}</p>
+              <p className="text-[10px] text-green-600">estimasi CO₂e dicegah*</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-emerald-800">#{myRank ?? "—"}</p>
-              <p className="text-[10px] text-emerald-600">peringkat penabung</p>
+              <p className="text-lg font-bold text-green-800">#{myRank ?? "—"}</p>
+              <p className="text-[10px] text-green-600">peringkat penabung</p>
             </div>
           </div>
-          <p className="mt-2 text-[10px] text-emerald-600">
+          <p className="mt-2 text-[10px] text-green-600">
             *estimasi {CO2E_PER_KG} kg CO₂e per kg plastik didaur ulang (referensi)
           </p>
         </section>

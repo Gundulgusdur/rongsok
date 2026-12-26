@@ -2,144 +2,115 @@
 @import "lenis/dist/lenis.css";
 
 /*
- * Tema: NEO-BRUTALIS FRESH × RETRO
- * - Paper cream hangat + kartu putih bersih + ink gelap → kontras tinggi.
- * - Hijau vivid (bukan forest muted) + highlight lime → terasa fresh.
- * - Terracotta / ochre / slate tetap keluarga retro tapi saturasi naik.
- * - Judul & body: Bricolage Grotesque (chunky 800); mono: Space Mono.
- * - Kartu/tombol: border tegas + hard offset shadow (khas neo-brutalis).
- * Kelas utilitas lama (emerald-*, neutral-*, red-*, amber-*, blue-*)
+ * Tema: LIQUID GLASS × RECYCLE (samakan dengan abel-portfolio)
+ * - Kertas sangat terang (#fafafb) + ink gelap (#111216).
+ * - Aksen kobalt #234BFF (accent) + success Apple green #30d158.
+ * - Permukaan glass: gradien putih translusen + inset highlight + blur.
+ * - Shadow lembut berlapis (bukan hard offset).
+ * - Tipografi Inter (body) + Inter Tight (display); Space Mono untuk kode/struk.
+ * Kelas utilitas lama (emerald-*, neutral-*, red-*, amber-*, green-*)
  * tetap dipakai — paletnya yang di-override di sini.
  */
 
 @theme {
-  /* Paper & ink — cream terang vs hitam hangat pekat */
+  /* Paper & ink — ala Abel */
   --color-white: #ffffff;
-  --color-paper: #f5f1e4;
-  --color-ink: #191611;
-  /* Surface kartu/panel (terbalik di dark mode) */
+  --color-paper: #fafafb;
+  --color-ink: #111216;
+  /* Surface kartu/panel */
   --color-surface: #ffffff;
 
-  /* Neutral hangat — lebih gelap untuk kontras teks & border */
-  --color-neutral-50: #f5f1e4;
-  --color-neutral-100: #eae4d2;
-  --color-neutral-200: #d6cdb4;
-  --color-neutral-300: #b4a98c;
-  --color-neutral-400: #8f8569;
-  --color-neutral-500: #6e6549;
-  --color-neutral-600: #554d38;
-  --color-neutral-700: #403a2b;
-  --color-neutral-800: #2c2820;
-  --color-neutral-900: #191611;
-  --color-neutral-950: #100e0a;
+  /* Neutral dingin (abu Abel) */
+  --color-neutral-50: #fafafb;
+  --color-neutral-100: #f3f5f9;
+  --color-neutral-200: #e8ebf1;
+  --color-neutral-300: #d8dce4;
+  --color-neutral-400: #b7bcc8;
+  --color-neutral-500: #8b909e;
+  --color-neutral-600: #666a76;
+  --color-neutral-700: #4b4e59;
+  --color-neutral-800: #3c3e47;
+  --color-neutral-900: #111216;
+  --color-neutral-950: #050608;
 
-  /* Hijau vivid (fresh) — primary */
-  --color-emerald-50: #effaf0;
-  --color-emerald-100: #d7f4dc;
-  --color-emerald-200: #aeeab9;
-  --color-emerald-300: #7adc90;
-  --color-emerald-400: #3ecb63;
-  --color-emerald-500: #17b24a;
-  --color-emerald-600: #0f9a3e;
-  --color-emerald-700: #0c7c33;
-  --color-emerald-800: #0a632a;
-  --color-emerald-900: #085023;
-  --color-emerald-950: #06401b;
+  /* Kobalt — aksen utama (primary) */
+  --color-emerald-50: #eef2ff;
+  --color-emerald-100: #dfe6ff;
+  --color-emerald-200: #c6d3ff;
+  --color-emerald-300: #a3b8ff;
+  --color-emerald-400: #7a95ff;
+  --color-emerald-500: #4b7bff;
+  --color-emerald-600: #234bff;
+  --color-emerald-700: #1c3ad6;
+  --color-emerald-800: #172fa8;
+  --color-emerald-900: #122478;
+  --color-emerald-950: #0d1a56;
 
-  /* Lime — aksen highlight neo-brutalis */
-  --color-lime-100: #ecfccb;
-  --color-lime-200: #d9f99d;
-  --color-lime-300: #bef264;
-  --color-lime-400: #a3e635;
-  --color-lime-500: #84cc16;
+  /* Success Apple green */
+  --color-green-50: #eafbf0;
+  --color-green-100: #d3f6e0;
+  --color-green-200: #aeecc8;
+  --color-green-300: #7ddfa8;
+  --color-green-400: #4fd085;
+  --color-green-500: #30d158;
+  --color-green-600: #22b04a;
+  --color-green-700: #1a8c3c;
+  --color-green-800: #146f31;
+  --color-green-900: #0f5726;
 
-  /* Terracotta (merah hangat, lebih hidup) */
-  --color-red-50: #fceae3;
-  --color-red-100: #f8d9cc;
-  --color-red-200: #f3c4b2;
-  --color-red-300: #e79c82;
-  --color-red-600: #c64a22;
-  --color-red-700: #a83a17;
+  /* Warning / danger Apple */
+  --color-amber-50: #fff6e8;
+  --color-amber-100: #ffeccc;
+  --color-amber-200: #ffd999;
+  --color-amber-300: #ffc766;
+  --color-amber-400: #ff9f0a;
+  --color-amber-700: #b26a00;
+  --color-amber-800: #8f5400;
 
-  /* Ochre (kuning hangat, lebih hidup) */
-  --color-amber-50: #fdf0d5;
-  --color-amber-100: #fbe6b8;
-  --color-amber-200: #f7de9a;
-  --color-amber-300: #f2c85b;
-  --color-amber-400: #eab308;
-  --color-amber-700: #9a6b0c;
-  --color-amber-800: #7c560b;
+  --color-red-50: #ffecea;
+  --color-red-100: #ffd9d5;
+  --color-red-200: #ffb9b2;
+  --color-red-300: #ff958c;
+  --color-red-600: #ff453a;
+  --color-red-700: #d93a30;
 
-  /* Slate blue (lebih hidup) */
-  --color-blue-50: #e8eef4;
-  --color-blue-100: #d3e0ea;
-  --color-blue-200: #bfd2e2;
-  --color-blue-600: #2e6e9e;
-  --color-blue-700: #245879;
+  /* Info/badge — kobalt terang */
+  --color-blue-50: #eef3ff;
+  --color-blue-100: #dfe8ff;
+  --color-blue-200: #c4d4ff;
+  --color-blue-600: #4b7bff;
+  --color-blue-700: #3c66e0;
 
-  /* Tipografi — neo-brutalis fresh */
-  --font-sans: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  /* Tipografi — Inter + Inter Tight (samakan Abel) */
+  --font-sans: var(--font-inter), "Inter", -apple-system, "SF Pro Text", sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", "Inter", sans-serif;
   --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
-  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* Shadow lembut berlapis (ala Abel) */
+  --shadow-sm: 0 0 0 1px rgba(17, 18, 22, 0.08);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -12px rgba(15, 23, 42, 0.13);
+  --shadow-lg: 0 2px 4px rgba(15, 23, 42, 0.05), 0 28px 56px -18px rgba(15, 23, 42, 0.2);
 }
 
 /* Token runtime (bukan utility Tailwind): glass & glow & kursor */
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(25, 22, 17, 0.14);
-  --glow: rgba(163, 230, 53, 0.2);
-  --cursor-ring: rgba(15, 154, 62, 0.55);
-}
-
-/* ===== DARK MODE — di-set <html data-theme> sebelum paint (inline script) ===== */
-[data-theme="dark"] {
-  --color-paper: #16130e;
-  --color-surface: #221e18;
-  --color-ink: #efeae0;
-
-  /* Ramp neutral dibalik: 50 gelap → 900 terang */
-  --color-neutral-50: #221e18;
-  --color-neutral-100: #2a251d;
-  --color-neutral-200: #3a3428;
-  --color-neutral-300: #4a4335;
-  --color-neutral-400: #6b6350;
-  --color-neutral-500: #8d8470;
-  --color-neutral-600: #a9a18c;
-  --color-neutral-700: #c4bca8;
-  --color-neutral-800: #ddd6c4;
-  --color-neutral-900: #efeae0;
-  --color-neutral-950: #f7f4ec;
-
-  /* Tint lembut ikut gelap agar chip/badge terbaca */
-  --color-emerald-50: #0e2415;
-  --color-emerald-100: #14331d;
-  --color-emerald-200: #1c4527;
-  --color-red-50: #2a150e;
-  --color-red-100: #3a1d12;
-  --color-amber-50: #2a2008;
-  --color-amber-100: #3a2c0c;
-  --color-blue-50: #0e1a24;
-  --color-blue-100: #12222e;
-  --color-lime-100: #24300c;
-  --color-lime-200: #2e3d10;
-
-  --glass-bg: rgba(34, 30, 24, 0.72);
-  --glass-border: rgba(239, 234, 224, 0.14);
-  --glow: rgba(163, 230, 53, 0.16);
-  --cursor-ring: rgba(163, 230, 53, 0.6);
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 100%);
+  --glass-border: rgba(17, 18, 22, 0.08);
+  --glow: rgba(35, 75, 255, 0.12);
+  --cursor-ring: rgba(35, 75, 255, 0.5);
 }
 
 @layer base {
   html {
     color-scheme: light;
-    -webkit-tap-highlight-color: rgba(61, 97, 65, 0.14);
+    -webkit-tap-highlight-color: rgba(35, 75, 255, 0.12);
   }
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
   }
-  /* Semua judul → Bricolage Grotesque chunky 800 (neo-brutalis) */
+  /* Semua judul → Inter Tight chunky (ala Abel) */
   h1,
   h2,
   .font-display {
@@ -149,8 +120,8 @@
     font-optical-sizing: auto;
   }
   ::selection {
-    background-color: #cfe0cd;
-    color: #22301f;
+    background-color: #c6d3ff;
+    color: #122478;
   }
 }
 
@@ -163,54 +134,58 @@
     z-index: 1;
   }
   .tbl table th:first-child {
-    background-color: var(--color-neutral-50);
+    background-color: var(--color-neutral-100);
   }
   .tbl table td:first-child {
-    background-color: var(--color-white);
-    box-shadow: 1px 0 0 var(--color-neutral-100);
+    background-color: var(--color-surface);
+    box-shadow: 1px 0 0 var(--color-neutral-200);
   }
   .tbl table tfoot td:first-child {
-    background-color: var(--color-neutral-50);
+    background-color: var(--color-neutral-100);
   }
 
-  /* Kartuneo-brutalis: border tegas + hard offset shadow (dipakai luas) */
+  /* Kartu lembut ala Abel (glass-solid + shadow berlapis) */
   .nb-card {
-    border-radius: 1.5rem;
-    border: 2px solid var(--color-neutral-300);
+    border-radius: 22px;
+    border: 1px solid var(--glass-border);
     background-color: var(--color-surface);
-    box-shadow: 4px 4px 0 0 rgba(25, 22, 17, 0.1);
+    box-shadow: var(--shadow-md);
   }
 
-  /* Kartu aksi cepat ala referensi — neo-brutalis: border tegas + hard shadow */
+  /* Kartu aksi cepat — pill besar + feedback tekan */
   .quick-action {
     display: block;
-    border-radius: 1.25rem;
-    border: 2px solid var(--color-neutral-300);
-    background-color: var(--color-white);
+    border-radius: 22px;
+    border: 1px solid var(--glass-border);
+    background-color: var(--color-surface);
     padding: 1rem;
-    box-shadow: 3px 3px 0 0 rgba(25, 22, 17, 0.12);
+    box-shadow: var(--shadow-md);
     transition:
       transform 0.12s ease,
       border-color 0.12s ease,
       box-shadow 0.12s ease;
   }
   .quick-action:hover {
-    border-color: var(--color-emerald-400);
+    border-color: var(--color-emerald-300);
+    box-shadow: var(--shadow-lg);
   }
   .quick-action:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 0 rgba(25, 22, 17, 0.12);
+    transform: translate(1px, 1px);
+    box-shadow: var(--shadow-md);
   }
 
-  /* Glass surface (header/nav) — paper-tinted + backdrop blur */
+  /* Glass surface (header/nav) — gradien translusen + inset highlight */
   .glass {
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
     backdrop-filter: blur(14px) saturate(1.2);
     border-color: var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 12px 32px -18px rgba(15, 23, 42, 0.14);
   }
 
-  /* Spotlight kartu — glow mengikuti kursor (desktop) */
+  /* Spotlight kartu — glow kobalt mengikuti kursor (desktop) */
   .spotlight {
     position: relative;
     overflow: hidden;
@@ -287,19 +262,17 @@
     width: 3.5rem;
     align-items: center;
     justify-content: center;
-    border-radius: 1rem;
-    border: 2px solid var(--color-emerald-800);
+    border-radius: 18px;
     background: var(--color-emerald-600);
     color: #fff;
-    font-size: 1.5rem;
-    animation: preloader-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: preloader-pop 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   .preloader-bar {
     width: 9rem;
     height: 6px;
     overflow: hidden;
     border-radius: 9999px;
-    border: 1px solid var(--color-neutral-300);
+    border: 1px solid var(--color-neutral-200);
     background: var(--color-neutral-100);
   }
   .preloader-bar > span {
@@ -307,7 +280,7 @@
     height: 100%;
     width: 40%;
     border-radius: 9999px;
-    background: var(--color-lime-400);
+    background: var(--color-emerald-500);
     animation: preloader-slide 0.9s ease-in-out;
   }
   .preloader-text {

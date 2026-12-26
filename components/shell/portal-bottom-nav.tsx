@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MENUS } from "@/lib/menu";
+import { NavIcon } from "./nav-icons";
 
 export function PortalBottomNav({ permissions }: { permissions: readonly string[] }) {
   const pathname = usePathname();
@@ -28,12 +29,12 @@ export function PortalBottomNav({ permissions }: { permissions: readonly string[
               }`}
             >
               <span
-                className={`flex h-9 w-12 items-center justify-center rounded-full text-lg transition ${
-                  active ? "bg-emerald-100" : ""
+                className={`flex h-9 w-12 items-center justify-center rounded-full transition ${
+                  active ? "bg-emerald-100 text-emerald-700" : ""
                 }`}
                 aria-hidden
               >
-                {item.icon}
+                <NavIcon name={item.icon} className="h-5 w-5" />
               </span>
               {item.label}
             </Link>

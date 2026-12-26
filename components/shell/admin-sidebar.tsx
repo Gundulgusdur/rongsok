@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MENUS } from "@/lib/menu";
+import { NavIcon } from "./nav-icons";
 
 export function AdminSidebar({ permissions }: { permissions: readonly string[] }) {
   const pathname = usePathname();
@@ -15,8 +16,8 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
       {/* Sidebar desktop */}
       <aside className="glass sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-neutral-300 md:flex print:hidden">
         <div className="flex items-center gap-2 border-b border-neutral-300 px-4 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-lg text-white">
-            ♻
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <NavIcon name="recycle" className="h-5 w-5" strokeWidth={2.4} />
           </div>
           <div>
             <p className="font-display text-sm font-extrabold leading-tight tracking-tight">Bank Sampah</p>
@@ -37,7 +38,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
                     : "text-neutral-600 hover:bg-neutral-50"
                 }`}
               >
-                <span aria-hidden>{item.icon}</span>
+                <NavIcon name={item.icon} className="h-4 w-4 shrink-0" />
                 {item.label}
               </Link>
             );
@@ -58,7 +59,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
                 active ? "bg-emerald-600 font-semibold text-white" : "bg-neutral-100 text-neutral-600"
               }`}
             >
-              <span aria-hidden>{item.icon}</span>
+              <NavIcon name={item.icon} className="h-4 w-4 shrink-0" />
               {item.label}
             </Link>
           );

@@ -25,7 +25,7 @@ export function PageHeader({
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-3xl border-2 border-neutral-300 bg-surface p-4 shadow-[4px_4px_0_0_rgba(25,22,17,0.10)] ${className}`}
+      className={`rounded-[22px] border border-neutral-200 bg-surface p-4 shadow-md ${className}`}
     >
       {children}
     </div>
@@ -41,7 +41,7 @@ export function Badge({
 }) {
   const tones: Record<string, string> = {
     neutral: "bg-neutral-100 text-neutral-600",
-    green: "bg-emerald-50 text-emerald-700",
+    green: "bg-green-50 text-green-700",
     amber: "bg-amber-50 text-amber-700",
     red: "bg-red-50 text-red-700",
     blue: "bg-blue-50 text-blue-700",
@@ -94,7 +94,7 @@ export function PrimaryButton({
     <button
       {...rest}
       disabled={pending || rest.disabled}
-      className={`rounded-xl border-2 border-emerald-800 bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0_0_#191611] transition hover:bg-emerald-700 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_0_#191611] disabled:opacity-60 disabled:shadow-none sm:py-2 ${className}`}
+      className={`rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700 active:translate-y-px disabled:opacity-60 sm:py-2 ${className}`}
     >
       {pending ? "Memproses…" : children}
     </button>
@@ -109,7 +109,7 @@ export function SecondaryButton({
   return (
     <button
       {...rest}
-      className={`rounded-xl border-2 border-neutral-300 bg-surface px-3.5 py-2 text-xs font-semibold text-neutral-700 shadow-[2px_2px_0_0_rgba(25,22,17,0.10)] transition hover:bg-neutral-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:py-1.5 ${className}`}
+      className={`rounded-full border border-neutral-300 bg-surface px-3.5 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-neutral-100 active:translate-y-px sm:py-1.5 ${className}`}
     >
       {children}
     </button>
@@ -126,7 +126,7 @@ export function DangerButton({
     <button
       {...rest}
       disabled={pending || rest.disabled}
-      className={`rounded-xl border-2 border-red-700 bg-red-600 px-3.5 py-2 text-xs font-bold text-white shadow-[2px_2px_0_0_#191611] transition hover:bg-red-700 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-60 sm:py-1.5 ${className}`}
+      className={`rounded-full bg-red-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-red-700 active:translate-y-px disabled:opacity-60 sm:py-1.5 ${className}`}
     >
       {pending ? "…" : children}
     </button>
@@ -135,7 +135,7 @@ export function DangerButton({
 
 export function Table({ children }: { children: ReactNode }) {
   return (
-    <div className="tbl overflow-x-auto rounded-3xl border-2 border-neutral-300 bg-surface shadow-[4px_4px_0_0_rgba(25,22,17,0.10)]" data-lenis-prevent>
+    <div className="tbl overflow-x-auto rounded-[22px] border border-neutral-200 bg-surface shadow-md" data-lenis-prevent>
       <table className="w-full text-left text-sm">{children}</table>
     </div>
   );
