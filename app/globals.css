@@ -63,9 +63,9 @@
   --color-blue-600: #4c6e8d;
   --color-blue-700: #3d5871;
 
-  /* Tipografi */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Tipografi — retro clean × recycle */
+  --font-sans: var(--font-zilla-slab), "Zilla Slab", Georgia, serif;
+  --font-mono: var(--font-courier-prime), "Courier New", monospace;
   --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
 }
 
@@ -77,6 +77,14 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
+  }
+  /* Semua judul → Fraunces soft-wonk (serif 70-an) */
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 60, "WONK" 1;
+    font-optical-sizing: auto;
   }
   ::selection {
     background-color: #cfe0cd;
