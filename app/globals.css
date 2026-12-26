@@ -324,3 +324,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Marquee (teks berjalan ala TechMarquee abel-portfolio) */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee > div {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marquee-x 26s linear infinite;
+}
+.marquee:hover > div {
+  animation-play-state: paused;
+}
