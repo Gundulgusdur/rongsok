@@ -1,11 +1,25 @@
 import { LoginForm } from "./login-form";
 
+/** Pesan ramah untuk kode error Auth.js pada query string (?error=...). */
+const ERROR_MESSAGES: Record<string, string> = {
+  CredentialsSignin: "Nomor/email atau kata sandi salah. Coba lagi.",
+  AccessDenied: "Akun tidak aktif atau akses ditolak. Hubungi admin.",
+  Configuration: "Konfigurasi autentikasi bermasalah. Hubungi admin.",
+  SessionExpired: "Sesi berakhir. Silakan masuk kembali.",
+  SessionMissing:
+    "Sesi tidak ditemukan atau sudah berakhir — silakan masuk kembali. (Kalau ini terus terjadi tepat setelah login, izinkan cookie untuk situs ini.)",
+  OAuthAccountNotLinked: "Akun terhubung tidak cocok. Gunakan akun lain.",
+};
+
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
 }) {
-  const { callbackUrl } = await searchParams;
+  const { callbackUrl, error } = await searchParams;
+  const errorMessage = error
+    ? (ERROR_MESSAGES[error] ?? "Gagal masuk. Silakan coba lagi.")
+    : undefined;
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-emerald-50 to-neutral-50 p-4">
       <div className="w-full max-w-sm">
@@ -18,7 +32,7 @@ export default async function LoginPage({
             Masuk dengan nomor WhatsApp / email &amp; kata sandi
           </p>
         </div>
-        <LoginForm callbackUrl={callbackUrl} />
+        <LoginForm callbackUrl={callbackUrl} initialError={errorMessage} />
         <p className="mt-6 text-center text-xs text-neutral-400">
           PT. Majestic Buana Group — Daur Ulang Plastik
         </p>

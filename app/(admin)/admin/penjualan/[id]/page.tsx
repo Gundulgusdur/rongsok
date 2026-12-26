@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isUuid } from "@/lib/uuid";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
@@ -23,6 +24,7 @@ export default async function ShipmentDetailPage({
 }) {
   await requireAdmin();
   const { id } = await params;
+  if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 
   const shipment = await db.orm.public.OfftakerShipment.where({ id }).first();
   if (!shipment) notFound();

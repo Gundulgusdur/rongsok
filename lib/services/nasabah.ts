@@ -3,8 +3,11 @@ import bcrypt from "bcryptjs";
 import { db } from "@/prisma/db";
 import { recordAudit } from "@/lib/audit";
 
+/** Tipe client transaksi Prisma 8 (untuk dipakai lintas service). */
+export type TxClient = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
 /** Nomor rekening unik berikutnya: BS-0001, BS-0002, ... */
-async function nextAccountNo(tx: Parameters<Parameters<typeof db.transaction>[0]>[0]): Promise<string> {
+export async function nextAccountNo(tx: TxClient): Promise<string> {
   let n = 1;
   for (;;) {
     const candidate = `BS-${String(n).padStart(4, "0")}`;

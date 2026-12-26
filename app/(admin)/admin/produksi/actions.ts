@@ -11,6 +11,7 @@ export type FormState = { message?: string } | undefined;
 /** Perintah kerja produksi (FR-D1). */
 export async function createBatchAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin();
+  let batchUrl: string;
   try {
     const adminRow = await db.orm.public.User.where({ id: admin.id }).first();
     const batch = await createBatch({
@@ -24,10 +25,12 @@ export async function createBatchAction(_prev: FormState, formData: FormData): P
       adminId: admin.id,
       branchId: adminRow?.branchId ?? null,
     });
-    redirect(`/admin/produksi/${batch.id}`);
+    batchUrl = `/admin/produksi/${batch.id}`;
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal membuat batch." };
   }
+  // redirect di luar try/catch agar NEXT_REDIRECT tidak tertelan.
+  redirect(batchUrl);
 }
 
 const ConsumablesSchema = z.array(

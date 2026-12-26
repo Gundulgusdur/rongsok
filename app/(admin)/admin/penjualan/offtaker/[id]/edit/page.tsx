@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { isUuid } from "@/lib/uuid";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { PageHeader, Card } from "@/components/ui";
@@ -9,6 +10,7 @@ export const metadata = { title: "Edit Offtaker" };
 export default async function EditOfftakerPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
+  if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 
   const offtaker = await db.orm.public.Offtaker.where({ id }).first();
   if (!offtaker) notFound();

@@ -21,10 +21,10 @@ export const verifySession = cache(async (): Promise<SessionUser | null> => {
   };
 });
 
-/** Wajib login; redirect ke /login bila belum. */
+/** Wajib login; redirect ke /login bila belum (bawa penanda error agar tidak senyap). */
 export const requireUser = cache(async (): Promise<SessionUser> => {
   const user = await verifySession();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?error=SessionMissing");
   return user;
 });
 

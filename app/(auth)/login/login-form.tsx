@@ -3,8 +3,16 @@
 import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
 
-export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
+export function LoginForm({
+  callbackUrl,
+  initialError,
+}: {
+  callbackUrl?: string;
+  initialError?: string;
+}) {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, undefined);
+  // Pesan dari server action lebih dulu; fallback ke ?error= dari Auth.js.
+  const message = state?.message ?? initialError;
 
   return (
     <form action={action} className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
@@ -37,9 +45,9 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
         className="mb-4 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
       />
 
-      {state?.message ? (
+      {message ? (
         <p className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-          {state.message}
+          {message}
         </p>
       ) : null}
 

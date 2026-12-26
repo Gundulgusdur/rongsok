@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isUuid } from "@/lib/uuid";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
@@ -13,6 +14,7 @@ export const metadata = { title: "Detail Setoran" };
 export default async function SetoranDetailPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
+  if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 
   const deposit = await db.orm.public.DepositTransaction.where({ id }).first();
   if (!deposit) notFound();

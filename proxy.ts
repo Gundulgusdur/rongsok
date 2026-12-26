@@ -17,6 +17,8 @@ export default async function proxy(request: NextRequest) {
     if (isAdminArea || isPortalArea) {
       const loginUrl = new URL("/login", request.nextUrl);
       loginUrl.searchParams.set("callbackUrl", pathname);
+      // Bawa penanda agar halaman login menampilkan pesan (tidak pernah senyap).
+      loginUrl.searchParams.set("error", "SessionMissing");
       return NextResponse.redirect(loginUrl);
     }
     return NextResponse.next();

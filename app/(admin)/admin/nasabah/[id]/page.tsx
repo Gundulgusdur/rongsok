@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isUuid } from "@/lib/uuid";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
@@ -18,6 +19,7 @@ const WITHDRAWAL_TONE: Record<string, "amber" | "blue" | "green" | "red"> = {
 export default async function NasabahDetailPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
+  if (!isUuid(id)) notFound(); // slug non-uuid → 404, bukan error uuid
 
   const user = await db.orm.public.User.where({ id }).include("profile").first();
   if (!user || user.role !== "NASABAH") notFound();

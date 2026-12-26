@@ -40,6 +40,7 @@ export async function createDepositAction(_prev: FormState, formData: FormData):
   const payload = parsePayload(String(formData.get("payload") ?? ""));
   if ("message" in payload) return { message: payload.message };
 
+  let strukUrl: string;
   try {
     const adminRow = await db.orm.public.User.where({ id: admin.id }).first();
     const deposit = await createDeposit({
@@ -49,10 +50,12 @@ export async function createDepositAction(_prev: FormState, formData: FormData):
       note: String(formData.get("note") ?? ""),
       branchId: adminRow?.branchId ?? null,
     });
-    redirect(`/admin/setoran/${deposit.id}/struk`);
+    strukUrl = `/admin/setoran/${deposit.id}/struk`;
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal menyimpan setoran." };
   }
+  // redirect di luar try/catch agar NEXT_REDIRECT tidak tertelan.
+  redirect(strukUrl);
 }
 
 /** Koreksi setoran via reversal (FR-C2) → redirect ke detail. */

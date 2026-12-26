@@ -83,6 +83,7 @@ export async function opnameAction(_prev: FormState, formData: FormData): Promis
   }
   if (rows.length === 0) return { message: "Tidak ada item untuk diopname." };
 
+  let opnameUrl: string;
   try {
     const opname = await runStockOpname({
       warehouseCode: String(formData.get("warehouseCode") ?? ""),
@@ -90,10 +91,11 @@ export async function opnameAction(_prev: FormState, formData: FormData): Promis
       notes: String(formData.get("notes") ?? ""),
       userId: admin.id,
     });
-    redirect(`/admin/gudang?opname=${opname.opnameNo}`);
+    opnameUrl = `/admin/gudang?opname=${opname.opnameNo}`;
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal menjalankan opname." };
   }
+  redirect(opnameUrl);
 }
 
 /** Pengemasan curahan WH-FG → karung per lot. */

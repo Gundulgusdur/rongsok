@@ -13,6 +13,7 @@ export type FormState = { message?: string } | undefined;
 /** Pendaftaran Nasabah oleh Admin (FR-A2). */
 export async function registerAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin();
+  let profileUserId: string;
   try {
     const { profile } = await registerNasabah({
       name: String(formData.get("name") ?? ""),
@@ -27,38 +28,42 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
       accountNo: String(formData.get("accountNo") ?? ""),
       adminId: admin.id,
     });
-    redirect(`/admin/nasabah/${profile.userId}`);
+    profileUserId = profile.userId;
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal mendaftarkan nasabah." };
   }
+  // redirect di luar try/catch agar NEXT_REDIRECT tidak tertelan.
+  redirect(`/admin/nasabah/${profileUserId}`);
 }
 
 /** Aktifasi / nonaktifasi akun. */
 export async function setStatusAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin();
+  const userId = String(formData.get("userId") ?? "");
   try {
     await setNasabahStatus({
-      userId: String(formData.get("userId") ?? ""),
+      userId,
       status: formData.get("status") === "INACTIVE" ? "INACTIVE" : "ACTIVE",
       adminId: admin.id,
     });
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal mengubah status." };
   }
-  redirect(`/admin/nasabah/${String(formData.get("userId") ?? "")}`);
+  redirect(`/admin/nasabah/${userId}`);
 }
 
 /** Reset kata sandi nasabah. */
 export async function resetPasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin();
+  const userId = String(formData.get("userId") ?? "");
   try {
     await resetNasabahPassword({
-      userId: String(formData.get("userId") ?? ""),
+      userId,
       newPassword: String(formData.get("newPassword") ?? ""),
       adminId: admin.id,
     });
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal reset kata sandi." };
   }
-  redirect(`/admin/nasabah/${String(formData.get("userId") ?? "")}`);
+  redirect(`/admin/nasabah/${userId}`);
 }

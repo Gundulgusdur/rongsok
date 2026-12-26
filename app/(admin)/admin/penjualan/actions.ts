@@ -34,6 +34,7 @@ export async function createShipmentAction(_prev: FormState, formData: FormData)
     return { message: "Data muatan tidak terbaca." };
   }
 
+  let shipmentUrl: string;
   try {
     const adminRow = await db.orm.public.User.where({ id: admin.id }).first();
     const shipment = await createShipment({
@@ -50,10 +51,12 @@ export async function createShipmentAction(_prev: FormState, formData: FormData)
       adminId: admin.id,
       branchId: adminRow?.branchId ?? null,
     });
-    redirect(`/admin/penjualan/${shipment.id}`);
+    shipmentUrl = `/admin/penjualan/${shipment.id}`;
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal membuat surat jalan." };
   }
+  // redirect di luar try/catch agar NEXT_REDIRECT tidak tertelan.
+  redirect(shipmentUrl);
 }
 
 /** Rekonsiliasi timbangan & QC offtaker (FR-F4). */
@@ -78,12 +81,14 @@ export async function reconcileAction(_prev: FormState, formData: FormData): Pro
 export async function createInvoiceAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin();
   const shipmentId = String(formData.get("shipmentId") ?? "");
+  let invoiceUrl: string;
   try {
     const invoice = await createInvoice({ shipmentId, adminId: admin.id });
-    redirect(`/admin/penjualan/${shipmentId}?faktur=${invoice.invNo}`);
+    invoiceUrl = `/admin/penjualan/${shipmentId}?faktur=${invoice.invNo}`;
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal menerbitkan faktur." };
   }
+  redirect(invoiceUrl);
 }
 
 /** Pembayaran faktur (masuk kas operasional). */
@@ -123,8 +128,8 @@ export async function saveOfftakerAction(_prev: FormState, formData: FormData): 
       isActive: formData.get("isActive") === "on",
       adminId: admin.id,
     });
-    redirect(`/admin/penjualan/offtaker`);
   } catch (e) {
     return { message: e instanceof Error ? e.message : "Gagal menyimpan offtaker." };
   }
+  redirect(`/admin/penjualan/offtaker`);
 }

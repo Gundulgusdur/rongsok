@@ -20,6 +20,7 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Laporan", href: "/admin/laporan", icon: "📈", phase: 2 },
   { label: "Mesin", href: "/admin/mesin", icon: "⚙️", phase: 3 },
   { label: "Cabang", href: "/admin/cabang", icon: "🏢", phase: 3 },
+  { label: "Akun & Role", href: "/admin/akun", icon: "🔐" },
   { label: "Audit Log", href: "/admin/audit-log", icon: "📝", phase: 2 },
 ];
 

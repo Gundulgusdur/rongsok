@@ -25,7 +25,7 @@ export default async function PenarikanPage({
   const rows = await db.orm.public.WithdrawalRequest
     .where((w) =>
       status === "all"
-        ? w.id.neq("")
+        ? w.id.isNotNull() // "semua" — filter selalu-true (uuid tidak bisa dibandingkan string kosong)
         : w.status.eq(status as "DIAJUKAN" | "DIPROSES" | "SELESAI" | "DITOLAK"),
     )
     .include("nasabah")
