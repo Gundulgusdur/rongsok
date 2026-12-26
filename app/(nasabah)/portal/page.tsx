@@ -94,6 +94,40 @@ export default async function PortalHomePage() {
         </div>
       )}
 
+      {/* Aksi cepat — taruh paling atas untuk mobile (tap target besar) */}
+      <section aria-label="Aksi cepat">
+        <div className="grid grid-cols-2 gap-2.5">
+          <Link href="/portal/tarik" className="quick-action">
+            <span className="text-2xl" aria-hidden>
+              💸
+            </span>
+            <span className="mt-1.5 block text-sm font-semibold">Tarik Saldo</span>
+            <span className="mt-0.5 block text-[11px] text-neutral-500">Tunai / transfer</span>
+          </Link>
+          <Link href="/portal/jemput" className="quick-action">
+            <span className="text-2xl" aria-hidden>
+              🛵
+            </span>
+            <span className="mt-1.5 block text-sm font-semibold">Minta Jemput</span>
+            <span className="mt-0.5 block text-[11px] text-neutral-500">Sampah di rumah</span>
+          </Link>
+          <Link href="/portal/riwayat" className="quick-action">
+            <span className="text-2xl" aria-hidden>
+              🧾
+            </span>
+            <span className="mt-1.5 block text-sm font-semibold">Riwayat</span>
+            <span className="mt-0.5 block text-[11px] text-neutral-500">Setoran & penarikan</span>
+          </Link>
+          <Link href="/portal/harga" className="quick-action">
+            <span className="text-2xl" aria-hidden>
+              🏷️
+            </span>
+            <span className="mt-1.5 block text-sm font-semibold">Harga Hari Ini</span>
+            <span className="mt-0.5 block text-[11px] text-neutral-500">Katalog & pemilahan</span>
+          </Link>
+        </div>
+      </section>
+
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-neutral-200 bg-white p-4">
           <p className="text-xs font-medium text-neutral-500">Total Sampah Disetor</p>
@@ -165,35 +199,6 @@ export default async function PortalHomePage() {
         </section>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
-        <Link
-          href="/portal/harga"
-          className="rounded-2xl border border-neutral-200 bg-white p-4 text-sm font-medium hover:border-emerald-300"
-        >
-          🏷️ Harga Hari Ini
-          <span className="mt-1 block text-[11px] font-normal text-neutral-400">
-            Katalog harga beli & panduan memilah
-          </span>
-        </Link>
-        <Link
-          href="/portal/tarik"
-          className="rounded-2xl border border-neutral-200 bg-white p-4 text-sm font-medium hover:border-emerald-300"
-        >
-          💸 Tarik Saldo
-          <span className="mt-1 block text-[11px] font-normal text-neutral-400">
-            Ajukan pencairan tunai / transfer
-          </span>
-        </Link>
-        <Link
-          href="/portal/jemput"
-          className="col-span-2 rounded-2xl border border-neutral-200 bg-white p-4 text-sm font-medium hover:border-emerald-300"
-        >
-          🛵 Penjemputan
-          <span className="mt-1 block text-[11px] font-normal text-neutral-400">
-            Sampah menumpuk? Minta admin menjemput ke rumahmu
-          </span>
-        </Link>
-      </div>
     </div>
   );
 }

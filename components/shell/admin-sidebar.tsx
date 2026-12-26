@@ -31,7 +31,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${
+                className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition ${
                   active
                     ? "bg-emerald-50 font-semibold text-emerald-700"
                     : "text-neutral-600 hover:bg-neutral-50"
@@ -54,7 +54,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
             <Link
               key={item.href}
               href={item.href}
-              className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs transition active:scale-[0.97] ${
                 active ? "bg-emerald-600 font-semibold text-white" : "bg-neutral-100 text-neutral-600"
               }`}
             >

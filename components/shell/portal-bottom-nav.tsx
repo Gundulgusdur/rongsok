@@ -20,11 +20,19 @@ export function PortalBottomNav({ permissions }: { permissions: readonly string[
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] ${
-                active ? "font-semibold text-emerald-700" : "text-neutral-500"
+              aria-current={active ? "page" : undefined}
+              className={`flex flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2.5 text-[11px] transition ${
+                active
+                  ? "font-semibold text-emerald-800"
+                  : "text-neutral-500 hover:text-neutral-700"
               }`}
             >
-              <span className="text-lg" aria-hidden>
+              <span
+                className={`flex h-9 w-12 items-center justify-center rounded-full text-lg transition ${
+                  active ? "bg-emerald-100" : ""
+                }`}
+                aria-hidden
+              >
                 {item.icon}
               </span>
               {item.label}

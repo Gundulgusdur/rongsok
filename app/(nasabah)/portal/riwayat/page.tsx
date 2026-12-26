@@ -74,16 +74,29 @@ export default async function PortalRiwayatPage({
     <div className="space-y-5">
       <PageHeader title="Riwayat Setoran & Penarikan" description="Filter per periode di bawah ini." />
 
-      <form className="flex flex-wrap items-end gap-2">
-        <label className="text-xs text-neutral-500">
-          Dari{" "}
-          <input type="date" name="from" defaultValue={sp.from ?? ""} className="rounded-lg border border-neutral-300 px-2 py-1.5 text-sm" />
+      <form className="grid gap-2 sm:flex sm:flex-wrap sm:items-end">
+        <label className="block text-xs text-neutral-500">
+          Dari
+          <input
+            type="date"
+            name="from"
+            defaultValue={sp.from ?? ""}
+            className="mt-1 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base sm:mt-0 sm:w-auto sm:text-sm"
+          />
         </label>
-        <label className="text-xs text-neutral-500">
-          s/d{" "}
-          <input type="date" name="to" defaultValue={sp.to ?? ""} className="rounded-lg border border-neutral-300 px-2 py-1.5 text-sm" />
+        <label className="block text-xs text-neutral-500">
+          s/d
+          <input
+            type="date"
+            name="to"
+            defaultValue={sp.to ?? ""}
+            className="mt-1 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base sm:mt-0 sm:w-auto sm:text-sm"
+          />
         </label>
-        <button type="submit" className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white">
+        <button
+          type="submit"
+          className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98] sm:w-auto sm:py-2 sm:text-xs"
+        >
           Filter
         </button>
       </form>

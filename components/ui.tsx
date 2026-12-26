@@ -23,7 +23,13 @@ export function PageHeader({
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-neutral-200 bg-white p-4 ${className}`}>{children}</div>;
+  return (
+    <div
+      className={`rounded-3xl border border-neutral-200 bg-white p-4 shadow-[0_1px_2px_rgba(41,36,28,0.05)] ${className}`}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function Badge({
@@ -50,12 +56,13 @@ export function Badge({
 export function ErrorBanner({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{message}</p>
+    <p className="rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{message}</p>
   );
 }
 
+/** Input besar & mudah disentuh (text-base mencegah zoom iOS saat fokus). */
 export const inputCls =
-  "w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200";
+  "w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 sm:text-sm";
 export const selectCls = inputCls;
 export const textareaCls = inputCls;
 
@@ -87,7 +94,7 @@ export function PrimaryButton({
     <button
       {...rest}
       disabled={pending || rest.disabled}
-      className={`rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60 ${className}`}
+      className={`rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-60 sm:py-2 ${className}`}
     >
       {pending ? "Memproses…" : children}
     </button>
@@ -102,7 +109,7 @@ export function SecondaryButton({
   return (
     <button
       {...rest}
-      className={`rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50 ${className}`}
+      className={`rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50 active:scale-[0.98] sm:py-1.5 ${className}`}
     >
       {children}
     </button>
@@ -119,7 +126,7 @@ export function DangerButton({
     <button
       {...rest}
       disabled={pending || rest.disabled}
-      className={`rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-red-700 disabled:opacity-60 ${className}`}
+      className={`rounded-xl bg-red-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-red-700 active:scale-[0.98] disabled:opacity-60 sm:py-1.5 ${className}`}
     >
       {pending ? "…" : children}
     </button>
@@ -128,7 +135,7 @@ export function DangerButton({
 
 export function Table({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+    <div className="tbl overflow-x-auto rounded-3xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(41,36,28,0.05)]">
       <table className="w-full text-left text-sm">{children}</table>
     </div>
   );
@@ -152,7 +159,10 @@ export function Td({
   colSpan?: number;
 }) {
   return (
-    <td colSpan={colSpan} className={`border-b border-neutral-100 px-3 py-2 align-middle ${className}`}>
+    <td
+      colSpan={colSpan}
+      className={`border-b border-neutral-100 px-3 py-3 align-middle sm:py-2 ${className}`}
+    >
       {children}
     </td>
   );

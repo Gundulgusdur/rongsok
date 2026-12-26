@@ -72,6 +72,7 @@
 @layer base {
   html {
     color-scheme: light;
+    -webkit-tap-highlight-color: rgba(61, 97, 65, 0.14);
   }
   body {
     background-color: var(--color-paper);
@@ -89,5 +90,43 @@
   ::selection {
     background-color: #cfe0cd;
     color: #22301f;
+  }
+}
+
+@layer components {
+  /* Tabel mobile: kolom pertama melekat (sticky) saat digeser horizontal */
+  .tbl table th:first-child,
+  .tbl table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+  .tbl table th:first-child {
+    background-color: var(--color-neutral-50);
+  }
+  .tbl table td:first-child {
+    background-color: var(--color-white);
+    box-shadow: 1px 0 0 var(--color-neutral-100);
+  }
+  .tbl table tfoot td:first-child {
+    background-color: var(--color-neutral-50);
+  }
+
+  /* Kartu aksi cepat ala referensi (tap target besar, feedback aktif) */
+  .quick-action {
+    display: block;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-neutral-200);
+    background-color: var(--color-white);
+    padding: 1rem;
+    transition:
+      transform 0.12s ease,
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .quick-action:active {
+    transform: scale(0.97);
+    border-color: var(--color-emerald-300);
+    box-shadow: 0 2px 8px rgba(41, 36, 28, 0.08);
   }
 }
