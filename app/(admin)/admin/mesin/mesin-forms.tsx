@@ -70,7 +70,7 @@ export function ChecklistItemForm({
     <form
       action={action}
       className={`flex flex-wrap items-center gap-2 rounded-xl border p-2 ${
-        overdue && !isDone ? "border-red-300 bg-red-50" : "border-neutral-300 bg-white"
+        overdue && !isDone ? "border-red-300 bg-red-50" : "border-neutral-300 bg-surface"
       }`}
     >
       <input type="hidden" name="id" value={id} />

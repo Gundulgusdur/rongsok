@@ -2,6 +2,9 @@ import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { or } from "@prisma/orm-postgres/orm-client";
 import { formatIDR, formatKg, formatNumber, formatDateTimeWIB } from "@/lib/format";
+import { CountUp } from "@/components/motion/CountUp";
+import { Spotlight } from "@/components/motion/Spotlight";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import Link from "next/link";
 
 export default async function PortalHomePage() {
@@ -85,7 +88,7 @@ export default async function PortalHomePage() {
           pendaftaran (nomor rekening tabungan).
         </div>
       ) : (
-        <div className="rounded-3xl border-2 border-emerald-800 bg-emerald-600 p-5 text-white shadow-[4px_4px_0_0_rgba(25,22,17,0.18)]">
+        <Spotlight className="rounded-3xl border-2 border-emerald-800 bg-emerald-600 p-5 text-white shadow-[4px_4px_0_0_rgba(25,22,17,0.18)]">
           <span className="inline-block rounded-lg bg-lime-300 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-ink">
             Saldo Tabungan
           </span>
@@ -93,65 +96,81 @@ export default async function PortalHomePage() {
           <p className="mt-1 text-[11px] text-emerald-100">
             {profile.accountNo} · a.n. {user.name}
           </p>
-        </div>
+        </Spotlight>
       )}
 
       {/* Aksi cepat — taruh paling atas untuk mobile (tap target besar) */}
       <section aria-label="Aksi cepat">
-        <div className="grid grid-cols-2 gap-2.5">
-          <Link href="/portal/tarik" className="quick-action">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
-              aria-hidden
-            >
-              💸
-            </span>
-            <span className="mt-1.5 block text-sm font-semibold">Tarik Saldo</span>
-            <span className="mt-0.5 block text-[11px] text-neutral-500">Tunai / transfer</span>
-          </Link>
-          <Link href="/portal/jemput" className="quick-action">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
-              aria-hidden
-            >
-              🛵
-            </span>
-            <span className="mt-1.5 block text-sm font-semibold">Minta Jemput</span>
-            <span className="mt-0.5 block text-[11px] text-neutral-500">Sampah di rumah</span>
-          </Link>
-          <Link href="/portal/riwayat" className="quick-action">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
-              aria-hidden
-            >
-              🧾
-            </span>
-            <span className="mt-1.5 block text-sm font-semibold">Riwayat</span>
-            <span className="mt-0.5 block text-[11px] text-neutral-500">Setoran & penarikan</span>
-          </Link>
-          <Link href="/portal/harga" className="quick-action">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
-              aria-hidden
-            >
-              🏷️
-            </span>
-            <span className="mt-1.5 block text-sm font-semibold">Harga Hari Ini</span>
-            <span className="mt-0.5 block text-[11px] text-neutral-500">Katalog & pemilahan</span>
-          </Link>
-        </div>
+        <RevealGroup className="grid grid-cols-2 gap-2.5">
+          <RevealItem>
+            <Link href="/portal/tarik" className="quick-action">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                aria-hidden
+              >
+                💸
+              </span>
+              <span className="mt-1.5 block text-sm font-semibold">Tarik Saldo</span>
+              <span className="mt-0.5 block text-[11px] text-neutral-500">Tunai / transfer</span>
+            </Link>
+          </RevealItem>
+          <RevealItem>
+            <Link href="/portal/jemput" className="quick-action">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                aria-hidden
+              >
+                🛵
+              </span>
+              <span className="mt-1.5 block text-sm font-semibold">Minta Jemput</span>
+              <span className="mt-0.5 block text-[11px] text-neutral-500">Sampah di rumah</span>
+            </Link>
+          </RevealItem>
+          <RevealItem>
+            <Link href="/portal/riwayat" className="quick-action">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                aria-hidden
+              >
+                🧾
+              </span>
+              <span className="mt-1.5 block text-sm font-semibold">Riwayat</span>
+              <span className="mt-0.5 block text-[11px] text-neutral-500">Setoran & penarikan</span>
+            </Link>
+          </RevealItem>
+          <RevealItem>
+            <Link href="/portal/harga" className="quick-action">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-neutral-300 bg-lime-200 text-xl"
+                aria-hidden
+              >
+                🏷️
+              </span>
+              <span className="mt-1.5 block text-sm font-semibold">Harga Hari Ini</span>
+              <span className="mt-0.5 block text-[11px] text-neutral-500">Katalog & pemilahan</span>
+            </Link>
+          </RevealItem>
+        </RevealGroup>
       </section>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="nb-card p-4">
-          <p className="text-xs font-medium text-neutral-500">Total Sampah Disetor</p>
-          <p className="mt-1 text-xl font-semibold">{formatKg(summary?.totalKg ?? 0)}</p>
-        </div>
-        <div className="nb-card p-4">
-          <p className="text-xs font-medium text-neutral-500">Jumlah Transaksi</p>
-          <p className="mt-1 text-xl font-semibold">{formatNumber(summary?.totalTransaksi ?? 0)}</p>
-        </div>
-      </div>
+      <RevealGroup className="grid grid-cols-2 gap-3">
+        <RevealItem>
+          <div className="nb-card p-4">
+            <p className="text-xs font-medium text-neutral-500">Total Sampah Disetor</p>
+            <p className="mt-1 text-xl font-semibold">
+              <CountUp value={summary?.totalKg ?? 0} format={(n) => formatKg(n)} />
+            </p>
+          </div>
+        </RevealItem>
+        <RevealItem>
+          <div className="nb-card p-4">
+            <p className="text-xs font-medium text-neutral-500">Jumlah Transaksi</p>
+            <p className="mt-1 text-xl font-semibold">
+              <CountUp value={summary?.totalTransaksi ?? 0} format={(n) => formatNumber(n)} />
+            </p>
+          </div>
+        </RevealItem>
+      </RevealGroup>
 
       {notifications.length > 0 ? (
         <section>

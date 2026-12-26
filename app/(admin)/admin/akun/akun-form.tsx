@@ -11,6 +11,7 @@ import {
   inputCls,
   selectCls,
 } from "@/components/ui";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 type BranchOption = { id: string; name: string };
 type RoleOption = { name: string; label: string; area: "ADMIN" | "PORTAL" };
@@ -85,9 +86,11 @@ export function AkunForm({
       ) : null}
 
       <div className="mt-4 flex gap-2">
-        <PrimaryButton type="submit" pending={pending}>
-          Buat Akun
-        </PrimaryButton>
+        <Magnetic className="flex-1">
+          <PrimaryButton type="submit" pending={pending} className="w-full">
+            Buat Akun
+          </PrimaryButton>
+        </Magnetic>
         <Link href="/admin/akun">
           <SecondaryButton type="button">Batal</SecondaryButton>
         </Link>

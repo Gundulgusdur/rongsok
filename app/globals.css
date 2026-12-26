@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /*
  * Tema: NEO-BRUTALIS FRESH × RETRO
@@ -16,6 +17,8 @@
   --color-white: #ffffff;
   --color-paper: #f5f1e4;
   --color-ink: #191611;
+  /* Surface kartu/panel (terbalik di dark mode) */
+  --color-surface: #ffffff;
 
   /* Neutral hangat — lebih gelap untuk kontras teks & border */
   --color-neutral-50: #f5f1e4;
@@ -80,6 +83,52 @@
   --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
 }
 
+/* Token runtime (bukan utility Tailwind): glass & glow & kursor */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(25, 22, 17, 0.14);
+  --glow: rgba(163, 230, 53, 0.2);
+  --cursor-ring: rgba(15, 154, 62, 0.55);
+}
+
+/* ===== DARK MODE — di-set <html data-theme> sebelum paint (inline script) ===== */
+[data-theme="dark"] {
+  --color-paper: #16130e;
+  --color-surface: #221e18;
+  --color-ink: #efeae0;
+
+  /* Ramp neutral dibalik: 50 gelap → 900 terang */
+  --color-neutral-50: #221e18;
+  --color-neutral-100: #2a251d;
+  --color-neutral-200: #3a3428;
+  --color-neutral-300: #4a4335;
+  --color-neutral-400: #6b6350;
+  --color-neutral-500: #8d8470;
+  --color-neutral-600: #a9a18c;
+  --color-neutral-700: #c4bca8;
+  --color-neutral-800: #ddd6c4;
+  --color-neutral-900: #efeae0;
+  --color-neutral-950: #f7f4ec;
+
+  /* Tint lembut ikut gelap agar chip/badge terbaca */
+  --color-emerald-50: #0e2415;
+  --color-emerald-100: #14331d;
+  --color-emerald-200: #1c4527;
+  --color-red-50: #2a150e;
+  --color-red-100: #3a1d12;
+  --color-amber-50: #2a2008;
+  --color-amber-100: #3a2c0c;
+  --color-blue-50: #0e1a24;
+  --color-blue-100: #12222e;
+  --color-lime-100: #24300c;
+  --color-lime-200: #2e3d10;
+
+  --glass-bg: rgba(34, 30, 24, 0.72);
+  --glass-border: rgba(239, 234, 224, 0.14);
+  --glow: rgba(163, 230, 53, 0.16);
+  --cursor-ring: rgba(163, 230, 53, 0.6);
+}
+
 @layer base {
   html {
     color-scheme: light;
@@ -128,7 +177,7 @@
   .nb-card {
     border-radius: 1.5rem;
     border: 2px solid var(--color-neutral-300);
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     box-shadow: 4px 4px 0 0 rgba(25, 22, 17, 0.1);
   }
 
@@ -151,5 +200,154 @@
   .quick-action:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 0 rgba(25, 22, 17, 0.12);
+  }
+
+  /* Glass surface (header/nav) — paper-tinted + backdrop blur */
+  .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-color: var(--glass-border);
+  }
+
+  /* Spotlight kartu — glow mengikuti kursor (desktop) */
+  .spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      220px circle at var(--sx, 50%) var(--sy, 50%),
+      var(--glow),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Kursor kustom (desktop only) */
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    pointer-events: none;
+    border-radius: 9999px;
+    display: none;
+  }
+  .has-custom-cursor .cursor-dot,
+  .has-custom-cursor .cursor-ring {
+    display: block;
+  }
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: var(--color-emerald-600);
+  }
+  .cursor-ring {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 2px solid var(--cursor-ring);
+    transition:
+      width 0.15s ease,
+      height 0.15s ease,
+      margin 0.15s ease;
+  }
+  .cursor-ring.is-hot {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+  }
+
+  /* Preloader splash (sekali per sesi) */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: var(--color-paper);
+  }
+  .preloader-mark {
+    display: flex;
+    height: 3.5rem;
+    width: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    border: 2px solid var(--color-emerald-800);
+    background: var(--color-emerald-600);
+    color: #fff;
+    font-size: 1.5rem;
+    animation: preloader-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .preloader-bar {
+    width: 9rem;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: 1px solid var(--color-neutral-300);
+    background: var(--color-neutral-100);
+  }
+  .preloader-bar > span {
+    display: block;
+    height: 100%;
+    width: 40%;
+    border-radius: 9999px;
+    background: var(--color-lime-400);
+    animation: preloader-slide 0.9s ease-in-out;
+  }
+  .preloader-text {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-neutral-600);
+  }
+  @keyframes preloader-pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes preloader-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+}
+
+/* Reduced motion: matikan animasi & transisi global */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

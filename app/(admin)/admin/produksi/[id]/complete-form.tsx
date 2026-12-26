@@ -137,7 +137,7 @@ export function CompleteBatchForm({
         <button
           type="button"
           onClick={() => setRows((prev) => [...prev, newRow()])}
-          className="mt-2 rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-600 hover:bg-white"
+          className="mt-2 rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-600 hover:bg-surface"
         >
           + Tambah Baris Konsumsi
         </button>

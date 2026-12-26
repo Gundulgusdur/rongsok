@@ -81,7 +81,7 @@ export default async function PortalRiwayatPage({
             type="date"
             name="from"
             defaultValue={sp.from ?? ""}
-            className="mt-1 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base sm:mt-0 sm:w-auto sm:text-sm"
+            className="mt-1 w-full rounded-xl border border-neutral-300 bg-surface px-3 py-2.5 text-base sm:mt-0 sm:w-auto sm:text-sm"
           />
         </label>
         <label className="block text-xs text-neutral-500">
@@ -90,7 +90,7 @@ export default async function PortalRiwayatPage({
             type="date"
             name="to"
             defaultValue={sp.to ?? ""}
-            className="mt-1 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base sm:mt-0 sm:w-auto sm:text-sm"
+            className="mt-1 w-full rounded-xl border border-neutral-300 bg-surface px-3 py-2.5 text-base sm:mt-0 sm:w-auto sm:text-sm"
           />
         </label>
         <button

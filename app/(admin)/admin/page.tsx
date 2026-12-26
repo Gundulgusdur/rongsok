@@ -6,6 +6,8 @@ import { getWarehouseOverview } from "@/lib/services/inventory";
 import { formatKg, formatIDR, dateKeyWIB } from "@/lib/format";
 import { Card, Badge } from "@/components/ui";
 import { DailyWeightChart } from "@/components/charts/daily-weight-chart";
+import { ScrambleText } from "@/components/motion/ScrambleText";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import Link from "next/link";
 
 export const metadata = { title: "Dashboard" };
@@ -26,7 +28,7 @@ function StatCard({
   return (
     <div
       className={`rounded-2xl border p-4 ${
-        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-emerald-200 bg-emerald-50" : "border-neutral-300 bg-white"
+        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-emerald-200 bg-emerald-50" : "border-neutral-300 bg-surface"
       }`}
     >
       <p className="text-xs font-medium text-neutral-500">{label}</p>
@@ -95,7 +97,9 @@ export default async function AdminDashboardPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-extrabold tracking-tight">Dashboard Admin</h1>
+          <h1 className="font-display text-xl font-extrabold tracking-tight">
+            <ScrambleText text="Dashboard Admin" />
+          </h1>
           <p className="mt-0.5 text-sm text-neutral-500">
             Halo, {user.name} — ringkasan {periodLabel}.
           </p>
@@ -117,35 +121,46 @@ export default async function AdminDashboardPage({
       </div>
 
       {/* FR-H3: kartu ringkasan */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <StatCard
-          label={`Berat Terkumpul (${periodLabel})`}
-          value={formatKg(pnl.collectedWeightKg)}
-          hint={`${pnl.depositCount} struk setoran`}
-        />
-        <StatCard
-          label="Produksi & Rendemen"
-          value={pnl.production.outputKg > 0 ? formatKg(pnl.production.outputKg) : "0 kg"}
-          hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` · rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
-        />
-        <StatCard
-          label="Stok Siap Kirim (WH-FG)"
-          value={formatKg(fgStock?.totalKg ?? 0)}
-          hint="Cacahan (flakes) per jenis & warna"
-        />
-        <StatCard
-          label="Kas Bebas Operasional"
-          value={formatIDR(cash.cash)}
-          tone={cash.warning ? "warn" : "default"}
-          hint={cash.warning ? "⚠ Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
-        />
-        <StatCard
-          label="Margin / kg"
-          value={pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)}
-          tone={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "good" : "default"}
-          hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "≥ tolok ukur Rp1.000/kg ✓" : "Tolok ukur: min ± Rp1.000/kg"}
-        />
-        <div className="nb-card p-4">
+      <RevealGroup className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <RevealItem>
+          <StatCard
+            label={`Berat Terkumpul (${periodLabel})`}
+            value={formatKg(pnl.collectedWeightKg)}
+            hint={`${pnl.depositCount} struk setoran`}
+          />
+        </RevealItem>
+        <RevealItem>
+          <StatCard
+            label="Produksi & Rendemen"
+            value={pnl.production.outputKg > 0 ? formatKg(pnl.production.outputKg) : "0 kg"}
+            hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` · rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
+          />
+        </RevealItem>
+        <RevealItem>
+          <StatCard
+            label="Stok Siap Kirim (WH-FG)"
+            value={formatKg(fgStock?.totalKg ?? 0)}
+            hint="Cacahan (flakes) per jenis & warna"
+          />
+        </RevealItem>
+        <RevealItem>
+          <StatCard
+            label="Kas Bebas Operasional"
+            value={formatIDR(cash.cash)}
+            tone={cash.warning ? "warn" : "default"}
+            hint={cash.warning ? "⚠ Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
+          />
+        </RevealItem>
+        <RevealItem>
+          <StatCard
+            label="Margin / kg"
+            value={pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)}
+            tone={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "good" : "default"}
+            hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "≥ tolok ukur Rp1.000/kg ✓" : "Tolok ukur: min ± Rp1.000/kg"}
+          />
+        </RevealItem>
+        <RevealItem>
+          <div className="nb-card p-4">
           <p className="text-xs font-medium text-neutral-500">Target vs Realisasi Produksi (minggu ini)</p>
           <p className="mt-1 text-2xl font-semibold">
             {formatKg(weekOutputKg)} <span className="text-sm font-normal text-neutral-400">/ {formatKg(TARGET_KG_PER_WEEK)}</span>
@@ -157,17 +172,20 @@ export default async function AdminDashboardPage({
             />
           </div>
           <p className="mt-1 text-[11px] text-neutral-400">{targetPct}% dari target 2 ton/minggu</p>
-        </div>
-      </div>
+          </div>
+        </RevealItem>
+      </RevealGroup>
 
       {/* Chart tren setoran 30 hari */}
-      <Card>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Tren Setoran 30 Hari (kg/hari)</h2>
-          <Badge tone="neutral">semua jenis</Badge>
-        </div>
-        <DailyWeightChart data={chartData} />
-      </Card>
+      <Reveal>
+        <Card>
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="text-sm font-semibold">Tren Setoran 30 Hari (kg/hari)</h2>
+            <Badge tone="neutral">semua jenis</Badge>
+          </div>
+          <DailyWeightChart data={chartData} />
+        </Card>
+      </Reveal>
 
       {/* Top jenis & warna */}
       <Card>

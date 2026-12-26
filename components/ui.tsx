@@ -25,7 +25,7 @@ export function PageHeader({
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-3xl border-2 border-neutral-300 bg-white p-4 shadow-[4px_4px_0_0_rgba(25,22,17,0.10)] ${className}`}
+      className={`rounded-3xl border-2 border-neutral-300 bg-surface p-4 shadow-[4px_4px_0_0_rgba(25,22,17,0.10)] ${className}`}
     >
       {children}
     </div>
@@ -62,7 +62,7 @@ export function ErrorBanner({ message }: { message?: string | null }) {
 
 /** Input besar & mudah disentuh (text-base mencegah zoom iOS saat fokus). */
 export const inputCls =
-  "w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 sm:text-sm";
+  "w-full rounded-xl border border-neutral-300 bg-surface px-3 py-2.5 text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 sm:text-sm";
 export const selectCls = inputCls;
 export const textareaCls = inputCls;
 
@@ -109,7 +109,7 @@ export function SecondaryButton({
   return (
     <button
       {...rest}
-      className={`rounded-xl border-2 border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-700 shadow-[2px_2px_0_0_rgba(25,22,17,0.10)] transition hover:bg-neutral-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:py-1.5 ${className}`}
+      className={`rounded-xl border-2 border-neutral-300 bg-surface px-3.5 py-2 text-xs font-semibold text-neutral-700 shadow-[2px_2px_0_0_rgba(25,22,17,0.10)] transition hover:bg-neutral-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:py-1.5 ${className}`}
     >
       {children}
     </button>
@@ -135,7 +135,7 @@ export function DangerButton({
 
 export function Table({ children }: { children: ReactNode }) {
   return (
-    <div className="tbl overflow-x-auto rounded-3xl border-2 border-neutral-300 bg-white shadow-[4px_4px_0_0_rgba(25,22,17,0.10)]">
+    <div className="tbl overflow-x-auto rounded-3xl border-2 border-neutral-300 bg-surface shadow-[4px_4px_0_0_rgba(25,22,17,0.10)]" data-lenis-prevent>
       <table className="w-full text-left text-sm">{children}</table>
     </div>
   );
