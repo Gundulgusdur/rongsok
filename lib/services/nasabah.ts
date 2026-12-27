@@ -32,6 +32,7 @@ export async function registerNasabah(params: {
   adminId?: string;
   /** Nama role (Role.name) — default NASABAH; bisa role portal lain. */
   roleName?: string;
+  kecamatan?: string;
 }) {
   const phone = params.phone.trim();
   const email = params.email?.trim() || null;
@@ -63,6 +64,7 @@ export async function registerNasabah(params: {
       accountNo,
       nik: params.nik?.trim() || null,
       address: params.address?.trim() || null,
+      kecamatan: params.kecamatan?.trim() || null,
       bankName: params.bankName?.trim() || null,
       bankAccountNo: params.bankAccountNo?.trim() || null,
       defaultMethod: params.defaultMethod ?? "CASH",
@@ -132,6 +134,7 @@ export async function updateNasabahProfile(params: {
   userId: string;
   name?: string;
   address?: string;
+  kecamatan?: string;
   bankName?: string;
   bankAccountNo?: string;
   defaultMethod?: "CASH" | "TRANSFER";
@@ -151,6 +154,7 @@ export async function updateNasabahProfile(params: {
     .where({ id: profile.id })
     .updateFirst({
       address: params.address?.trim() || null,
+      kecamatan: params.kecamatan?.trim() || null,
       bankName: params.bankName?.trim() || null,
       bankAccountNo: params.bankAccountNo?.trim() || null,
       defaultMethod: params.defaultMethod ?? profile.defaultMethod,

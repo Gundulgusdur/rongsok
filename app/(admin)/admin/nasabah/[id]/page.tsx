@@ -75,6 +75,7 @@ export default async function NasabahDetailPage({ params }: { params: Promise<{ 
             <dt className="text-neutral-400">Email</dt><dd>{user.email ?? "—"}</dd>
             <dt className="text-neutral-400">NIK</dt><dd>{profile?.nik ?? "—"}</dd>
             <dt className="text-neutral-400">Alamat</dt><dd>{profile?.address ?? "—"}</dd>
+            <dt className="text-neutral-400">Kecamatan</dt><dd>{profile?.kecamatan ?? "—"}</dd>
             <dt className="text-neutral-400">Bank</dt><dd>{profile?.bankName ?? "—"} {profile?.bankAccountNo ?? ""}</dd>
             <dt className="text-neutral-400">Pencairan default</dt><dd>{profile?.defaultMethod === "TRANSFER" ? "Transfer" : "Tunai"}</dd>
             <dt className="text-neutral-400">Status akun</dt>

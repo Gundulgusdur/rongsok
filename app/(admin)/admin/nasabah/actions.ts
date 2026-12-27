@@ -22,6 +22,7 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
       password: String(formData.get("password") ?? ""),
       nik: String(formData.get("nik") ?? ""),
       address: String(formData.get("address") ?? ""),
+      kecamatan: String(formData.get("kecamatan") ?? ""),
       bankName: String(formData.get("bankName") ?? ""),
       bankAccountNo: String(formData.get("bankAccountNo") ?? ""),
       defaultMethod: formData.get("defaultMethod") === "TRANSFER" ? "TRANSFER" : "CASH",

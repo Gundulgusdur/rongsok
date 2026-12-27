@@ -1,22 +1,27 @@
 "use client";
 
-import { Suspense, useActionState } from "react";
+import { Suspense, useState, useActionState } from "react";
 import { createDepositAction, type FormState } from "../actions";
 import { DepositItemEditor, type EditorCategory } from "@/components/deposit-item-editor";
 import { PrimaryButton, ErrorBanner, Field, inputCls, selectCls } from "@/components/ui";
+import { TermHint } from "@/components/TermHint";
 
 export type NasabahOption = { id: string; name: string; accountNo: string };
+export type PickupOption = { id: string; label: string };
 
 const EditorFallback = () => <div className="h-44 animate-pulse rounded-2xl bg-neutral-100" />;
 
 export function SetoranForm({
   nasabahas,
   categories,
+  pickups = [],
 }: {
   nasabahas: NasabahOption[];
   categories: EditorCategory[];
+  pickups?: PickupOption[];
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(createDepositAction, undefined);
+  const [channel, setChannel] = useState<"DROP_OFF" | "PICKUP">("DROP_OFF");
 
   return (
     <form action={action} className="max-w-4xl space-y-3">
@@ -32,6 +37,30 @@ export function SetoranForm({
           ))}
         </select>
       </Field>
+
+      <Field label={<TermHint term="channel">Channel Setoran</TermHint>}>
+        <select
+          value={channel}
+          onChange={(e) => setChannel(e.target.value === "PICKUP" ? "PICKUP" : "DROP_OFF")}
+          className={selectCls}
+        >
+          <option value="DROP_OFF">Antar sendiri (DROP_OFF)</option>
+          <option value="PICKUP">Dijemput ke rumah (PICKUP)</option>
+        </select>
+      </Field>
+
+      {channel === "PICKUP" ? (
+        <Field label="Permintaan Jemput" hint="tautkan struk ke permintaan jemput yang sesuai">
+          <select name="pickupRequestId" defaultValue="" className={selectCls}>
+            <option value="">— tanpa tautan —</option>
+            {pickups.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+      ) : null}
 
       <div>
         <p className="mb-1 text-xs font-medium text-neutral-600">Item Setoran</p>

@@ -189,6 +189,30 @@ const PATHS: Record<string, ReactNode> = {
   check: <path d="M5 13l4.5 4.5L19 7.5" />,
   // arrow up-right (persis gaya Abel)
   "arrow-up-right": <path d="M7 17 17 7M7 7h10v10" />,
+  // analitik — pie chart
+  analitik: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 12V3.5" />
+      <path d="M12 12l6.5 4.5" />
+    </>
+  ),
+  // bantuan — buku
+  bantuan: (
+    <>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19.5v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+      <path d="M4 5.5v15" />
+      <path d="M8 7.5h7M8 10.5h7" />
+    </>
+  ),
+  // info — lingkaran i
+  info: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5" />
+      <path d="M12 8h.01" />
+    </>
+  ),
   // fallback
   circle: <circle cx="12" cy="12" r="7" />,
 };

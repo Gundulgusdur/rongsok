@@ -49,6 +49,8 @@ export async function createDepositAction(_prev: FormState, formData: FormData):
       adminId: admin.id,
       note: String(formData.get("note") ?? ""),
       branchId: adminRow?.branchId ?? null,
+      channel: formData.get("channel") === "PICKUP" ? "PICKUP" : "DROP_OFF",
+      pickupRequestId: String(formData.get("pickupRequestId") ?? "") || null,
     });
     strukUrl = `/admin/setoran/${deposit.id}/struk`;
   } catch (e) {

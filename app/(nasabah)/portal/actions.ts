@@ -33,6 +33,7 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
       userId: user.id,
       name: String(formData.get("name") ?? ""),
       address: String(formData.get("address") ?? ""),
+      kecamatan: String(formData.get("kecamatan") ?? ""),
       bankName: String(formData.get("bankName") ?? ""),
       bankAccountNo: String(formData.get("bankAccountNo") ?? ""),
       defaultMethod: formData.get("defaultMethod") === "TRANSFER" ? "TRANSFER" : "CASH",

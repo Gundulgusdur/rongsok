@@ -33,6 +33,11 @@ async function main() {
     });
   }
 
+  // Sinkronkan izin role sistem dengan katalog menu (idempoten — menambah
+  // menu baru seperti Analitik & Bantuan ke role yang sudah ada).
+  await db.orm.public.Role.where({ name: "ADMIN" }).updateFirst({ permissions: adminPerms });
+  await db.orm.public.Role.where({ name: "NASABAH" }).updateFirst({ permissions: portalPerms });
+
   // ---------- Cabang default ----------
   let branch = await db.orm.public.Branch.where({ code: "BS01" }).first();
   if (!branch) {

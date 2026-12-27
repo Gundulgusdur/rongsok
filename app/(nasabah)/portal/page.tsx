@@ -6,6 +6,7 @@ import { CountUp } from "@/components/motion/CountUp";
 import { Spotlight } from "@/components/motion/Spotlight";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { NavIcon } from "@/components/shell/nav-icons";
+import { TermHint } from "@/components/TermHint";
 import Link from "next/link";
 
 export default async function PortalHomePage() {
@@ -91,7 +92,7 @@ export default async function PortalHomePage() {
       ) : (
         <Spotlight className="rounded-3xl border-2 border-emerald-800 bg-emerald-600 p-5 text-white shadow-[4px_4px_0_0_rgba(25,22,17,0.18)]">
           <span className="inline-block rounded-lg bg-white/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
-            Saldo Tabungan
+            <TermHint term="saldo">Saldo Tabungan</TermHint>
           </span>
           <p className="font-display mt-1 text-3xl font-extrabold">{formatIDR(summary?.saldo ?? 0)}</p>
           <p className="mt-1 text-[11px] text-emerald-100">
@@ -191,7 +192,8 @@ export default async function PortalHomePage() {
       {profile && summary ? (
         <section className="rounded-2xl border border-green-200 bg-green-50/60 p-4">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-green-900">
-            <NavIcon name="leaf" className="h-4 w-4 text-green-600" /> Dampak Lingkungan Kamu
+            <NavIcon name="leaf" className="h-4 w-4 text-green-600" />{" "}
+            <TermHint term="co2e">Dampak Lingkungan Kamu</TermHint>
           </h2>
           <div className="mt-2 grid grid-cols-3 gap-2 text-center">
             <div>

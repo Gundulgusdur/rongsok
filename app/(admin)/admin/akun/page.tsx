@@ -5,6 +5,7 @@ import { and, or } from "@prisma/orm-postgres/orm-client";
 import { formatDateWIB } from "@/lib/format";
 import { listRoles } from "@/lib/roles";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
+import { TermHint } from "@/components/TermHint";
 
 export const metadata = { title: "Akun & Role" };
 
@@ -45,7 +46,12 @@ export default async function AkunListPage({
     <div>
       <PageHeader
         title="Akun & Role"
-        description="Buat, edit, nonaktifkan akun, dan terapkan role dinamis ke tiap akun."
+        description={
+          <>
+            Buat, edit, nonaktifkan akun, dan terapkan role dinamis ke tiap akun. Nonaktif ={" "}
+            <TermHint term="softDelete">soft delete</TermHint>, riwayat tetap aman.
+          </>
+        }
         action={
           <Link href="/admin/akun/new">
             <SecondaryButton>+ Buat Akun</SecondaryButton>

@@ -60,6 +60,12 @@ enum withdrawal_status {
   DITOLAK = "DITOLAK"
 }
 
+enum deposit_channel {
+  @@type("pg/text@1")
+  DROP_OFF = "DROP_OFF" // nasabah antar sendiri ke lokasi
+  PICKUP = "PICKUP" // admin menjemput ke rumah nasabah
+}
+
 enum ledger_type {
   @@type("pg/text@1")
   CREDIT = "CREDIT" // saldo bertambah (setoran)
@@ -181,6 +187,7 @@ model NasabahProfile {
   accountNo     String            @unique // nomor rekening unik bank sampah
   nik           String?
   address       String?
+  kecamatan     String? // analisa sebaran area & ekspansi
   bankName      String?
   bankAccountNo String?
   defaultMethod withdrawal_method
@@ -245,6 +252,8 @@ model DepositTransaction {
   note           String?
   branchId       Uuid?
   branch         Branch?        @relation(fields: [branchId], references: [id])
+  channel        deposit_channel @default(DROP_OFF)
+  pickupRequestId Uuid? // taut ke permintaan jemput bila channel PICKUP
   createdById    Uuid?
   createdBy      User?          @relation("DepositCreatedBy", fields: [createdById], references: [id])
   reversedOfId   Uuid?

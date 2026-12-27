@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/dal";
 import { getCashPosition, getPnl } from "@/lib/services/finance";
 import { formatIDR, formatKg } from "@/lib/format";
 import { PageHeader, Card, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
+import { TermHint } from "@/components/TermHint";
 import Link from "next/link";
 
 export const metadata = { title: "Keuangan" };
@@ -43,7 +44,9 @@ export default async function KeuanganPage({
       {/* FR-H1: kas operasional vs liabilitas saldo nasabah */}
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Card>
-          <p className="text-xs font-medium text-neutral-500">Kas Bebas Operasional</p>
+          <p className="text-xs font-medium text-neutral-500">
+            <TermHint term="kasBebas">Kas Bebas Operasional</TermHint>
+          </p>
           <p className={`mt-1 text-2xl font-semibold ${cash.cash < 0 ? "text-red-600" : "text-emerald-700"}`}>
             {formatIDR(cash.cash)}
           </p>
@@ -52,7 +55,9 @@ export default async function KeuanganPage({
           </p>
         </Card>
         <Card>
-          <p className="text-xs font-medium text-neutral-500">Dana Titipan Nasabah (Liabilitas)</p>
+          <p className="text-xs font-medium text-neutral-500">
+            <TermHint term="danaTitipan">Dana Titipan Nasabah (Liabilitas)</TermHint>
+          </p>
           <p className="mt-1 text-2xl font-semibold">{formatIDR(cash.liabilities)}</p>
           <p className="mt-1 text-[11px] text-neutral-400">Total saldo tabungan belum ditarik</p>
         </Card>

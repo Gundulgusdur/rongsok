@@ -94,6 +94,10 @@ export async function createDeposit(params: {
   adminId?: string;
   note?: string;
   branchId?: string | null;
+  /** Channel setoran: antar sendiri (default) atau menjemput. */
+  channel?: "DROP_OFF" | "PICKUP";
+  /** Permintaan jemput yang ditautkan bila channel PICKUP. */
+  pickupRequestId?: string | null;
 }) {
   const computed = await computeDepositItems(params.items);
   const { totalWeightKg, totalAmount } = sumDeposit(computed);
@@ -114,6 +118,8 @@ export async function createDeposit(params: {
       totalAmount: fmt2(totalAmount),
       note: params.note?.trim() || null,
       branchId: params.branchId ?? null,
+      channel: params.channel ?? "DROP_OFF",
+      pickupRequestId: params.pickupRequestId ?? null,
       createdById: params.adminId ?? null,
     });
 

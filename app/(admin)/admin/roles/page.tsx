@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { listRoles, countUsersByRole } from "@/lib/roles";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
+import { TermHint } from "@/components/TermHint";
 
 export const metadata = { title: "Role & Akses" };
 
@@ -14,7 +15,12 @@ export default async function RolesListPage() {
     <div>
       <PageHeader
         title="Role & Akses"
-        description="Role dinamis: buat role baru, atur area & menu yang boleh diakses, lalu terapkan ke akun."
+        description={
+          <>
+            Role dinamis: buat role baru, atur area &amp;{" "}
+            <TermHint term="roleIzin">menu yang boleh diakses</TermHint>, lalu terapkan ke akun.
+          </>
+        }
         action={
           <Link href="/admin/roles/new">
             <SecondaryButton>+ Buat Role</SecondaryButton>

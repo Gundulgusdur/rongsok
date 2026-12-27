@@ -7,12 +7,14 @@ import { PrimaryButton, ErrorBanner, Field, inputCls, selectCls, textareaCls } f
 export function ProfileForm({
   name,
   address,
+  kecamatan,
   bankName,
   bankAccountNo,
   defaultMethod,
 }: {
   name: string;
   address?: string | null;
+  kecamatan?: string | null;
   bankName?: string | null;
   bankAccountNo?: string | null;
   defaultMethod: string;
@@ -27,6 +29,9 @@ export function ProfileForm({
       </Field>
       <Field label="Alamat">
         <textarea name="address" rows={2} defaultValue={address ?? ""} className={textareaCls} />
+      </Field>
+      <Field label="Kecamatan">
+        <input name="kecamatan" defaultValue={kecamatan ?? ""} className={inputCls} />
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Bank">

@@ -7,6 +7,7 @@ import { and } from "@prisma/orm-postgres/orm-client";
 import { listCatalog } from "@/lib/services/pricing";
 import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Card, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
+import { TermHint } from "@/components/TermHint";
 import { KoreksiForm } from "./koreksi-form";
 
 export const metadata = { title: "Detail Setoran" };
@@ -121,7 +122,9 @@ export default async function SetoranDetailPage({ params }: { params: Promise<{ 
 
         {canCorrect ? (
           <Card>
-            <h2 className="mb-1 text-sm font-semibold">Koreksi (Reversal)</h2>
+            <h2 className="mb-1 text-sm font-semibold">
+              <TermHint term="reversal">Koreksi (Reversal)</TermHint>
+            </h2>
             <p className="mb-3 text-xs text-neutral-500">
               Saldo lama dibalik (jurnal REVERSAL), lalu struk baru untuk item yang benar. Transaksi lama tidak dihapus.
             </p>

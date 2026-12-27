@@ -6,6 +6,7 @@ import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
 import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Card, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
+import { TermHint } from "@/components/TermHint";
 import { ReconcileForm, IssueInvoiceForm, PaymentForm } from "./detail-forms";
 
 export const metadata = { title: "Detail Pengiriman" };
@@ -111,7 +112,9 @@ export default async function ShipmentDetailPage({
 
           {!invoice && shipment.receivedWeightKg !== null ? (
             <Card>
-              <h2 className="mb-2 text-sm font-semibold">Faktur</h2>
+              <h2 className="mb-2 text-sm font-semibold">
+                <TermHint term="faktur">Faktur</TermHint>
+              </h2>
               <p className="mb-3 text-xs text-neutral-500">
                 Total faktur = Σ subtotal × (berat tertagih ÷ berat kirim) — piutang sesuai pembayaran riil (FR-F4).
               </p>

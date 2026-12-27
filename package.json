@@ -22,7 +22,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "smoke:fase1": "tsx --conditions react-server scripts/smoke-fase1.ts",
     "smoke:fase2": "tsx --conditions react-server scripts/smoke-fase2.ts",
-    "smoke:fase3": "tsx --conditions react-server scripts/smoke-fase3.ts"
+    "smoke:fase3": "tsx --conditions react-server scripts/smoke-fase3.ts",
+    "audit": "tsx scripts/audit-invariants.ts"
   },
   "dependencies": {
     "@prisma/orm-family-sql": "^8.0.1",

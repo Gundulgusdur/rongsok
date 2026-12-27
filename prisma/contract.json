@@ -154,6 +154,19 @@
               }
             ]
           },
+          "deposit_channel": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "DROP_OFF",
+                "value": "DROP_OFF"
+              },
+              {
+                "name": "PICKUP",
+                "value": "PICKUP"
+              }
+            ]
+          },
           "expense_type": {
             "codecId": "pg/text@1",
             "members": [
@@ -1201,6 +1214,19 @@
                   "kind": "scalar"
                 }
               },
+              "channel": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "deposit_channel",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -1246,6 +1272,13 @@
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "pickupRequestId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -1414,6 +1447,9 @@
                 "branchId": {
                   "column": "branchId"
                 },
+                "channel": {
+                  "column": "channel"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
@@ -1431,6 +1467,9 @@
                 },
                 "note": {
                   "column": "note"
+                },
+                "pickupRequestId": {
+                  "column": "pickupRequestId"
                 },
                 "reversalReason": {
                   "column": "reversalReason"
@@ -2549,6 +2588,13 @@
                   }
                 }
               },
+              "kecamatan": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "nik": {
                 "nullable": true,
                 "type": {
@@ -2667,6 +2713,9 @@
                 },
                 "joinedAt": {
                   "column": "joinedAt"
+                },
+                "kecamatan": {
+                  "column": "kecamatan"
                 },
                 "nik": {
                   "column": "nik"
@@ -6117,11 +6166,33 @@
               "uniques": []
             },
             "DepositTransaction": {
+              "checks": [
+                {
+                  "expression": "\"channel\" IN ('DROP_OFF', 'PICKUP')",
+                  "name": "DepositTransaction_channel_check_bae3aea2",
+                  "prefix": "DepositTransaction_channel_check"
+                }
+              ],
               "columns": {
                 "branchId": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
                   "nullable": true
+                },
+                "channel": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "DROP_OFF"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "deposit_channel",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -6157,6 +6228,11 @@
                 "note": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
+                  "nullable": true
+                },
+                "pickupRequestId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": true
                 },
                 "reversalReason": {
@@ -7259,6 +7335,11 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "kecamatan": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 },
                 "nik": {
                   "codecId": "pg/text@1",
@@ -9448,6 +9529,13 @@
                 "FLAKES"
               ]
             },
+            "deposit_channel": {
+              "kind": "valueSet",
+              "values": [
+                "DROP_OFF",
+                "PICKUP"
+              ]
+            },
             "expense_type": {
               "kind": "valueSet",
               "values": [
@@ -9559,7 +9647,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4f794dce6e5bb05841b10cddb8662aeee22af0b8fc2b608279d9c87451517989"
+    "storageHash": "dee11671f304bd3de9be56f69a0f5e9106bfa5a414ba1311a623dabadf833257"
   },
   "execution": {
     "executionHash": "c20039b9c0beb63d13b15277d56109abf2c30b720307d82414038f33123b2598",

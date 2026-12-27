@@ -1,0 +1,239 @@
+[
+  {
+    "id": "column.public.DepositTransaction.channel",
+    "label": "Add column \"channel\" to \"DepositTransaction\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "channel",
+        "table": "DepositTransaction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"channel\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DepositTransaction",
+          "channel"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"channel\" on \"DepositTransaction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"channel\"",
+        "sql": "ALTER TABLE \"public\".\"DepositTransaction\" ADD COLUMN \"channel\" text DEFAULT 'DROP_OFF' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"channel\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DepositTransaction",
+          "channel"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"channel\" on \"DepositTransaction\""
+        }
+      },
+      {
+        "description": "verify column \"channel\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "DepositTransaction",
+          "channel",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"channel\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "DepositTransaction",
+          "channel",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.DepositTransaction.pickupRequestId",
+    "label": "Add column \"pickupRequestId\" to \"DepositTransaction\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "pickupRequestId",
+        "table": "DepositTransaction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"pickupRequestId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DepositTransaction",
+          "pickupRequestId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"pickupRequestId\" on \"DepositTransaction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"pickupRequestId\"",
+        "sql": "ALTER TABLE \"public\".\"DepositTransaction\" ADD COLUMN \"pickupRequestId\" uuid"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"pickupRequestId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DepositTransaction",
+          "pickupRequestId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"pickupRequestId\" on \"DepositTransaction\""
+        }
+      },
+      {
+        "description": "verify column \"pickupRequestId\" has type \"uuid\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "DepositTransaction",
+          "pickupRequestId",
+          "uuid"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.NasabahProfile.kecamatan",
+    "label": "Add column \"kecamatan\" to \"NasabahProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "kecamatan",
+        "table": "NasabahProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"kecamatan\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "NasabahProfile",
+          "kecamatan"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"kecamatan\" on \"NasabahProfile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"kecamatan\"",
+        "sql": "ALTER TABLE \"public\".\"NasabahProfile\" ADD COLUMN \"kecamatan\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"kecamatan\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "NasabahProfile",
+          "kecamatan"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"kecamatan\" on \"NasabahProfile\""
+        }
+      },
+      {
+        "description": "verify column \"kecamatan\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "NasabahProfile",
+          "kecamatan",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.DepositTransaction.DepositTransaction_channel_check_bae3aea2",
+    "label": "Add check constraint \"DepositTransaction_channel_check_bae3aea2\" on \"DepositTransaction\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "DepositTransaction_channel_check_bae3aea2",
+        "table": "DepositTransaction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"DepositTransaction_channel_check_bae3aea2\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DepositTransaction_channel_check_bae3aea2",
+          "public",
+          "\"public\".\"DepositTransaction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"DepositTransaction_channel_check_bae3aea2\" on \"DepositTransaction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"DepositTransaction_channel_check_bae3aea2\"",
+        "sql": "ALTER TABLE \"public\".\"DepositTransaction\" ADD CONSTRAINT \"DepositTransaction_channel_check_bae3aea2\" CHECK (\"channel\" IN ('DROP_OFF', 'PICKUP'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"DepositTransaction_channel_check_bae3aea2\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "DepositTransaction_channel_check_bae3aea2",
+          "public",
+          "\"public\".\"DepositTransaction\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]

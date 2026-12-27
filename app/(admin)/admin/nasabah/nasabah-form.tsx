@@ -35,6 +35,10 @@ export function NasabahForm() {
         <textarea name="address" rows={2} className={textareaCls} />
       </Field>
 
+      <Field label="Kecamatan" hint="untuk analisa sebaran area & ekspansi">
+        <input name="kecamatan" className={inputCls} placeholder="mis. Kasihan / Bantul" />
+      </Field>
+
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Bank (opsional)">
           <input name="bankName" className={inputCls} placeholder="mis. BCA" />

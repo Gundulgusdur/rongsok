@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
@@ -8,6 +9,7 @@ import { Card, Badge } from "@/components/ui";
 import { DailyWeightChart } from "@/components/charts/daily-weight-chart";
 import { ScrambleText } from "@/components/motion/ScrambleText";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { TermHint } from "@/components/TermHint";
 import Link from "next/link";
 
 export const metadata = { title: "Dashboard" };
@@ -20,7 +22,7 @@ function StatCard({
   hint,
   tone = "default",
 }: {
-  label: string;
+  label: ReactNode;
   value: string;
   hint?: string;
   tone?: "default" | "warn" | "good";
@@ -131,21 +133,21 @@ export default async function AdminDashboardPage({
         </RevealItem>
         <RevealItem>
           <StatCard
-            label="Produksi & Rendemen"
+            label={<TermHint term="rendemen">Produksi & Rendemen</TermHint>}
             value={pnl.production.outputKg > 0 ? formatKg(pnl.production.outputKg) : "0 kg"}
             hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` · rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
           />
         </RevealItem>
         <RevealItem>
           <StatCard
-            label="Stok Siap Kirim (WH-FG)"
+            label={<TermHint term="whCodes">Stok Siap Kirim (WH-FG)</TermHint>}
             value={formatKg(fgStock?.totalKg ?? 0)}
             hint="Cacahan (flakes) per jenis & warna"
           />
         </RevealItem>
         <RevealItem>
           <StatCard
-            label="Kas Bebas Operasional"
+            label={<TermHint term="kasBebas">Kas Bebas Operasional</TermHint>}
             value={formatIDR(cash.cash)}
             tone={cash.warning ? "warn" : "default"}
             hint={cash.warning ? "⚠ Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
@@ -153,7 +155,7 @@ export default async function AdminDashboardPage({
         </RevealItem>
         <RevealItem>
           <StatCard
-            label="Margin / kg"
+            label={<TermHint term="margin">Margin / kg</TermHint>}
             value={pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)}
             tone={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "good" : "default"}
             hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "≥ tolok ukur Rp1.000/kg ✓" : "Tolok ukur: min ± Rp1.000/kg"}

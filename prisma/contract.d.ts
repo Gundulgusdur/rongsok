@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'4f794dce6e5bb05841b10cddb8662aeee22af0b8fc2b608279d9c87451517989'>;
+  StorageHashBase<'dee11671f304bd3de9be56f69a0f5e9106bfa5a414ba1311a623dabadf833257'>;
 export type ExecutionHash =
   ExecutionHashBase<'c20039b9c0beb63d13b15277d56109abf2c30b720307d82414038f33123b2598'>;
 export type ProfileHash =
@@ -299,6 +299,12 @@ type FieldTypeOverrides = {
           readonly input: 'CONSUMABLE' | 'ENERGY' | 'LABOR' | 'FREIGHT' | 'SPAREPART' | 'OTHER';
         };
       };
+      readonly DepositTransaction: {
+        readonly channel: {
+          readonly output: 'DROP_OFF' | 'PICKUP';
+          readonly input: 'DROP_OFF' | 'PICKUP';
+        };
+      };
       readonly InventoryMovement: {
         readonly refType: {
           readonly output:
@@ -406,6 +412,12 @@ type ColumnTypeOverrides = {
       readonly expenseType: {
         readonly output: 'CONSUMABLE' | 'ENERGY' | 'LABOR' | 'FREIGHT' | 'SPAREPART' | 'OTHER';
         readonly input: 'CONSUMABLE' | 'ENERGY' | 'LABOR' | 'FREIGHT' | 'SPAREPART' | 'OTHER';
+      };
+    };
+    readonly DepositTransaction: {
+      readonly channel: {
+        readonly output: 'DROP_OFF' | 'PICKUP';
+        readonly input: 'DROP_OFF' | 'PICKUP';
       };
     };
     readonly InventoryMovement: {
@@ -575,12 +587,14 @@ export namespace Models {
   };
   export type public_DepositTransaction = {
     branchId: FieldOutputTypes['public']['DepositTransaction']['branchId'];
+    channel: FieldOutputTypes['public']['DepositTransaction']['channel'];
     createdAt: FieldOutputTypes['public']['DepositTransaction']['createdAt'];
     createdById: FieldOutputTypes['public']['DepositTransaction']['createdById'];
     deletedAt: FieldOutputTypes['public']['DepositTransaction']['deletedAt'];
     id: FieldOutputTypes['public']['DepositTransaction']['id'];
     nasabahId: FieldOutputTypes['public']['DepositTransaction']['nasabahId'];
     note: FieldOutputTypes['public']['DepositTransaction']['note'];
+    pickupRequestId: FieldOutputTypes['public']['DepositTransaction']['pickupRequestId'];
     reversalReason: FieldOutputTypes['public']['DepositTransaction']['reversalReason'];
     reversedOfId: FieldOutputTypes['public']['DepositTransaction']['reversedOfId'];
     totalAmount: FieldOutputTypes['public']['DepositTransaction']['totalAmount'];
@@ -700,6 +714,7 @@ export namespace Models {
     defaultMethod: FieldOutputTypes['public']['NasabahProfile']['defaultMethod'];
     id: FieldOutputTypes['public']['NasabahProfile']['id'];
     joinedAt: FieldOutputTypes['public']['NasabahProfile']['joinedAt'];
+    kecamatan: FieldOutputTypes['public']['NasabahProfile']['kecamatan'];
     nik: FieldOutputTypes['public']['NasabahProfile']['nik'];
     userId: FieldOutputTypes['public']['NasabahProfile']['userId'];
     deposits: public_DepositTransaction[];
@@ -1559,6 +1574,16 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly channel: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'DROP_OFF'>;
+                  };
+                  readonly many: false;
+                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -1594,6 +1619,12 @@ type ContractBase = Omit<
                 readonly note: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly pickupRequestId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
@@ -2442,6 +2473,12 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
                   readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly kecamatan: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly nik: {
@@ -4155,6 +4192,10 @@ type ContractBase = Omit<
               readonly kind: 'valueSet';
               readonly values: readonly ['RAW', 'SORTED', 'FLAKES'];
             };
+            readonly deposit_channel: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['DROP_OFF', 'PICKUP'];
+            };
             readonly expense_type: {
               readonly kind: 'valueSet';
               readonly values: readonly [
@@ -4848,6 +4889,10 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
+              readonly channel: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -4879,6 +4924,10 @@ type ContractBase = Omit<
               readonly note: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly pickupRequestId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly reversalReason: {
                 readonly nullable: true;
@@ -4999,12 +5048,14 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly branchId: { readonly column: 'branchId' };
+                readonly channel: { readonly column: 'channel' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly createdById: { readonly column: 'createdById' };
                 readonly deletedAt: { readonly column: 'deletedAt' };
                 readonly id: { readonly column: 'id' };
                 readonly nasabahId: { readonly column: 'nasabahId' };
                 readonly note: { readonly column: 'note' };
+                readonly pickupRequestId: { readonly column: 'pickupRequestId' };
                 readonly reversalReason: { readonly column: 'reversalReason' };
                 readonly reversedOfId: { readonly column: 'reversedOfId' };
                 readonly totalAmount: { readonly column: 'totalAmount' };
@@ -5706,6 +5757,10 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly kecamatan: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly nik: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -5782,6 +5837,7 @@ type ContractBase = Omit<
                 readonly defaultMethod: { readonly column: 'defaultMethod' };
                 readonly id: { readonly column: 'id' };
                 readonly joinedAt: { readonly column: 'joinedAt' };
+                readonly kecamatan: { readonly column: 'kecamatan' };
                 readonly nik: { readonly column: 'nik' };
                 readonly userId: { readonly column: 'userId' };
               };
@@ -7558,6 +7614,13 @@ type ContractBase = Omit<
               { readonly name: 'FLAKES'; readonly value: 'FLAKES' },
             ];
           };
+          readonly deposit_channel: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'DROP_OFF'; readonly value: 'DROP_OFF' },
+              { readonly name: 'PICKUP'; readonly value: 'PICKUP' },
+            ];
+          };
           readonly expense_type: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -7669,6 +7732,10 @@ type ContractBase = Omit<
             { readonly name: 'RAW'; readonly value: 'RAW' },
             { readonly name: 'SORTED'; readonly value: 'SORTED' },
             { readonly name: 'FLAKES'; readonly value: 'FLAKES' },
+          ];
+          readonly deposit_channel: readonly [
+            { readonly name: 'DROP_OFF'; readonly value: 'DROP_OFF' },
+            { readonly name: 'PICKUP'; readonly value: 'PICKUP' },
           ];
           readonly expense_type: readonly [
             { readonly name: 'CONSUMABLE'; readonly value: 'CONSUMABLE' },

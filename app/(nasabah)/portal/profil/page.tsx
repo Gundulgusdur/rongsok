@@ -21,6 +21,7 @@ export default async function PortalProfilPage() {
         <ProfileForm
           name={user.name}
           address={profile.address}
+          kecamatan={profile.kecamatan}
           bankName={profile.bankName}
           bankAccountNo={profile.bankAccountNo}
           defaultMethod={profile.defaultMethod}
