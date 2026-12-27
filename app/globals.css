@@ -334,6 +334,11 @@
     transform: translateX(-50%);
   }
 }
+
+/* Canvas tipografi partikel (ParticleText) */
+.particle-title {
+  display: block;
+}
 .marquee {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);

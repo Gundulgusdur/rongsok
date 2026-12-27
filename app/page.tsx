@@ -3,7 +3,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
-import { ScrambleText } from "@/components/motion/ScrambleText";
+import { ParticleText } from "@/components/landing/ParticleText";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Marquee } from "@/components/landing/Marquee";
@@ -73,12 +73,13 @@ export default async function RootPage() {
             </span>
           </Reveal>
 
-          <h1 className="font-display mt-6 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-neutral-900 sm:text-6xl">
-            <ScrambleText text="Kelola bank sampah," />{" "}
+          <ParticleText text="BANK SAMPAH" className="mt-6 max-w-3xl" />
+          <p className="font-display mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-neutral-900 sm:text-6xl">
+            Kelola semuanya,{" "}
             <span className="rounded-xl bg-emerald-600 px-2 text-white">
               cuan dari daur ulang.
             </span>
-          </h1>
+          </p>
 
           <Reveal delay={0.1}>
             <p className="mt-5 max-w-xl text-base text-neutral-600 sm:text-lg">
