@@ -100,31 +100,29 @@ export default async function MesinPage() {
       </section>
 
       {/* ---- Log perawatan ---- */}
-      <section className="grid gap-3 lg:grid-cols-2">
-        <div>
-          <h2 className="mb-2 text-sm font-semibold">Log Perawatan (50 terakhir)</h2>
-          <Table>
-            <thead>
-              <tr><Th>Tanggal</Th><Th>Mesin</Th><Th>Jenis</Th><Th>Deskripsi</Th><Th>Biaya</Th></tr>
-            </thead>
-            <tbody>
-              {logs.map((l) => (
-                <tr key={l.id}>
-                  <Td className="whitespace-nowrap">{formatDateWIB(l.logDate)}</Td>
-                  <Td>{machineMap.get(l.machineId) ?? "—"}</Td>
-                  <Td><Badge tone="neutral">{TYPE_LABEL[l.type] ?? l.type}</Badge></Td>
-                  <Td className="max-w-[220px] text-xs">
-                    {l.description}
-                    {l.sparepartUsed ? <span className="block text-[10px] text-neutral-400">sparepart: {l.sparepartUsed}</span> : null}
-                    {l.vendorTicket ? <span className="block text-[10px] text-neutral-400">tiket: {l.vendorTicket}</span> : null}
-                  </Td>
-                  <Td>{l.cost ? formatIDR(Number(l.cost)) : "—"}</Td>
-                </tr>
-              ))}
-              {logs.length === 0 ? <EmptyRow colSpan={5} text="Belum ada log." /> : null}
-            </tbody>
-          </Table>
-        </div>
+      <section className="space-y-6">
+        <h2 className="mb-2 text-sm font-semibold">Log Perawatan (50 terakhir)</h2>
+        <Table>
+          <thead>
+            <tr><Th>Tanggal</Th><Th>Mesin</Th><Th>Jenis</Th><Th>Deskripsi</Th><Th>Biaya</Th></tr>
+          </thead>
+          <tbody>
+            {logs.map((l) => (
+              <tr key={l.id}>
+                <Td className="whitespace-nowrap">{formatDateWIB(l.logDate)}</Td>
+                <Td>{machineMap.get(l.machineId) ?? "—"}</Td>
+                <Td><Badge tone="neutral">{TYPE_LABEL[l.type] ?? l.type}</Badge></Td>
+                <Td className="max-w-[220px] text-xs">
+                  {l.description}
+                  {l.sparepartUsed ? <span className="block text-[10px] text-neutral-400">sparepart: {l.sparepartUsed}</span> : null}
+                  {l.vendorTicket ? <span className="block text-[10px] text-neutral-400">tiket: {l.vendorTicket}</span> : null}
+                </Td>
+                <Td>{l.cost ? formatIDR(Number(l.cost)) : "—"}</Td>
+              </tr>
+            ))}
+            {logs.length === 0 ? <EmptyRow colSpan={5} text="Belum ada log." /> : null}
+          </tbody>
+        </Table>
         <MaintenanceLogForm machines={machines.map((m) => ({ id: m.id, modelName: m.modelName }))} />
       </section>
 
