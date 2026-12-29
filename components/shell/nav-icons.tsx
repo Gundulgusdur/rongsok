@@ -3,7 +3,7 @@
 import { Icon } from "./icons";
 
 /**
- * Wrapper ikon navigasi â€” mendelegasi ke set custom (components/shell/icons).
+ * Wrapper ikon navigasi — mendelegasi ke set custom (components/shell/icons).
  * API stabil: `name` = kunci menu (lib/menu.ts) / ikon tema (recycle, leaf).
  */
 export function NavIcon({

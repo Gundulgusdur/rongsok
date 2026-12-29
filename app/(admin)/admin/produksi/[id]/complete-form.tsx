@@ -23,6 +23,15 @@ const defaultUnit: Record<ConsumableRow["kind"], string> = {
 
 const newRow = (): ConsumableRow => ({ kind: "CHEMICAL", itemId: "", label: "", quantity: "", unit: "kg", cost: "0" });
 
+/** Label field mobile-only — di sm+ pembungkusnya jadi display:contents. */
+function RowLabel({ children }: { children: string }) {
+  return (
+    <span className="mb-1 block text-[11px] font-semibold text-neutral-500 sm:hidden">
+      {children}
+    </span>
+  );
+}
+
 /** Penyelesaian batch: output/residu/rendemen + consumables per batch (FR-D2/D3). */
 export function CompleteBatchForm({
   batchId,
@@ -66,67 +75,89 @@ export function CompleteBatchForm({
         <div className="space-y-2">
           {rows.map((r, idx) => {
             return (
-              <div key={idx} className="grid grid-cols-[105px_1fr_1fr_70px_64px_88px_32px] items-center gap-2">
-                <select
-                  value={r.kind}
-                  onChange={(e) => {
-                    const kind = e.target.value as ConsumableRow["kind"];
-                    update(idx, { kind, unit: defaultUnit[kind] });
-                  }}
-                  className={selectCls}
-                >
-                  <option value="CHEMICAL">Kimia</option>
-                  <option value="ENERGY">Energi</option>
-                  <option value="WATER">Air</option>
-                </select>
-                <select
-                  value={r.itemId}
-                  onChange={(e) => {
-                    const c = consumables.find((x) => x.id === e.target.value);
-                    update(idx, { itemId: e.target.value, unit: c ? c.unit : r.unit });
-                  }}
-                  className={selectCls}
-                >
-                  <option value="">— barang —</option>
-                  {consumables.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-                <input
-                  value={r.label}
-                  onChange={(e) => update(idx, { label: e.target.value })}
-                  placeholder="label bebas (mis. solar)"
-                  className={inputCls}
-                />
-                <input
-                  type="number"
-                  min={0}
-                  step={0.01}
-                  value={r.quantity}
-                  onChange={(e) => update(idx, { quantity: e.target.value })}
-                  placeholder="qty"
-                  required
-                  className={inputCls}
-                />
-                <input
-                  value={r.unit}
-                  onChange={(e) => update(idx, { unit: e.target.value })}
-                  placeholder="unit"
-                  required
-                  className={inputCls}
-                />
-                <input
-                  type="number"
-                  min={0}
-                  step={1}
-                  value={r.cost}
-                  onChange={(e) => update(idx, { cost: e.target.value })}
-                  placeholder="Rp/unit"
-                  title="Biaya per satuan (opsional → tercatat sebagai pengeluaran)"
-                  className={inputCls}
-                />
+              <div
+                key={idx}
+                className="grid grid-cols-2 items-center gap-2 rounded-xl border border-amber-200 bg-white/60 p-2.5 sm:grid-cols-[105px_1fr_1fr_70px_64px_88px_32px] sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+              >
+                <label className="block sm:contents">
+                  <RowLabel>Jenis</RowLabel>
+                  <select
+                    value={r.kind}
+                    onChange={(e) => {
+                      const kind = e.target.value as ConsumableRow["kind"];
+                      update(idx, { kind, unit: defaultUnit[kind] });
+                    }}
+                    className={selectCls}
+                  >
+                    <option value="CHEMICAL">Kimia</option>
+                    <option value="ENERGY">Energi</option>
+                    <option value="WATER">Air</option>
+                  </select>
+                </label>
+                <label className="block sm:contents">
+                  <RowLabel>Barang</RowLabel>
+                  <select
+                    value={r.itemId}
+                    onChange={(e) => {
+                      const c = consumables.find((x) => x.id === e.target.value);
+                      update(idx, { itemId: e.target.value, unit: c ? c.unit : r.unit });
+                    }}
+                    className={selectCls}
+                  >
+                    <option value="">— barang —</option>
+                    {consumables.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                </label>
+                <label className="col-span-2 block sm:contents">
+                  <RowLabel>Label bebas</RowLabel>
+                  <input
+                    value={r.label}
+                    onChange={(e) => update(idx, { label: e.target.value })}
+                    placeholder="label bebas (mis. solar)"
+                    className={inputCls}
+                  />
+                </label>
+                <label className="block sm:contents">
+                  <RowLabel>Qty</RowLabel>
+                  <input
+                    type="number"
+                    min={0}
+                    step={0.01}
+                    value={r.quantity}
+                    onChange={(e) => update(idx, { quantity: e.target.value })}
+                    placeholder="qty"
+                    required
+                    className={inputCls}
+                  />
+                </label>
+                <label className="block sm:contents">
+                  <RowLabel>Unit</RowLabel>
+                  <input
+                    value={r.unit}
+                    onChange={(e) => update(idx, { unit: e.target.value })}
+                    placeholder="unit"
+                    required
+                    className={inputCls}
+                  />
+                </label>
+                <label className="col-span-2 block sm:contents">
+                  <RowLabel>Biaya per satuan (Rp)</RowLabel>
+                  <input
+                    type="number"
+                    min={0}
+                    step={1}
+                    value={r.cost}
+                    onChange={(e) => update(idx, { cost: e.target.value })}
+                    placeholder="Rp/unit"
+                    title="Biaya per satuan (opsional → tercatat sebagai pengeluaran)"
+                    className={inputCls}
+                  />
+                </label>
                 <button
                   type="button"
                   onClick={() => setRows((prev) => prev.filter((_, i) => i !== idx))}
-                  className="h-8 w-8 rounded-lg text-neutral-400 hover:bg-red-50 hover:text-red-600"
+                  className="col-span-2 h-8 w-8 justify-self-end rounded-lg text-neutral-400 hover:bg-red-50 hover:text-red-600 sm:col-span-1"
+                  aria-label="Hapus baris"
                 >
                   ✕
                 </button>

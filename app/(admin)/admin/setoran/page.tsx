@@ -35,7 +35,7 @@ export default async function SetoranListPage({
     .limit(100)
     .all();
 
-  // Nama nasabah (2 langkah: profil â†’ user)
+  // Nama nasabah (2 langkah: profil → user)
   const userIds = [...new Set(rows.map((r) => r.nasabah.userId))];
   const users = userIds.length
     ? await db.orm.public.User.where((u) => u.id.in(userIds)).all()
@@ -55,7 +55,7 @@ export default async function SetoranListPage({
       />
 
       <form className="mb-3 flex flex-wrap items-end gap-2">
-        <input name="q" defaultValue={q ?? ""} placeholder="No. strukâ€¦" className="w-40 rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+        <input name="q" defaultValue={q ?? ""} placeholder="No. struk…" className="w-40 rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-emerald-500" />
         <label className="text-xs text-neutral-500">
           Dari <input type="date" name="from" defaultValue={sp.from ?? ""} className="rounded-lg border border-neutral-300 px-2 py-1.5 text-sm" />
         </label>
@@ -97,7 +97,7 @@ export default async function SetoranListPage({
               </Td>
               <Td>
                 <Link href={`/admin/setoran/${r.id}`} className="text-xs font-medium text-blue-700 hover:underline">
-                  Detail â†’
+                  Detail →
                 </Link>
               </Td>
             </tr>

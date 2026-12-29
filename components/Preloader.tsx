@@ -5,7 +5,7 @@ import { Icon } from "@/components/shell/icons";
 
 const KEY = "banksampah-preloaded";
 
-/** Splash singkat sekali per sesi (sessionStorage) â€” pola Preloader repo referensi. */
+/** Splash singkat sekali per sesi (sessionStorage) — pola Preloader repo referensi. */
 export function Preloader() {
   const [done, setDone] = useState(true);
 

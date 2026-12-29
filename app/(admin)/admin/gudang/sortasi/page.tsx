@@ -28,7 +28,7 @@ export default async function GudangSortasiPage() {
     <div className="space-y-4">
       <PageHeader
         title="Sortasi"
-        description="Pisahkan bahan WH-RAW per jenis & warna â†’ WH-SORT. Residu (tutup/label/kotoran) dicatat agar stok seimbang."
+        description="Pisahkan bahan WH-RAW per jenis & warna → WH-SORT. Residu (tutup/label/kotoran) dicatat agar stok seimbang."
       />
 
       <div className="max-w-xl">
@@ -48,7 +48,7 @@ export default async function GudangSortasiPage() {
                 <Td>{formatKg(r.balanceKg)}</Td>
               </tr>
             ))}
-            {rawOptions.length === 0 ? <EmptyRow colSpan={2} text="WH-RAW kosong â€” catat pemasukan dulu." /> : null}
+            {rawOptions.length === 0 ? <EmptyRow colSpan={2} text="WH-RAW kosong — catat pemasukan dulu." /> : null}
           </tbody>
         </Table>
       </section>

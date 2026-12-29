@@ -5,19 +5,13 @@ import { usePathname } from "next/navigation";
 import { adminMenusByGroup } from "@/lib/menu";
 import { NavIcon } from "./nav-icons";
 
-/** Warna chip per grup â€” kombinasi 4-6 palet neo-brutal. */
-const GROUP_COLORS: Record<string, string> = {
-  ringkasan: "bg-blue-200",
-  transaksi: "bg-blue-200",
-  produksi: "bg-orange-300",
-  penjualan: "bg-red-300",
-  keuangan: "bg-amber-300",
-  aset: "bg-sky-300",
-  pengaturan: "bg-blue-200",
-  analitik: "bg-orange-300",
-};
-
-export function AdminSidebar({ permissions }: { permissions: readonly string[] }) {
+export function AdminSidebar({
+  permissions,
+  user,
+}: {
+  permissions: readonly string[];
+  user: { name: string; roleLabel: string };
+}) {
   const pathname = usePathname();
   const sections = adminMenusByGroup(permissions);
 
@@ -26,53 +20,94 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
 
   return (
     <>
-      {/* Sidebar desktop â€” ter-grup + chip warna per grup (neo-brutal) */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r-2 border-ink bg-paper md:flex print:hidden">
-        <div className="flex items-center gap-2 border-b-2 border-ink px-4 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-blue-200 text-ink shadow-sm">
-            <NavIcon name="recycle" className="h-5 w-5" strokeWidth={2.4} />
+      {/* Sidebar desktop — grup + item menu gaya Saweria (bersih, active jelas) */}
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-ink/20 bg-paper md:flex print:hidden">
+        {/* Brand header */}
+        <div className="flex items-center gap-2.5 border-b border-ink/20 px-4 py-4">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink bg-blue-600 text-white shadow-sm">
+            <NavIcon name="recycle" className="h-5 w-5" strokeWidth={2.2} />
           </div>
           <div>
-            <p className="font-display text-sm font-extrabold leading-tight tracking-tight">Bank Sampah</p>
+            <p className="font-display text-sm font-extrabold leading-tight tracking-tight text-ink">
+              Bank Sampah
+            </p>
             <p className="text-[11px] font-medium text-neutral-500">Panel Admin</p>
           </div>
         </div>
+
         <nav className="flex-1 overflow-y-auto p-2" data-lenis-prevent>
           {sections.map(({ group, items }) => (
-            <div key={group.key} className="mb-1">
-              <div className="flex items-center gap-1.5 px-3 pb-1 pt-3 text-[10px] font-extrabold uppercase tracking-wider text-neutral-500">
-                <span
-                  className={`flex h-4 w-4 items-center justify-center rounded-[5px] border-2 border-ink ${GROUP_COLORS[group.key] ?? "bg-blue-200"}`}
-                >
-                  <NavIcon name={group.icon} className="h-2.5 w-2.5 text-ink" strokeWidth={3} />
-                </span>
+            <div key={group.key} className="mb-2">
+              {/* Grup label */}
+              <div className="flex items-center gap-1.5 px-3 pb-1 pt-2 text-[10px] font-extrabold uppercase tracking-widest text-neutral-400">
                 {group.label}
               </div>
-              <div className="space-y-1">
-                {items.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-sm transition ${
-                      isActive(item.href)
-                        ? "border-ink bg-blue-200 font-bold text-ink shadow-sm"
-                        : "border-transparent text-neutral-700 hover:border-ink hover:bg-surface"
-                    }`}
-                  >
-                    <NavIcon name={item.icon} className="h-4 w-4 shrink-0" />
-                    {item.label}
-                  </Link>
-                ))}
+              <div className="space-y-0.5">
+                {items.map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-all duration-150 ${
+                        active
+                          ? "bg-blue-600 text-white shadow-sm"
+                          : "text-neutral-600 hover:bg-neutral-100 hover:text-ink"
+                      }`}
+                    >
+                      <NavIcon
+                        name={item.icon}
+                        className={`h-4 w-4 shrink-0 ${
+                          active ? "text-white" : "text-neutral-400"
+                        }`}
+                      />
+                      <span className={active ? "font-semibold" : "font-medium"}>
+                        {item.label}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
-              <hr className="mx-3 mt-2 border-ink/15" />
             </div>
           ))}
+
+          {/* Spacer sebelum profil */}
+          <div className="flex-1" />
+
+          {/* User profile section (mirip Saweria) */}
+          <div className="px-4 py-3">
+            <div className="flex items-center gap-2.5 rounded-lg border border-ink/20 bg-white p-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink/20 bg-neutral-100 text-ink">
+                <NavIcon name="profil" className="h-5 w-5" strokeWidth={2} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-ink truncate">
+                  {user.name}
+                </p>
+                <p className="text-[11px] font-medium text-neutral-500 truncate">
+                  {user.roleLabel}
+                </p>
+              </div>
+              <button className="ml-auto p-1.5 rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-ink transition" aria-label="Profil">
+                <NavIcon name="arrow-up-right" className="h-4 w-4" strokeWidth={2} />
+              </button>
+            </div>
+            <div className="mt-3">
+              <Link
+                href="/api/auth/signout"
+                className="flex w-full items-center gap-2 rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-50 hover:text-red-600 hover:border-red-200 transition"
+              >
+                <NavIcon name="logout" className="h-4 w-4" strokeWidth={2} />
+                Keluar
+              </Link>
+            </div>
+          </div>
         </nav>
       </aside>
 
       {/* Nav chip horizontal untuk mobile/tablet (urut grup) */}
       <div
-        className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b-2 border-ink bg-paper px-3 py-2 md:hidden print:hidden"
+        className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-ink/20 bg-paper px-3 py-2 md:hidden print:hidden"
         data-lenis-prevent
       >
         {sections.flatMap(({ items }) => items).map((item) => (
@@ -93,4 +128,3 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
     </>
   );
 }
-

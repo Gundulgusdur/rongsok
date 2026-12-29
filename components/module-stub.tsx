@@ -19,7 +19,7 @@
         <p className="mx-auto mt-3 max-w-md text-sm text-neutral-500">{description}</p>
       ) : null}
       <p className="mt-3 text-xs text-neutral-400">
-        Fondasi (Fase 0) sudah siap â€” modul ini dibangun tahap berikutnya.
+        Fondasi (Fase 0) sudah siap — modul ini dibangun tahap berikutnya.
       </p>
     </div>
   );

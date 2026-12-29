@@ -29,7 +29,7 @@ export default async function KemasanPage() {
     <div className="space-y-4">
       <PageHeader
         title="Pengemasan Lot (WH-FG)"
-        description="Cacahan (flakes) dikemas per karung dengan nomor lot â€” siap kirim ke offtaker."
+        description="Cacahan (flakes) dikemas per karung dengan nomor lot — siap kirim ke offtaker."
       />
 
       <div className="grid gap-3 lg:grid-cols-2">
@@ -50,7 +50,7 @@ export default async function KemasanPage() {
                   <Td>{formatKg(Number(l.quantity))}</Td>
                 </tr>
               ))}
-              {lots.length === 0 ? <EmptyRow colSpan={3} text="Belum ada lot â€” kemas dari curahan." /> : null}
+              {lots.length === 0 ? <EmptyRow colSpan={3} text="Belum ada lot — kemas dari curahan." /> : null}
             </tbody>
           </Table>
         </section>

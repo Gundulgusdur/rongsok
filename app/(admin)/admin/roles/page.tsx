@@ -63,7 +63,7 @@ export default async function RolesListPage() {
                   href={`/admin/roles/${r.id}`}
                   className="text-xs font-medium text-blue-700 hover:underline"
                 >
-                  Edit â†’
+                  Edit →
                 </Link>
               </Td>
             </tr>

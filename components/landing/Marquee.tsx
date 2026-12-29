@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-/** Teks berjalan tanpa henti (CSS-only) â€” ala TechMarquee abel-portfolio. */
+/** Teks berjalan tanpa henti (CSS-only) — ala TechMarquee abel-portfolio. */
 export function Marquee({ children }: { children: ReactNode }) {
   return (
     <div className="marquee" aria-hidden>

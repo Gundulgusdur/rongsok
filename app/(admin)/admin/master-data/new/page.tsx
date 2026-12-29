@@ -8,7 +8,7 @@ export default async function NewCategoryPage() {
   await requireAdmin("master-data");
   return (
     <div>
-      <PageHeader title="Tambah Kategori Plastik" description="Jenis (polimer) Ã— warna Ã— tahap." />
+      <PageHeader title="Tambah Kategori Plastik" description="Jenis (polimer) × warna × tahap." />
       <Card>
         <CategoryForm />
       </Card>

@@ -33,7 +33,7 @@ export default async function PortalTarikPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Tarik Saldo" description="Ajukan pencairan â€” status dipantau admin." />
+      <PageHeader title="Tarik Saldo" description="Ajukan pencairan — status dipantau admin." />
 
       <TarikForm balance={Number(profile.balance)} />
 
@@ -57,7 +57,7 @@ export default async function PortalTarikPage() {
                       lihat
                     </a>
                   ) : (
-                    "â€”"
+                    "—"
                   )}
                 </Td>
               </tr>

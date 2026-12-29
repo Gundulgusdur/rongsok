@@ -5,7 +5,7 @@ import { GLOSSARY } from "@/lib/glossary";
 import { NavIcon } from "@/components/shell/nav-icons";
 
 /**
- * Istilah + ikon â“˜ yang membuka gelembung penjelasan awam (tap-friendly).
+ * Istilah + ikon ⓘ yang membuka gelembung penjelasan awam (tap-friendly).
  * Sumber teks: lib/glossary.ts.
  */
 export function TermHint({ term, children }: { term: string; children?: ReactNode }) {

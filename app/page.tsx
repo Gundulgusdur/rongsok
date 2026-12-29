@@ -12,18 +12,18 @@ import { MENUS } from "@/lib/menu";
 import { PrimaryButton, SecondaryButton } from "@/components/ui";
 
 export const metadata = {
-  title: "Bank Sampah ERP â€” Daur Ulang Plastik",
+  title: "Bank Sampah ERP — Daur Ulang Plastik",
   description:
     "ERP manajemen bank sampah & pengolahan plastik: setoran, produksi, gudang, penjualan, keuangan, dan portal penabung.",
 };
 
 const FEATURES = [
-  { icon: "setoran", title: "Setoran multi-item", desc: "Timbang beberapa jenis plastik sekaligus â€” saldo & jurnal wallet otomatis." },
+  { icon: "setoran", title: "Setoran multi-item", desc: "Timbang beberapa jenis plastik sekaligus — saldo & jurnal wallet otomatis." },
   { icon: "produksi", title: "Produksi & rendemen", desc: "Batch cacah-cuci dengan yield, consumables, dan stok flakes per jenis." },
   { icon: "gudang", title: "Gudang multi-tahap", desc: "WH-RAW / SORT / FG / SUP, stock opname, sampai pengemasan lot karung." },
   { icon: "penjualan", title: "Penjualan offtaker", desc: "Surat jalan, rekonsiliasi timbangan, faktur, dan pembayaran." },
   { icon: "keuangan", title: "Kas & pengeluaran", desc: "Posisi kas operasional vs dana titipan nasabah, lengkap dengan pengeluaran." },
-  { icon: "laporan", title: "Laporan & ekspor", desc: "Rekap berat, nilai, dan tren 30 hari â€” ekspor PDF / Excel." },
+  { icon: "laporan", title: "Laporan & ekspor", desc: "Rekap berat, nilai, dan tren 30 hari — ekspor PDF / Excel." },
 ];
 
 const STEPS = [
@@ -48,7 +48,7 @@ export default async function RootPage() {
       .aggregate((a) => ({ n: a.count(), kg: a.sum("totalWeightKg") }));
     stats = { nasabah: prof.n, kg: Number(dep.kg ?? 0), setoran: dep.n };
   } catch {
-    // DB belum siap â€” tampilkan nol
+    // DB belum siap — tampilkan nol
   }
 
   const marqueeLabels = MENUS.filter((m) => m.area === "ADMIN").map((m) => m.label);
@@ -69,7 +69,7 @@ export default async function RootPage() {
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-surface px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
               <NavIcon name="recycle" className="h-3.5 w-3.5 text-blue-600" />
-              PT. Majestic Buana Group â€” Daur Ulang Plastik
+              PT. Majestic Buana Group — Daur Ulang Plastik
             </span>
           </Reveal>
 
@@ -84,7 +84,7 @@ export default async function RootPage() {
           <Reveal delay={0.1}>
             <p className="mt-5 max-w-xl text-base text-neutral-600 sm:text-lg">
               Satu sistem untuk setoran nasabah, produksi cacahan, gudang multi-tahap, penjualan
-              offtaker, sampai keuangan & laporan â€” plus portal penabung untuk nasabah.
+              offtaker, sampai keuangan & laporan — plus portal penabung untuk nasabah.
             </p>
           </Reveal>
 
@@ -134,7 +134,7 @@ export default async function RootPage() {
         <Marquee>
           {marqueeLabels.map((label) => (
             <span key={label} className="font-display text-sm font-extrabold uppercase tracking-wider text-neutral-500">
-              {label} Â·
+              {label} ·
             </span>
           ))}
         </Marquee>
@@ -147,7 +147,7 @@ export default async function RootPage() {
             Fitur lengkap satu siklus daur ulang
           </h2>
           <p className="mt-2 max-w-xl text-sm text-neutral-600">
-            Dari timbangan setoran sampai laporan offtaker â€” semua tercatat, berjenjang, dan bisa
+            Dari timbangan setoran sampai laporan offtaker — semua tercatat, berjenjang, dan bisa
             diaudit.
           </p>
         </Reveal>
@@ -206,7 +206,7 @@ export default async function RootPage() {
           </div>
         </Reveal>
         <p className="mt-8 text-center text-xs text-neutral-400">
-          PT. Majestic Buana Group â€” Daur Ulang Plastik Â· Bank Sampah ERP
+          PT. Majestic Buana Group — Daur Ulang Plastik · Bank Sampah ERP
         </p>
       </section>
     </main>

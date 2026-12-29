@@ -20,7 +20,7 @@ export default async function MasterDataPage() {
     <div>
       <PageHeader
         title="Master Data Plastik & Harga"
-        description="Hierarki jenis Ã— warna Ã— tahap, plus harga beli/jual per varian dengan tanggal berlaku."
+        description="Hierarki jenis × warna × tahap, plus harga beli/jual per varian dengan tanggal berlaku."
         action={
           <Link href="/admin/master-data/new">
             <SecondaryButton>+ Tambah Kategori</SecondaryButton>
@@ -55,14 +55,14 @@ export default async function MasterDataPage() {
                 <tr key={c.id}>
                   <Td className="font-medium">{c.name}</Td>
                   <Td>{c.polymerCode}</Td>
-                  <Td>{c.color ?? "â€”"}</Td>
+                  <Td>{c.color ?? "—"}</Td>
                   <Td><Badge tone={stage.tone}>{stage.label}</Badge></Td>
                   <Td>{c.buyPricePerKg ? formatIDR(Number(c.buyPricePerKg)) : <span className="text-neutral-400">belum ada</span>}</Td>
-                  <Td>{c.sellPricePerKg ? formatIDR(Number(c.sellPricePerKg)) : "â€”"}</Td>
+                  <Td>{c.sellPricePerKg ? formatIDR(Number(c.sellPricePerKg)) : "—"}</Td>
                   <Td>{c.isActive ? <Badge tone="green">Aktif</Badge> : <Badge>Inaktif</Badge>}</Td>
                   <Td>
                     <Link href={`/admin/master-data/${c.id}`} className="text-xs font-medium text-blue-700 hover:underline">
-                      Kelola â†’
+                      Kelola →
                     </Link>
                   </Td>
                 </tr>

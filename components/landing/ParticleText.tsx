@@ -19,7 +19,7 @@ type P = {
 };
 
 /**
- * Tipografi partikel interaktif (canvas 2D) â€” port dari abel-portfolio
+ * Tipografi partikel interaktif (canvas 2D) — port dari abel-portfolio
  * fx/ParticleText.jsx: partikel membentuk judul, pointer mengusir &
  * memanaskan (kobalt), reduced-motion -> frame statis.
  */

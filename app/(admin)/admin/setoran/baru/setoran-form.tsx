@@ -28,11 +28,11 @@ export function SetoranForm({
       <Field label="Nasabah (Penabung)">
         <select name="nasabahId" required className={selectCls} defaultValue="">
           <option value="" disabled>
-            â€” pilih nasabah â€”
+            — pilih nasabah —
           </option>
           {nasabahas.map((n) => (
             <option key={n.id} value={n.id}>
-              {n.name} â€” {n.accountNo}
+              {n.name} — {n.accountNo}
             </option>
           ))}
         </select>
@@ -52,7 +52,7 @@ export function SetoranForm({
       {channel === "PICKUP" ? (
         <Field label="Permintaan Jemput" hint="tautkan struk ke permintaan jemput yang sesuai">
           <select name="pickupRequestId" defaultValue="" className={selectCls}>
-            <option value="">â€” tanpa tautan â€”</option>
+            <option value="">— tanpa tautan —</option>
             {pickups.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.label}
@@ -76,7 +76,7 @@ export function SetoranForm({
       {state?.message ? <ErrorBanner message={state.message} /> : null}
 
       <PrimaryButton type="submit" pending={pending}>
-        Simpan Setoran â†’ Struk
+        Simpan Setoran → Struk
       </PrimaryButton>
     </form>
   );

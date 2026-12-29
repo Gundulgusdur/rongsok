@@ -103,7 +103,7 @@ export default async function AdminDashboardPage({
             <ScrambleText text="Dashboard Admin" />
           </h1>
           <p className="mt-0.5 text-sm text-neutral-500">
-            Halo, {user.name} â€” ringkasan {periodLabel}.
+            Halo, {user.name} — ringkasan {periodLabel}.
           </p>
         </div>
         <div className="flex gap-1.5">
@@ -135,7 +135,7 @@ export default async function AdminDashboardPage({
           <StatCard
             label={<TermHint term="rendemen">Produksi & Rendemen</TermHint>}
             value={pnl.production.outputKg > 0 ? formatKg(pnl.production.outputKg) : "0 kg"}
-            hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` Â· rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
+            hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` · rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
           />
         </RevealItem>
         <RevealItem>
@@ -150,15 +150,15 @@ export default async function AdminDashboardPage({
             label={<TermHint term="kasBebas">Kas Bebas Operasional</TermHint>}
             value={formatIDR(cash.cash)}
             tone={cash.warning ? "warn" : "default"}
-            hint={cash.warning ? "âš  Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
+            hint={cash.warning ? "⚠ Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
           />
         </RevealItem>
         <RevealItem>
           <StatCard
             label={<TermHint term="margin">Margin / kg</TermHint>}
-            value={pnl.marginPerKg === null ? "â€”" : formatIDR(pnl.marginPerKg)}
+            value={pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)}
             tone={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "good" : "default"}
-            hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "â‰¥ tolok ukur Rp1.000/kg âœ“" : "Tolok ukur: min Â± Rp1.000/kg"}
+            hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "≥ tolok ukur Rp1.000/kg ✓" : "Tolok ukur: min ± Rp1.000/kg"}
           />
         </RevealItem>
         <RevealItem>
@@ -203,7 +203,7 @@ export default async function AdminDashboardPage({
                   {t.name}
                 </span>
                 <span className="text-neutral-500">
-                  {formatKg(t.kg)} Â· {formatIDR(t.value)}
+                  {formatKg(t.kg)} · {formatIDR(t.value)}
                 </span>
               </li>
             ))}
@@ -213,11 +213,11 @@ export default async function AdminDashboardPage({
 
       <p className="text-[11px] text-neutral-400">
         Navigasi cepat:{" "}
-        <Link href="/admin/setoran" className="underline">setoran</Link> Â·{" "}
-        <Link href="/admin/produksi" className="underline">produksi</Link> Â·{" "}
-        <Link href="/admin/gudang" className="underline">gudang</Link> Â·{" "}
-        <Link href="/admin/penjualan" className="underline">penjualan</Link> Â·{" "}
-        <Link href="/admin/keuangan" className="underline">keuangan</Link> Â·{" "}
+        <Link href="/admin/setoran" className="underline">setoran</Link> ·{" "}
+        <Link href="/admin/produksi" className="underline">produksi</Link> ·{" "}
+        <Link href="/admin/gudang" className="underline">gudang</Link> ·{" "}
+        <Link href="/admin/penjualan" className="underline">penjualan</Link> ·{" "}
+        <Link href="/admin/keuangan" className="underline">keuangan</Link> ·{" "}
         <Link href="/admin/penjemputan" className="underline">penjemputan</Link>
       </p>
     </div>

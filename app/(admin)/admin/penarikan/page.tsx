@@ -25,7 +25,7 @@ export default async function PenarikanPage({
   const rows = await db.orm.public.WithdrawalRequest
     .where((w) =>
       status === "all"
-        ? w.id.isNotNull() // "semua" â€” filter selalu-true (uuid tidak bisa dibandingkan string kosong)
+        ? w.id.isNotNull() // "semua" — filter selalu-true (uuid tidak bisa dibandingkan string kosong)
         : w.status.eq(status as "DIAJUKAN" | "DIPROSES" | "SELESAI" | "DITOLAK"),
     )
     .include("nasabah")
@@ -51,7 +51,7 @@ export default async function PenarikanPage({
     <div>
       <PageHeader
         title="Penarikan Saldo"
-        description="Diajukan â†’ Diproses â†’ Selesai/Ditolak. Bukti transfer/kwitansi diunggah saat diselesaikan."
+        description="Diajukan → Diproses → Selesai/Ditolak. Bukti transfer/kwitansi diunggah saat diselesaikan."
       />
 
       <div className="mb-3 flex flex-wrap gap-1.5">
@@ -95,10 +95,10 @@ export default async function PenarikanPage({
               <Td>{w.method === "TRANSFER" ? "Transfer" : "Tunai"}</Td>
               <Td><Badge tone={STATUS_TONE[w.status] ?? "neutral"}>{w.status}</Badge></Td>
               <Td className="max-w-[220px] text-xs text-neutral-500">
-                {w.rejectNote ? `Ditolak: ${w.rejectNote}` : w.note ?? "â€”"}
+                {w.rejectNote ? `Ditolak: ${w.rejectNote}` : w.note ?? "—"}
                 {w.proofUrl ? (
                   <>
-                    {" Â· "}
+                    {" · "}
                     <a href={w.proofUrl} target="_blank" className="text-blue-700 underline">
                       bukti
                     </a>
@@ -108,7 +108,7 @@ export default async function PenarikanPage({
               <Td>
                 {w.status === "DIAJUKAN" ? <RowActions id={w.id} mode="diajukan" />
                   : w.status === "DIPROSES" ? <RowActions id={w.id} mode="diproses" />
-                  : "â€”"}
+                  : "—"}
               </Td>
             </tr>
           ))}

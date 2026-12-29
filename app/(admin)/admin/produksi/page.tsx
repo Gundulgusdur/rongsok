@@ -30,7 +30,7 @@ export default async function ProduksiPage() {
     <div className="space-y-5">
       <PageHeader
         title="Operasional Produksi"
-        description="Batch pencacahan & pencucian â€” rendemen, residu, dan konsumsi bahan per batch."
+        description="Batch pencacahan & pencucian — rendemen, residu, dan konsumsi bahan per batch."
         action={
           <Link href="/admin/produksi/baru">
             <SecondaryButton>+ Batch Baru</SecondaryButton>
@@ -53,7 +53,7 @@ export default async function ProduksiPage() {
                 Output hari ini: <strong>{formatKg(c.todayOutputKg)}</strong> dari {c.batchCount} batch
               </p>
               <p className="text-[11px] text-neutral-400">
-                Rentang kapasitas: {c.capacityMinKg}â€“{c.capacityMaxKg} kg/8 jam
+                Rentang kapasitas: {c.capacityMinKg}–{c.capacityMaxKg} kg/8 jam
               </p>
             </Card>
           ))}
@@ -77,18 +77,18 @@ export default async function ProduksiPage() {
               <tr key={b.id}>
                 <Td className="font-medium">{b.batchNo}</Td>
                 <Td>{formatDateTimeWIB(b.startedAt)}</Td>
-                <Td>{b.machineId ? machineMap.get(b.machineId) ?? "â€”" : "â€”"}</Td>
-                <Td>{catMap.get(b.sourceCategoryId) ?? "â€”"}</Td>
-                <Td>{b.operatorName}{b.shift ? <span className="text-[10px] text-neutral-400"> Â· {b.shift}</span> : null}</Td>
+                <Td>{b.machineId ? machineMap.get(b.machineId) ?? "—" : "—"}</Td>
+                <Td>{catMap.get(b.sourceCategoryId) ?? "—"}</Td>
+                <Td>{b.operatorName}{b.shift ? <span className="text-[10px] text-neutral-400"> · {b.shift}</span> : null}</Td>
                 <Td>{formatKg(Number(b.inputWeightKg))}</Td>
-                <Td>{b.endedAt ? formatKg(Number(b.outputWeightKg)) : "â€”"}</Td>
-                <Td>{b.endedAt ? `${Number(b.yieldPct).toFixed(2)}%` : "â€”"}</Td>
+                <Td>{b.endedAt ? formatKg(Number(b.outputWeightKg)) : "—"}</Td>
+                <Td>{b.endedAt ? `${Number(b.yieldPct).toFixed(2)}%` : "—"}</Td>
                 <Td>
                   {b.endedAt ? <Badge tone="green">Selesai</Badge> : <Badge tone="amber">Berjalan</Badge>}
                 </Td>
                 <Td>
                   <Link href={`/admin/produksi/${b.id}`} className="text-xs font-medium text-blue-700 hover:underline">
-                    Detail â†’
+                    Detail →
                   </Link>
                 </Td>
               </tr>

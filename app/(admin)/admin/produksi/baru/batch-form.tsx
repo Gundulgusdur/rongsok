@@ -15,10 +15,10 @@ export function BatchForm({ categories, machines }: { categories: CatOption[]; m
     <form action={action} className="max-w-2xl space-y-3">
       <Field label="Kategori Sumber (WH-SORT)" hint="No-mix rule: satu batch = satu jenis & satu warna">
         <select name="sourceCategoryId" required className={selectCls} defaultValue="">
-          <option value="" disabled>â€” pilih kategori terpilah â€”</option>
+          <option value="" disabled>— pilih kategori terpilah —</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id} disabled={c.stockKg <= 0}>
-              {c.name} â€” stok {c.stockKg.toFixed(2)} kg{c.stockKg <= 0 ? " (kosong)" : ""}
+              {c.name} — stok {c.stockKg.toFixed(2)} kg{c.stockKg <= 0 ? " (kosong)" : ""}
             </option>
           ))}
         </select>
@@ -26,9 +26,9 @@ export function BatchForm({ categories, machines }: { categories: CatOption[]; m
 
       <Field label="Mesin (opsional)">
         <select name="machineId" className={selectCls} defaultValue="">
-          <option value="">â€” tanpa mesin â€”</option>
+          <option value="">— tanpa mesin —</option>
           {machines.map((m) => (
-            <option key={m.id} value={m.id}>{m.modelName} ({m.capacity} kg/8 jam â€” {m.powerType})</option>
+            <option key={m.id} value={m.id}>{m.modelName} ({m.capacity} kg/8 jam — {m.powerType})</option>
           ))}
         </select>
       </Field>
@@ -37,8 +37,8 @@ export function BatchForm({ categories, machines }: { categories: CatOption[]; m
         <Field label="Operator">
           <input name="operatorName" required className={inputCls} placeholder="nama operator" />
         </Field>
-        <Field label="Shift" hint="standar referensi 08:00â€“17:00">
-          <input name="shift" defaultValue="08:00â€“17:00" className={inputCls} />
+        <Field label="Shift" hint="standar referensi 08:00–17:00">
+          <input name="shift" defaultValue="08:00–17:00" className={inputCls} />
         </Field>
       </div>
 

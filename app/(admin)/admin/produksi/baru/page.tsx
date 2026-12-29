@@ -28,7 +28,7 @@ export default async function NewBatchPage() {
     <div>
       <PageHeader
         title="Batch Produksi Baru"
-        description="Sortasi â†’ pencacahan â†’ pencucian. Selesaikan batch untuk mencatat output, residu & rendemen."
+        description="Sortasi → pencacahan → pencucian. Selesaikan batch untuk mencatat output, residu & rendemen."
       />
       <BatchForm
         categories={catalog.map((c) => ({
@@ -39,7 +39,7 @@ export default async function NewBatchPage() {
         machines={machines.map((m) => ({
           id: m.id,
           modelName: m.modelName,
-          capacity: `${m.capacityMinKg}â€“${m.capacityMaxKg}`,
+          capacity: `${m.capacityMinKg}–${m.capacityMaxKg}`,
           powerType: m.powerType ?? "-",
         }))}
       />

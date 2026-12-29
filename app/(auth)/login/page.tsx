@@ -10,7 +10,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   Configuration: "Konfigurasi autentikasi bermasalah. Hubungi admin.",
   SessionExpired: "Sesi berakhir. Silakan masuk kembali.",
   SessionMissing:
-    "Sesi tidak ditemukan atau sudah berakhir â€” silakan masuk kembali. (Kalau ini terus terjadi tepat setelah login, izinkan cookie untuk situs ini.)",
+    "Sesi tidak ditemukan atau sudah berakhir — silakan masuk kembali. (Kalau ini terus terjadi tepat setelah login, izinkan cookie untuk situs ini.)",
   OAuthAccountNotLinked: "Akun terhubung tidak cocok. Gunakan akun lain.",
 };
 

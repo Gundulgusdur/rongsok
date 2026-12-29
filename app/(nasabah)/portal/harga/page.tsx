@@ -7,24 +7,24 @@ export const metadata = { title: "Harga" };
 
 const GUIDE = [
   {
-    title: "PET â€” botol air minum kemasan",
+    title: "PET — botol air minum kemasan",
     items: "Lepas tutup & label, bilas, biarkan kering. Pisahkan warna: bening, biru muda, hijau.",
   },
   {
-    title: "PP â€” gelas plastik minuman kemasan",
+    title: "PP — gelas plastik minuman kemasan",
     items: "Pisahkan gelas bening vs gelas berwarna/bersablon.",
   },
   {
-    title: "LD â€” bekas botol infus & tutup galon air minum",
+    title: "LD — bekas botol infus & tutup galon air minum",
     items: "Bilas secukupnya; tutup galon included.",
   },
   {
-    title: "HDPE â€” botol oli, sampo, lotion, bedak",
+    title: "HDPE — botol oli, sampo, lotion, bedak",
     items: "Kuras isi, bilas; tutup dilepas.",
   },
   {
     title: "Residu / non-plastik",
-    items: "Sampah tercampur atau bukan plastik â€” dicatat terpisah agar stok tetap seimbang.",
+    items: "Sampah tercampur atau bukan plastik — dicatat terpisah agar stok tetap seimbang.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default async function PortalHargaPage() {
     <div className="space-y-4">
       <PageHeader
         title="Harga Hari Ini"
-        description="Harga beli per kg yang berlaku saat ini â€” bawa sampahnya sudah terpilah ya!"
+        description="Harga beli per kg yang berlaku saat ini — bawa sampahnya sudah terpilah ya!"
       />
 
       <Card>
@@ -62,7 +62,7 @@ export default async function PortalHargaPage() {
           </tbody>
         </Table>
         <p className="mt-2 text-[11px] text-neutral-400">
-          Harga dapat berubah â€” berlaku mulai tanggal terbaru. Potongan kondisi (kotor/label menempel)
+          Harga dapat berubah — berlaku mulai tanggal terbaru. Potongan kondisi (kotor/label menempel)
           ditentukan petugas saat penimbangan.
         </p>
       </Card>

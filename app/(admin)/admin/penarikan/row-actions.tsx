@@ -56,7 +56,7 @@ export function RowActions({ id, mode }: { id: string; mode: "diajukan" | "dipro
         <input type="hidden" name="id" value={id} />
         <input
           name="rejectNote"
-          placeholder="Alasan tolakâ€¦"
+          placeholder="Alasan tolak…"
           className="w-44 rounded border border-neutral-300 px-2 py-1 text-[11px]"
         />
         <DangerButton type="submit" pending={rejPending}>Tolak</DangerButton>

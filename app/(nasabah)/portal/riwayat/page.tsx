@@ -52,7 +52,7 @@ export default async function PortalRiwayatPage({
     .limit(50)
     .all();
 
-  // Rincian item per struk (2 langkah: items â†’ kategori)
+  // Rincian item per struk (2 langkah: items → kategori)
   const trxIds = deposits.map((d) => d.id);
   const items = trxIds.length
     ? await db.orm.public.DepositItem.where((i) => i.transactionId.in(trxIds)).all()
@@ -112,7 +112,7 @@ export default async function PortalRiwayatPage({
                   <span className="font-medium">{d.trxNo}</span>
                   <span className="text-neutral-500">{formatDateTimeWIB(d.trxDate)}</span>
                   <span>
-                    {formatKg(Number(d.totalWeightKg))} Â·{" "}
+                    {formatKg(Number(d.totalWeightKg))} ·{" "}
                     <strong className="text-blue-700">{formatIDR(Number(d.totalAmount))}</strong>
                   </span>
                 </summary>
@@ -120,10 +120,10 @@ export default async function PortalRiwayatPage({
                   {dItems.map((i) => (
                     <p key={i.id} className="flex justify-between gap-2">
                       <span>
-                        {catMap.get(i.categoryId)?.name ?? "?"} â€” {formatKg(Number(i.weightKg))} Ã—{" "}
+                        {catMap.get(i.categoryId)?.name ?? "?"} — {formatKg(Number(i.weightKg))} ×{" "}
                         {formatIDR(Number(i.unitPrice))}
                         {Number(i.discountPct) > 0 ? ` (potong ${Number(i.discountPct)}%)` : ""}
-                        {i.conditionNote ? ` Â· ${i.conditionNote}` : ""}
+                        {i.conditionNote ? ` · ${i.conditionNote}` : ""}
                       </span>
                       <span>{formatIDR(Number(i.subtotal))}</span>
                     </p>

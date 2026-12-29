@@ -61,11 +61,11 @@ export default async function MesinPage() {
             {machines.map((m) => (
               <tr key={m.id}>
                 <Td className="font-medium">{m.modelName}</Td>
-                <Td>{m.serialNo ?? "â€”"}</Td>
-                <Td>{m.capacityMinKg}â€“{m.capacityMaxKg}</Td>
-                <Td className="text-xs text-neutral-500">{m.powerType ?? "â€”"}</Td>
+                <Td>{m.serialNo ?? "—"}</Td>
+                <Td>{m.capacityMinKg}–{m.capacityMaxKg}</Td>
+                <Td className="text-xs text-neutral-500">{m.powerType ?? "—"}</Td>
                 <Td>
-                  {m.purchaseValue ? formatIDR(Number(m.purchaseValue)) : "â€”"}
+                  {m.purchaseValue ? formatIDR(Number(m.purchaseValue)) : "—"}
                   {m.dpAmount ? <span className="block text-[10px] text-neutral-400">DP {formatIDR(Number(m.dpAmount))}</span> : null}
                 </Td>
                 <Td>
@@ -75,7 +75,7 @@ export default async function MesinPage() {
                       {m.warrantyUntil ? <span className="block text-[10px] text-neutral-400">s/d {formatDateWIB(m.warrantyUntil)}</span> : null}
                     </span>
                   ) : (
-                    <span className="text-neutral-400">â€”</span>
+                    <span className="text-neutral-400">—</span>
                   )}
                 </Td>
                 <Td className="whitespace-nowrap">
@@ -111,14 +111,14 @@ export default async function MesinPage() {
               {logs.map((l) => (
                 <tr key={l.id}>
                   <Td className="whitespace-nowrap">{formatDateWIB(l.logDate)}</Td>
-                  <Td>{machineMap.get(l.machineId) ?? "â€”"}</Td>
+                  <Td>{machineMap.get(l.machineId) ?? "—"}</Td>
                   <Td><Badge tone="neutral">{TYPE_LABEL[l.type] ?? l.type}</Badge></Td>
                   <Td className="max-w-[220px] text-xs">
                     {l.description}
                     {l.sparepartUsed ? <span className="block text-[10px] text-neutral-400">sparepart: {l.sparepartUsed}</span> : null}
                     {l.vendorTicket ? <span className="block text-[10px] text-neutral-400">tiket: {l.vendorTicket}</span> : null}
                   </Td>
-                  <Td>{l.cost ? formatIDR(Number(l.cost)) : "â€”"}</Td>
+                  <Td>{l.cost ? formatIDR(Number(l.cost)) : "—"}</Td>
                 </tr>
               ))}
               {logs.length === 0 ? <EmptyRow colSpan={5} text="Belum ada log." /> : null}
@@ -130,7 +130,7 @@ export default async function MesinPage() {
 
       {/* ---- Checklist onboarding ---- */}
       <section>
-        <h2 className="mb-1 text-sm font-semibold">Checklist Onboarding â€” Masa Persiapan 60 Hari (FR-G2)</h2>
+        <h2 className="mb-1 text-sm font-semibold">Checklist Onboarding — Masa Persiapan 60 Hari (FR-G2)</h2>
         <p className="mb-2 text-xs text-neutral-500">
           Set tenggat tiap tahap supaya jadwal (termasuk pelatihan 6 hari bersama trainer) tidak bergeser.
           Item lewat tenggat & belum selesai ditandai merah.
@@ -140,7 +140,7 @@ export default async function MesinPage() {
             <div key={c.id} className="flex flex-wrap items-center gap-2">
               <span className="w-6 shrink-0 text-right font-mono text-xs text-neutral-400">{i + 1}.</span>
               <span className={`w-56 shrink-0 text-sm ${c.isDone ? "text-neutral-400 line-through" : ""}`}>{c.label}</span>
-              <div className="min-w-[320px] flex-1">
+              <div className="min-w-0 flex-1 basis-full sm:min-w-[320px] sm:basis-auto">
                 <ChecklistItemForm
                   id={c.id}
                   dueDate={c.dueDate ? dateKeyWIB(c.dueDate) : undefined}

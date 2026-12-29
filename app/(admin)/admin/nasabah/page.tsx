@@ -51,7 +51,7 @@ export default async function NasabahListPage({
         <input
           name="q"
           defaultValue={query ?? ""}
-          placeholder="Cari nama / nomor WAâ€¦"
+          placeholder="Cari nama / nomor WA…"
           className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
         />
         <SecondaryButton type="submit">Cari</SecondaryButton>
@@ -74,15 +74,15 @@ export default async function NasabahListPage({
             <tr key={u.id}>
               <Td className="font-medium">{u.name}</Td>
               <Td>{u.phone}</Td>
-              <Td>{u.profile?.accountNo ?? "â€”"}</Td>
-              <Td>{u.profile ? formatIDR(Number(u.profile.balance)) : "â€”"}</Td>
+              <Td>{u.profile?.accountNo ?? "—"}</Td>
+              <Td>{u.profile ? formatIDR(Number(u.profile.balance)) : "—"}</Td>
               <Td>
                 {u.status === "ACTIVE" ? <Badge tone="green">Aktif</Badge> : <Badge tone="amber">{u.status}</Badge>}
               </Td>
               <Td>{formatDateWIB(u.createdAt)}</Td>
               <Td>
                 <Link href={`/admin/nasabah/${u.id}`} className="text-xs font-medium text-blue-700 hover:underline">
-                  Detail â†’
+                  Detail →
                 </Link>
               </Td>
             </tr>

@@ -6,14 +6,14 @@ import { Cursor } from "@/components/Cursor";
 import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
-// Display: Comfortaa â€” geometris membulat (samakan saweria.co)
+// Display: Comfortaa — geometris membulat (samakan saweria.co)
 const comfortaa = Comfortaa({
   variable: "--font-comfortaa",
   subsets: ["latin"],
   weight: "variable",
 });
 
-// Body & mono: IBM Plex Mono â€” mono penuh (samakan saweria.co)
+// Body & mono: IBM Plex Mono — mono penuh (samakan saweria.co)
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
@@ -22,15 +22,18 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Bank Sampah â€” ERP",
-    template: "%s Â· Bank Sampah",
+    default: "Bank Sampah — ERP",
+    template: "%s · Bank Sampah",
   },
   description:
-    "ERP Manajemen Bank Sampah & Pengolahan Limbah Plastik â€” PT. Majestic Buana Group",
+    "ERP Manajemen Bank Sampah & Pengolahan Limbah Plastik — PT. Majestic Buana Group",
 };
 
 export const viewport: Viewport = {
   themeColor: "#faae2b",
+  // width=device-width & initial-scale=1 sudah bawaan Next; viewport-fit=cover
+  // mengaktifkan env(safe-area-inset-*) untuk bottom nav portal di iPhone notch.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

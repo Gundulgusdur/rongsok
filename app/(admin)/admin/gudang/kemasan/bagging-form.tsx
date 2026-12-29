@@ -10,16 +10,16 @@ export function BaggingForm({ bulks }: { bulks: BulkOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(baggingAction, undefined);
   return (
     <form action={action} className="space-y-3 nb-card p-4">
-      <h2 className="text-sm font-semibold">Kemas Cacahan â†’ Lot Karung</h2>
+      <h2 className="text-sm font-semibold">Kemas Cacahan → Lot Karung</h2>
       <p className="text-xs text-neutral-500">
         Pindahkan stok curahan WH-FG menjadi karung per lot (label kode karung berwarna, FR risiko-3). Jenis &amp; warna tidak boleh campur.
       </p>
       <Field label="Stok Curahan (WH-FG)">
         <select name="bulkItemId" required defaultValue="" className={selectCls}>
-          <option value="" disabled>â€” pilih curahan â€”</option>
+          <option value="" disabled>— pilih curahan —</option>
           {bulks.map((b) => (
             <option key={b.id} value={b.id} disabled={b.balanceKg <= 0}>
-              {b.label} â€” {b.balanceKg.toFixed(2)} kg{b.balanceKg <= 0 ? " (kosong)" : ""}
+              {b.label} — {b.balanceKg.toFixed(2)} kg{b.balanceKg <= 0 ? " (kosong)" : ""}
             </option>
           ))}
         </select>

@@ -43,7 +43,7 @@ export function RoleForm({ role }: RoleFormProps) {
       {isEdit ? <input type="hidden" name="id" value={role!.id} /> : null}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Nama (kunci)" hint="huruf besar, mis. OPERATOR â€” dipakai sistem">
+        <Field label="Nama (kunci)" hint="huruf besar, mis. OPERATOR — dipakai sistem">
           <input
             name="name"
             required
@@ -105,7 +105,7 @@ export function RoleForm({ role }: RoleFormProps) {
 
       {isEdit && role?.isSystem ? (
         <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-          Role bawaan sistem â€” boleh diubah label & izinnya, tapi tidak bisa dihapus.
+          Role bawaan sistem — boleh diubah label & izinnya, tapi tidak bisa dihapus.
         </p>
       ) : null}
 

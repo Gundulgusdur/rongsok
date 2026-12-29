@@ -39,7 +39,7 @@ export default async function CabangPage() {
             <tr key={b.id}>
               <Td className="font-mono font-medium">{b.code}</Td>
               <Td>{b.name}</Td>
-              <Td className="text-xs text-neutral-500">{b.address ?? "â€”"}</Td>
+              <Td className="text-xs text-neutral-500">{b.address ?? "—"}</Td>
               <Td>{countByBranch(b.id)}</Td>
               <Td>{b.deletedAt ? <span className="text-xs text-neutral-400">Nonaktif</span> : <span className="text-xs text-blue-700">Aktif</span>}</Td>
               <Td className="whitespace-nowrap">

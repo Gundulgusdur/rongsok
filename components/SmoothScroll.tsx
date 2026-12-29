@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 
 /**
- * Smooth scroll (Lenis) â€” HANYA desktop (pointer: fine), sesuai keputusan ATM.
+ * Smooth scroll (Lenis) — HANYA desktop (pointer: fine), sesuai keputusan ATM.
  * Elemen dengan `data-lenis-prevent` (sidebar, tabel) tetap scroll native.
  */
 export function SmoothScroll() {

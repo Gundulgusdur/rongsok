@@ -64,7 +64,7 @@ export default async function AkunListPage({
           <input
             name="q"
             defaultValue={query ?? ""}
-            placeholder="Cari nama / WA / emailâ€¦"
+            placeholder="Cari nama / WA / email…"
             className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
           />
           {roleFilter ? <input type="hidden" name="role" value={roleFilter} /> : null}
@@ -119,7 +119,7 @@ export default async function AkunListPage({
             <tr key={u.id}>
               <Td className="font-medium">{u.name}</Td>
               <Td>{u.phone}</Td>
-              <Td>{u.email ?? "â€”"}</Td>
+              <Td>{u.email ?? "—"}</Td>
               <Td>
                 <Badge tone={roleArea.get(u.role) === "ADMIN" ? "blue" : "green"}>
                   {roleLabel.get(u.role) ?? u.role}
@@ -134,14 +134,14 @@ export default async function AkunListPage({
                   <Badge tone="red">Nonaktif</Badge>
                 )}
               </Td>
-              <Td>{u.branch?.name ?? "â€”"}</Td>
+              <Td>{u.branch?.name ?? "—"}</Td>
               <Td>{formatDateWIB(u.createdAt)}</Td>
               <Td>
                 <Link
                   href={`/admin/akun/${u.id}`}
                   className="text-xs font-medium text-blue-700 hover:underline"
                 >
-                  Detail â†’
+                  Detail →
                 </Link>
               </Td>
             </tr>

@@ -71,14 +71,14 @@ export default async function PortalHomePage() {
       const nameMap = new Map(topUsers.map((u) => [u.id, u.name]));
       leaderboard = top.map((r, i) => ({
         rank: i + 1,
-        name: nameMap.get(r.nasabahId) ?? "â€”",
+        name: nameMap.get(r.nasabahId) ?? "—",
         kg: r.kg,
         isMe: r.nasabahId === user.id,
       }));
       const idx = sorted.findIndex((r) => r.nasabahId === user.id);
       myRank = idx >= 0 ? idx + 1 : null;
     } catch {
-      // DB belum siap â€” abaikan
+      // DB belum siap — abaikan
     }
   }
 
@@ -96,12 +96,12 @@ export default async function PortalHomePage() {
           </span>
           <p className="font-display mt-1 text-3xl font-extrabold">{formatIDR(summary?.saldo ?? 0)}</p>
           <p className="mt-1 text-[11px] font-medium text-ink/70">
-            {profile.accountNo} Â· a.n. {user.name}
+            {profile.accountNo} · a.n. {user.name}
           </p>
         </Spotlight>
       )}
 
-      {/* Aksi cepat â€” taruh paling atas untuk mobile (tap target besar) */}
+      {/* Aksi cepat — taruh paling atas untuk mobile (tap target besar) */}
       <section aria-label="Aksi cepat">
         <RevealGroup className="grid grid-cols-2 gap-2.5">
           <RevealItem>
@@ -202,15 +202,15 @@ export default async function PortalHomePage() {
             </div>
             <div>
               <p className="text-lg font-bold text-green-800">{formatKg(summary.totalKg * CO2E_PER_KG)}</p>
-              <p className="text-[10px] text-green-600">estimasi COâ‚‚e dicegah*</p>
+              <p className="text-[10px] text-green-600">estimasi CO₂e dicegah*</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-green-800">#{myRank ?? "â€”"}</p>
+              <p className="text-lg font-bold text-green-800">#{myRank ?? "—"}</p>
               <p className="text-[10px] text-green-600">peringkat penabung</p>
             </div>
           </div>
           <p className="mt-2 text-[10px] text-green-600">
-            *estimasi {CO2E_PER_KG} kg COâ‚‚e per kg plastik didaur ulang (referensi)
+            *estimasi {CO2E_PER_KG} kg CO₂e per kg plastik didaur ulang (referensi)
           </p>
         </section>
       ) : null}

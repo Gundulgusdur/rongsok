@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** CTA magnetik ringan â€” hanya desktop (pointer: fine). */
+/** CTA magnetik ringan — hanya desktop (pointer: fine). */
 export function Magnetic({
   children,
   strength = 0.22,

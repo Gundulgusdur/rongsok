@@ -41,7 +41,7 @@ export function OfftakerForm({ values }: { values?: Values }) {
       <Field label="Spesifikasi / Kriteria QC" hint="standar pembelian 100%, kebersihan, kadar air">
         <textarea name="qcSpecs" rows={2} defaultValue={values?.qcSpecs ?? ""} className={textareaCls} />
       </Field>
-      <Field label="Zona Gratis Jemput" hint="pisahkan dengan koma â€” mis. Jakarta, Bekasi">
+      <Field label="Zona Gratis Jemput" hint="pisahkan dengan koma — mis. Jakarta, Bekasi">
         <input name="freePickupZones" defaultValue={values?.freePickupZones?.join(", ") ?? ""} className={inputCls} />
       </Field>
       <Field label="Status">

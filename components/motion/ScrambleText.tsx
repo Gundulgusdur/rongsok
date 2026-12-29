@@ -5,7 +5,7 @@ import { useInView, useReducedMotion } from "framer-motion";
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@/";
 
-/** Judul yang "ter-scramble" lalu duduk â€” micro-interaction khas repo referensi. */
+/** Judul yang "ter-scramble" lalu duduk — micro-interaction khas repo referensi. */
 export function ScrambleText({
   text,
   className = "",

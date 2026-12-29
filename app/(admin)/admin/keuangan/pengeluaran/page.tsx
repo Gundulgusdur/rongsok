@@ -33,7 +33,7 @@ export default async function PengeluaranPage() {
         description="100 terakhir. Consumables/energi dari batch produksi tercatat otomatis."
         action={
           <Link href="/admin/keuangan">
-            <SecondaryButton>â† Keuangan</SecondaryButton>
+            <SecondaryButton>← Keuangan</SecondaryButton>
           </Link>
         }
       />
@@ -56,7 +56,7 @@ export default async function PengeluaranPage() {
                   <Td>{formatDateWIB(e.date)}</Td>
                   <Td>{TYPE_LABEL[e.expenseType] ?? e.expenseType}</Td>
                   <Td>{formatIDR(Number(e.amount))}</Td>
-                  <Td className="max-w-[260px] text-xs text-neutral-500">{e.notes ?? "â€”"}</Td>
+                  <Td className="max-w-[260px] text-xs text-neutral-500">{e.notes ?? "—"}</Td>
                 </tr>
               ))}
               {expenses.length === 0 ? <EmptyRow colSpan={4} text="Belum ada pengeluaran." /> : null}
