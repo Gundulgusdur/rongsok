@@ -50,8 +50,8 @@ export function ParticleText({ text, className = "" }: { text: string; className
     const baseBuckets: P[][] = Array.from({ length: BUCKETS }, () => []);
     const heatBuckets: P[][] = Array.from({ length: BUCKETS }, () => []);
 
-    // Palet light: ink -> kobalt (sama dengan Abel)
-    const PAL = { base: [17, 18, 22], active: [35, 75, 255], alphaMin: 0.72, alphaSpan: 0.25 };
+    // Palet light: ink -> lime (heat fresh neo-brutal)
+    const PAL = { base: [22, 19, 14], active: [132, 204, 22], alphaMin: 0.72, alphaSpan: 0.25 };
     const baseStyles = Array.from({ length: BUCKETS }, (_, b) => {
       const a = (PAL.alphaMin + ((b + 0.5) / BUCKETS) * PAL.alphaSpan).toFixed(2);
       return `rgba(${PAL.base[0]},${PAL.base[1]},${PAL.base[2]},${a})`;

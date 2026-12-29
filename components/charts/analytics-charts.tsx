@@ -13,7 +13,7 @@ import {
   YAxis,
 } from "recharts";
 
-const COLORS = ["#234bff", "#30d158", "#ff9f0a", "#36b9cc", "#ff453a"];
+const COLORS = ["#2563eb", "#84cc16", "#f97316", "#ec4899", "#0ea5e9"];
 
 export function TrendLineChart({
   data,

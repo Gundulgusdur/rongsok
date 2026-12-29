@@ -26,7 +26,7 @@ export function TermHint({ term, children }: { term: string; children?: ReactNod
         <NavIcon name="info" className="h-2.5 w-2.5" strokeWidth={2.6} />
       </button>
       {open ? (
-        <span className="absolute left-0 top-6 z-30 w-60 rounded-xl border border-neutral-200 bg-surface p-2.5 text-xs font-normal normal-case leading-snug text-neutral-600 shadow-md">
+        <span className="absolute left-0 top-6 z-30 w-60 rounded-xl border-2 border-ink bg-surface p-2.5 text-xs font-normal normal-case leading-snug text-neutral-700 shadow-md">
           {entry.body}
         </span>
       ) : null}

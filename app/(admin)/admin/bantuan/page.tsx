@@ -53,7 +53,7 @@ export default async function BantuanPage({
         <ol className="grid gap-2 sm:grid-cols-2">
           {FLOW.map((f, i) => (
             <li key={f.title} className="flex gap-3 rounded-xl border border-neutral-200 p-3">
-              <span className="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-xs font-extrabold text-white">
+              <span className="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-emerald-300 text-xs font-extrabold text-ink">
                 {i + 1}
               </span>
               <div>
@@ -69,10 +69,19 @@ export default async function BantuanPage({
       {GLOSSARY_GROUPS.map((g) => {
         const list = entries.filter(([, e]) => e.group === g.key);
         if (list.length === 0) return null;
+        const chip =
+          g.key === "keuangan" ? "bg-amber-300" :
+          g.key === "transaksi" ? "bg-blue-200" :
+          g.key === "produksi" ? "bg-orange-300" :
+          g.key === "penjualan" ? "bg-red-300" : "bg-sky-300";
         return (
           <section key={g.key}>
-            <h2 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-neutral-500">
-              <NavIcon name="bantuan" className="h-4 w-4" />
+            <h2 className="mb-2 flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-ink">
+              <span
+                className={`flex h-5 w-5 items-center justify-center rounded-[6px] border-2 border-ink ${chip}`}
+              >
+                <NavIcon name="bantuan" className="h-3 w-3 text-ink" strokeWidth={2.6} />
+              </span>
               {g.label}
               <Badge tone="neutral">{list.length}</Badge>
             </h2>

@@ -39,7 +39,7 @@ export default async function GudangPage({
       />
 
       {opname ? (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="rounded-xl border-2 border-ink bg-emerald-100 px-4 py-3 text-sm font-medium text-ink shadow-sm">
           Opname <strong>{opname}</strong> tersimpan — selisih dicatat sebagai penyesuaian (ADJUSTMENT).
         </div>
       ) : null}

@@ -75,17 +75,17 @@ export function RoleForm({ role }: RoleFormProps) {
       </div>
 
       <div className="mt-4">
-        <p className="mb-2 text-xs font-medium text-neutral-600">
+        <p className="mb-2 text-xs font-bold text-ink">
           Hak Akses Menu ({perms.length} dipilih)
         </p>
         <div className="grid gap-1.5 sm:grid-cols-2">
           {areaMenus.map((m) => (
             <label
               key={m.key}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
+              className={`flex items-center gap-2 rounded-xl border-2 px-3 py-2 text-sm transition ${
                 perms.includes(m.key)
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                  : "border-neutral-300 text-neutral-600"
+                  ? "border-ink bg-emerald-200 font-bold text-ink shadow-sm"
+                  : "border-ink/30 bg-surface text-neutral-600"
               }`}
             >
               <input

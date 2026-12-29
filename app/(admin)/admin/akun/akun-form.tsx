@@ -73,7 +73,7 @@ export function AkunForm({
       </div>
 
       {selectedArea === "PORTAL" ? (
-        <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <p className="mt-3 rounded-xl border-2 border-ink bg-emerald-100 px-3 py-2 text-xs font-medium text-ink shadow-sm">
           Role area Portal otomatis mendapat nomor rekening tabungan (BS-…) dan langsung bisa
           masuk portal.
         </p>

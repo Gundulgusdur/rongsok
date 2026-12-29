@@ -67,7 +67,7 @@ export default async function RootPage() {
         />
         <div className="relative mx-auto max-w-5xl px-4 pb-14 pt-16 sm:pt-24">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-surface px-3 py-1.5 text-xs font-semibold text-neutral-600 shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-surface px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
               <NavIcon name="recycle" className="h-3.5 w-3.5 text-emerald-600" />
               PT. Majestic Buana Group — Daur Ulang Plastik
             </span>
@@ -76,7 +76,7 @@ export default async function RootPage() {
           <ParticleText text="BANK SAMPAH" className="mt-6 max-w-3xl" />
           <p className="font-display mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-neutral-900 sm:text-6xl">
             Kelola semuanya,{" "}
-            <span className="rounded-xl bg-emerald-600 px-2 text-white">
+            <span className="rounded-xl border-2 border-ink bg-emerald-300 px-2 text-ink shadow-sm">
               cuan dari daur ulang.
             </span>
           </p>
@@ -130,10 +130,10 @@ export default async function RootPage() {
       </section>
 
       {/* ============ MARQUEE ============ */}
-      <section className="border-y border-neutral-200 bg-surface py-4">
+      <section className="border-y-2 border-ink bg-surface py-4">
         <Marquee>
           {marqueeLabels.map((label) => (
-            <span key={label} className="font-display text-sm font-bold uppercase tracking-wider text-neutral-400">
+            <span key={label} className="font-display text-sm font-extrabold uppercase tracking-wider text-neutral-500">
               {label} ·
             </span>
           ))}
@@ -155,7 +155,7 @@ export default async function RootPage() {
           {FEATURES.map((f) => (
             <RevealItem key={f.title}>
               <div className="nb-card h-full p-5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-emerald-200 text-ink">
                   <NavIcon name={f.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-3 text-sm font-bold text-neutral-900">{f.title}</h3>

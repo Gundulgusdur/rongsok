@@ -90,12 +90,12 @@ export default async function PortalHomePage() {
           pendaftaran (nomor rekening tabungan).
         </div>
       ) : (
-        <Spotlight className="rounded-3xl border-2 border-emerald-800 bg-emerald-600 p-5 text-white shadow-[4px_4px_0_0_rgba(25,22,17,0.18)]">
-          <span className="inline-block rounded-lg bg-white/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+        <Spotlight className="rounded-[14px] border-2 border-ink bg-emerald-300 p-5 text-ink shadow-md">
+          <span className="inline-block rounded-lg border-2 border-ink bg-surface px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-ink">
             <TermHint term="saldo">Saldo Tabungan</TermHint>
           </span>
           <p className="font-display mt-1 text-3xl font-extrabold">{formatIDR(summary?.saldo ?? 0)}</p>
-          <p className="mt-1 text-[11px] text-emerald-100">
+          <p className="mt-1 text-[11px] font-medium text-ink/70">
             {profile.accountNo} · a.n. {user.name}
           </p>
         </Spotlight>
@@ -107,7 +107,7 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/tarik" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-emerald-200 text-ink"
                 aria-hidden
               >
                 <NavIcon name="tarik" className="h-5 w-5" />
@@ -119,7 +119,7 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/jemput" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-emerald-200 text-ink"
                 aria-hidden
               >
                 <NavIcon name="jemput" className="h-5 w-5" />
@@ -131,7 +131,7 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/riwayat" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-emerald-200 text-ink"
                 aria-hidden
               >
                 <NavIcon name="riwayat" className="h-5 w-5" />
@@ -143,7 +143,7 @@ export default async function PortalHomePage() {
           <RevealItem>
             <Link href="/portal/harga" className="quick-action">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-emerald-200 text-ink"
                 aria-hidden
               >
                 <NavIcon name="harga" className="h-5 w-5" />

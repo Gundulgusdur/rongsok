@@ -46,7 +46,8 @@ export default async function AnalitikPage() {
       <RevealGroup className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <RevealItem>
           <div className="nb-card p-4">
-            <p className="text-xs font-medium text-neutral-500">Total Plastik</p>
+            <span className="mb-2 block h-1.5 w-10 rounded-full bg-emerald-400" />
+            <p className="text-xs font-bold text-ink">Total Plastik</p>
             <p className="font-display mt-1 text-2xl font-extrabold text-emerald-700">
               <CountUp value={a.kpi.totalKg} kind="kg" />
             </p>
@@ -54,7 +55,8 @@ export default async function AnalitikPage() {
         </RevealItem>
         <RevealItem>
           <div className="nb-card p-4">
-            <p className="text-xs font-medium text-neutral-500">Struk Setoran</p>
+            <span className="mb-2 block h-1.5 w-10 rounded-full bg-blue-300" />
+            <p className="text-xs font-bold text-ink">Struk Setoran</p>
             <p className="font-display mt-1 text-2xl font-extrabold">
               <CountUp value={a.kpi.totalStruk} kind="int" />
             </p>
@@ -62,7 +64,8 @@ export default async function AnalitikPage() {
         </RevealItem>
         <RevealItem>
           <div className="nb-card p-4">
-            <p className="text-xs font-medium text-neutral-500">Nasabah Aktif (30 hari)</p>
+            <span className="mb-2 block h-1.5 w-10 rounded-full bg-orange-400" />
+            <p className="text-xs font-bold text-ink">Nasabah Aktif (30 hari)</p>
             <p className="font-display mt-1 text-2xl font-extrabold">
               <CountUp value={a.kpi.activeNasabah} kind="int" />
               <span className="text-sm font-semibold text-neutral-400"> / {a.kpi.totalNasabah}</span>
@@ -71,7 +74,8 @@ export default async function AnalitikPage() {
         </RevealItem>
         <RevealItem>
           <div className="nb-card p-4">
-            <p className="text-xs font-medium text-neutral-500">Kecamatan Terpadat</p>
+            <span className="mb-2 block h-1.5 w-10 rounded-full bg-red-300" />
+            <p className="text-xs font-bold text-ink">Kecamatan Terpadat</p>
             <p className="font-display mt-1 truncate text-2xl font-extrabold">
               {a.kecamatan[0]?.name ?? "—"}
             </p>

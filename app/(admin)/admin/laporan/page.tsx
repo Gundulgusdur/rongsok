@@ -14,7 +14,7 @@ function monthRange(): { from: Date; to: Date } {
 }
 
 const btn =
-  "rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700";
+  "rounded-xl border-2 border-ink bg-emerald-300 px-4 py-2 text-sm font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-md";
 
 export default async function LaporanPage({
   searchParams,

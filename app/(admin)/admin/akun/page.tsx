@@ -73,10 +73,10 @@ export default async function AkunListPage({
         <div className="flex flex-wrap gap-1.5">
           <Link
             href={query ? `/admin/akun?q=${encodeURIComponent(query)}` : "/admin/akun"}
-            className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+            className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${
               !roleFilter
-                ? "bg-emerald-600 text-white"
-                : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                ? "border-ink bg-emerald-300 text-ink shadow-sm"
+                : "border-ink bg-surface text-ink hover:bg-neutral-100"
             }`}
           >
             Semua
@@ -88,10 +88,10 @@ export default async function AkunListPage({
               <Link
                 key={r.name}
                 href={href}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+                className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${
                   active
-                    ? "bg-emerald-600 text-white"
-                    : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                    ? "border-ink bg-emerald-300 text-ink shadow-sm"
+                    : "border-ink bg-surface text-ink hover:bg-neutral-100"
                 }`}
               >
                 {r.label}

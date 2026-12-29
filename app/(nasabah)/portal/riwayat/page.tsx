@@ -95,7 +95,7 @@ export default async function PortalRiwayatPage({
         </label>
         <button
           type="submit"
-          className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98] sm:w-auto sm:py-2 sm:text-xs"
+          className="rounded-xl border-2 border-ink bg-emerald-300 px-4 py-2.5 text-sm font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm sm:w-auto sm:py-2 sm:text-xs"
         >
           Filter
         </button>

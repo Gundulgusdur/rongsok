@@ -29,12 +29,12 @@ function StatCard({
 }) {
   return (
     <div
-      className={`rounded-2xl border p-4 ${
-        tone === "warn" ? "border-amber-300 bg-amber-50" : tone === "good" ? "border-green-200 bg-green-50" : "border-neutral-200 bg-surface"
+      className={`rounded-[14px] border-2 border-ink p-4 shadow-md ${
+        tone === "warn" ? "bg-amber-100" : tone === "good" ? "bg-emerald-100" : "bg-surface"
       }`}
     >
-      <p className="text-xs font-medium text-neutral-500">{label}</p>
-      <p className={`mt-1 text-2xl font-semibold ${tone === "warn" ? "text-amber-800" : "text-neutral-900"}`}>
+      <p className="text-xs font-bold text-ink">{label}</p>
+      <p className={`font-display mt-1 text-2xl font-extrabold ${tone === "warn" ? "text-amber-800" : "text-ink"}`}>
         {value}
       </p>
       {hint ? <p className="mt-1 text-[11px] text-neutral-400">{hint}</p> : null}
@@ -109,13 +109,13 @@ export default async function AdminDashboardPage({
         <div className="flex gap-1.5">
           <Link
             href="/admin?period=week"
-            className={`rounded-full px-3 py-1.5 text-xs font-medium ${period === "week" ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-600"}`}
+            className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${period === "week" ? "border-ink bg-emerald-300 text-ink shadow-sm" : "border-ink bg-surface text-ink"}`}
           >
             7 Hari
           </Link>
           <Link
             href="/admin?period=month"
-            className={`rounded-full px-3 py-1.5 text-xs font-medium ${period === "month" ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-600"}`}
+            className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${period === "month" ? "border-ink bg-emerald-300 text-ink shadow-sm" : "border-ink bg-surface text-ink"}`}
           >
             Bulan Ini
           </Link>

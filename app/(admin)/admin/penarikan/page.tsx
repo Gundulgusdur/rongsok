@@ -63,7 +63,7 @@ export default async function PenarikanPage({
               key={t.key}
               href={href}
               className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-                active ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                active ? "border-2 border-ink bg-emerald-300 text-ink shadow-sm" : "border-2 border-ink bg-surface text-ink hover:bg-neutral-100"
               }`}
             >
               {t.label}

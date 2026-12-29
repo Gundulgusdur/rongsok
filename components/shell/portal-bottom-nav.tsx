@@ -12,7 +12,7 @@ export function PortalBottomNav({ permissions }: { permissions: readonly string[
   );
 
   return (
-    <nav className="glass fixed inset-x-0 bottom-0 z-20 border-t border-neutral-300 pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-ink bg-paper pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto flex max-w-lg">
         {items.map((item) => {
           const active =
@@ -23,14 +23,12 @@ export function PortalBottomNav({ permissions }: { permissions: readonly string[
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={`flex flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2.5 text-[11px] transition ${
-                active
-                  ? "font-semibold text-emerald-800"
-                  : "text-neutral-500 hover:text-neutral-700"
+                active ? "font-bold text-ink" : "text-neutral-600 hover:text-ink"
               }`}
             >
               <span
-                className={`flex h-9 w-12 items-center justify-center rounded-full transition ${
-                  active ? "bg-emerald-100 text-emerald-700" : ""
+                className={`flex h-9 w-12 items-center justify-center rounded-full border-2 transition ${
+                  active ? "border-ink bg-emerald-300 text-ink shadow-sm" : "border-transparent"
                 }`}
                 aria-hidden
               >

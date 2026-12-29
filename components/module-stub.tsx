@@ -11,7 +11,7 @@ export function ModuleStub({
     <div className="rounded-2xl border border-dashed border-neutral-300 bg-surface p-8 text-center">
       <h2 className="text-lg font-semibold">{title}</h2>
       {phase ? (
-        <span className="mt-2 inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+        <span className="mt-2 inline-block rounded-lg border-2 border-ink bg-emerald-100 px-3 py-1 text-xs font-bold text-ink shadow-sm">
           Implementasi penuh: Fase {phase}
         </span>
       ) : null}

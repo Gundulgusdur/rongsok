@@ -2,115 +2,137 @@
 @import "lenis/dist/lenis.css";
 
 /*
- * Tema: LIQUID GLASS × RECYCLE (samakan dengan abel-portfolio)
- * - Kertas sangat terang (#fafafb) + ink gelap (#111216).
- * - Aksen kobalt #234BFF (accent) + success Apple green #30d158.
- * - Permukaan glass: gradien putih translusen + inset highlight + blur.
- * - Shadow lembut berlapis (bukan hard offset).
+ * Tema: NEO-BRUTALISM CERAH × FRESH
+ * - Cream terang (#FBF6EA) + ink hitam pekat (#16130E) → kontras tinggi.
+ * - 6 aksen vivid: lime (sukses/aktif), cobalt (primary), orange,
+ *   magenta (bahaya), kuning (peringatan), sky (info).
+ * - Border 2px ink + shadow brutal tebal (4px 4px 0) + press feedback.
  * - Tipografi Inter (body) + Inter Tight (display); Space Mono untuk kode/struk.
  * Kelas utilitas lama (emerald-*, neutral-*, red-*, amber-*, green-*)
  * tetap dipakai — paletnya yang di-override di sini.
  */
 
 @theme {
-  /* Paper & ink — ala Abel */
+  /* Paper & ink */
   --color-white: #ffffff;
-  --color-paper: #fafafb;
-  --color-ink: #111216;
+  --color-paper: #fbf6ea;
+  --color-ink: #16130e;
   /* Surface kartu/panel */
   --color-surface: #ffffff;
 
-  /* Neutral dingin (abu Abel) */
-  --color-neutral-50: #fafafb;
-  --color-neutral-100: #f3f5f9;
-  --color-neutral-200: #e8ebf1;
-  --color-neutral-300: #d8dce4;
-  --color-neutral-400: #b7bcc8;
-  --color-neutral-500: #8b909e;
-  --color-neutral-600: #666a76;
-  --color-neutral-700: #4b4e59;
-  --color-neutral-800: #3c3e47;
-  --color-neutral-900: #111216;
-  --color-neutral-950: #050608;
+  /* Neutral hangat terang */
+  --color-neutral-50: #fbf6ea;
+  --color-neutral-100: #f3eddd;
+  --color-neutral-200: #e5dcc6;
+  --color-neutral-300: #d2c7ac;
+  --color-neutral-400: #afa489;
+  --color-neutral-500: #8a7f66;
+  --color-neutral-600: #6b6149;
+  --color-neutral-700: #514836;
+  --color-neutral-800: #3a3325;
+  --color-neutral-900: #16130e;
+  --color-neutral-950: #0c0a07;
 
-  /* Kobalt — aksen utama (primary) */
-  --color-emerald-50: #eef2ff;
-  --color-emerald-100: #dfe6ff;
-  --color-emerald-200: #c6d3ff;
-  --color-emerald-300: #a3b8ff;
-  --color-emerald-400: #7a95ff;
-  --color-emerald-500: #4b7bff;
-  --color-emerald-600: #234bff;
-  --color-emerald-700: #1c3ad6;
-  --color-emerald-800: #172fa8;
-  --color-emerald-900: #122478;
-  --color-emerald-950: #0d1a56;
+  /* LIME — sukses / aktif / highlight */
+  --color-emerald-50: #f7fee7;
+  --color-emerald-100: #ecfccb;
+  --color-emerald-200: #d9f99d;
+  --color-emerald-300: #bef264;
+  --color-emerald-400: #a3e635;
+  --color-emerald-500: #84cc16;
+  --color-emerald-600: #65a30d;
+  --color-emerald-700: #4d7c0f;
+  --color-emerald-800: #3f6212;
+  --color-emerald-900: #365314;
+  --color-emerald-950: #1a2e05;
 
-  /* Success Apple green */
-  --color-green-50: #eafbf0;
-  --color-green-100: #d3f6e0;
-  --color-green-200: #aeecc8;
-  --color-green-300: #7ddfa8;
-  --color-green-400: #4fd085;
-  --color-green-500: #30d158;
-  --color-green-600: #22b04a;
-  --color-green-700: #1a8c3c;
-  --color-green-800: #146f31;
-  --color-green-900: #0f5726;
+  /* green = lime (dampak/progress ikut palet fresh) */
+  --color-green-50: #f7fee7;
+  --color-green-100: #ecfccb;
+  --color-green-200: #d9f99d;
+  --color-green-300: #bef264;
+  --color-green-400: #a3e635;
+  --color-green-500: #84cc16;
+  --color-green-600: #65a30d;
+  --color-green-700: #4d7c0f;
+  --color-green-800: #3f6212;
+  --color-green-900: #365314;
 
-  /* Warning / danger Apple */
-  --color-amber-50: #fff6e8;
-  --color-amber-100: #ffeccc;
-  --color-amber-200: #ffd999;
-  --color-amber-300: #ffc766;
-  --color-amber-400: #ff9f0a;
-  --color-amber-700: #b26a00;
-  --color-amber-800: #8f5400;
+  /* COBALT — primary */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
 
-  --color-red-50: #ffecea;
-  --color-red-100: #ffd9d5;
-  --color-red-200: #ffb9b2;
-  --color-red-300: #ff958c;
-  --color-red-600: #ff453a;
-  --color-red-700: #d93a30;
+  /* KUNING — peringatan */
+  --color-amber-50: #fefce8;
+  --color-amber-100: #fef9c3;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fde047;
+  --color-amber-400: #facc15;
+  --color-amber-700: #a16207;
+  --color-amber-800: #854d0e;
 
-  /* Info/badge — kobalt terang */
-  --color-blue-50: #eef3ff;
-  --color-blue-100: #dfe8ff;
-  --color-blue-200: #c4d4ff;
-  --color-blue-600: #4b7bff;
-  --color-blue-700: #3c66e0;
+  /* MAGENTA — bahaya / koreksi */
+  --color-red-50: #fdf2f8;
+  --color-red-100: #fce7f3;
+  --color-red-200: #fbcfe8;
+  --color-red-300: #f9a8d4;
+  --color-red-600: #ec4899;
+  --color-red-700: #db2777;
 
-  /* Tipografi — Inter + Inter Tight (samakan Abel) */
+  /* ORANGE — aksen sekunder */
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+
+  /* SKY — info */
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-700: #0369a1;
+
+  /* Tipografi */
   --font-sans: var(--font-inter), "Inter", -apple-system, "SF Pro Text", sans-serif;
   --font-display: var(--font-inter-tight), "Inter Tight", "Inter", sans-serif;
   --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
 
-  /* Shadow lembut berlapis (ala Abel) */
-  --shadow-sm: 0 0 0 1px rgba(17, 18, 22, 0.08);
-  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -12px rgba(15, 23, 42, 0.13);
-  --shadow-lg: 0 2px 4px rgba(15, 23, 42, 0.05), 0 28px 56px -18px rgba(15, 23, 42, 0.2);
+  /* Shadow BRUTAL (offset keras, ink) */
+  --shadow-sm: 2px 2px 0 0 #16130e;
+  --shadow-md: 4px 4px 0 0 #16130e;
+  --shadow-lg: 6px 6px 0 0 #16130e;
 }
 
-/* Token runtime (bukan utility Tailwind): glass & glow & kursor */
+/* Token runtime (bukan utility Tailwind) */
 :root {
-  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 100%);
-  --glass-border: rgba(17, 18, 22, 0.08);
-  --glow: rgba(35, 75, 255, 0.12);
-  --cursor-ring: rgba(35, 75, 255, 0.5);
+  --glass-bg: var(--color-paper);
+  --glass-border: var(--color-ink);
+  --glow: rgba(132, 204, 22, 0.22);
+  --cursor-ring: rgba(22, 19, 14, 0.55);
 }
 
 @layer base {
   html {
     color-scheme: light;
-    -webkit-tap-highlight-color: rgba(35, 75, 255, 0.12);
+    -webkit-tap-highlight-color: rgba(132, 204, 22, 0.18);
   }
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
   }
-  /* Semua judul → Inter Tight chunky (ala Abel) */
+  /* Semua judul → Inter Tight chunky */
   h1,
   h2,
   .font-display {
@@ -120,8 +142,8 @@
     font-optical-sizing: auto;
   }
   ::selection {
-    background-color: #c6d3ff;
-    color: #122478;
+    background-color: #bef264;
+    color: #16130e;
   }
 }
 
@@ -134,58 +156,60 @@
     z-index: 1;
   }
   .tbl table th:first-child {
-    background-color: var(--color-neutral-100);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
   }
   .tbl table td:first-child {
     background-color: var(--color-surface);
-    box-shadow: 1px 0 0 var(--color-neutral-200);
+    box-shadow: 2px 0 0 var(--color-neutral-200);
   }
   .tbl table tfoot td:first-child {
     background-color: var(--color-neutral-100);
   }
 
-  /* Kartu lembut ala Abel (glass-solid + shadow berlapis) */
+  /* Kartu neo-brutal: border ink + radius + shadow tebal + hover/press */
   .nb-card {
-    border-radius: 22px;
-    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    border: 2px solid var(--color-ink);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-md);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .nb-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-lg);
   }
 
-  /* Kartu aksi cepat — pill besar + feedback tekan */
+  /* Kartu aksi cepat — brutal + feedback tekan jelas */
   .quick-action {
     display: block;
-    border-radius: 22px;
-    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    border: 2px solid var(--color-ink);
     background-color: var(--color-surface);
     padding: 1rem;
     box-shadow: var(--shadow-md);
     transition:
       transform 0.12s ease,
-      border-color 0.12s ease,
       box-shadow 0.12s ease;
   }
   .quick-action:hover {
-    border-color: var(--color-emerald-300);
+    transform: translate(-2px, -2px);
     box-shadow: var(--shadow-lg);
   }
   .quick-action:active {
-    transform: translate(1px, 1px);
-    box-shadow: var(--shadow-md);
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-sm);
   }
 
-  /* Glass surface (header/nav) — gradien translusen + inset highlight */
+  /* Header/nav solid cream + border ink (pengganti glass) */
   .glass {
     background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
     border-color: var(--glass-border);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.96),
-      0 12px 32px -18px rgba(15, 23, 42, 0.14);
   }
 
-  /* Spotlight kartu — glow kobalt mengikuti kursor (desktop) */
+  /* Spotlight kartu — glow lime mengikuti kursor (desktop) */
   .spotlight {
     position: relative;
     overflow: hidden;
@@ -226,7 +250,7 @@
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;
-    background: var(--color-emerald-600);
+    background: var(--color-ink);
   }
   .cursor-ring {
     width: 30px;
@@ -262,25 +286,27 @@
     width: 3.5rem;
     align-items: center;
     justify-content: center;
-    border-radius: 18px;
-    background: var(--color-emerald-600);
-    color: #fff;
+    border-radius: 14px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-emerald-300);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-md);
     animation: preloader-pop 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   .preloader-bar {
     width: 9rem;
-    height: 6px;
+    height: 8px;
     overflow: hidden;
     border-radius: 9999px;
-    border: 1px solid var(--color-neutral-200);
-    background: var(--color-neutral-100);
+    border: 2px solid var(--color-ink);
+    background: var(--color-surface);
   }
   .preloader-bar > span {
     display: block;
     height: 100%;
     width: 40%;
     border-radius: 9999px;
-    background: var(--color-emerald-500);
+    background: var(--color-emerald-400);
     animation: preloader-slide 0.9s ease-in-out;
   }
   .preloader-text {
@@ -288,7 +314,7 @@
     font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.02em;
-    color: var(--color-neutral-600);
+    color: var(--color-ink);
   }
   @keyframes preloader-pop {
     0% {
@@ -325,7 +351,7 @@
   }
 }
 
-/* Marquee (teks berjalan ala TechMarquee abel-portfolio) */
+/* Marquee (teks berjalan) */
 @keyframes marquee-x {
   from {
     transform: translateX(0);
