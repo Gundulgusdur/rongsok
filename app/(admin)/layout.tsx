@@ -1,4 +1,4 @@
-import { AdminSidebar } from "@/components/shell/admin-sidebar";
+﻿import { AdminSidebar } from "@/components/shell/admin-sidebar";
 import { LogoutButton } from "@/components/shell/logout-button";
 import { requireAdmin } from "@/lib/dal";
 
@@ -26,3 +26,4 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     </div>
   );
 }
+

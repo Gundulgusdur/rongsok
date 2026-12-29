@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { addExpenseAction, type FormState } from "../actions";
@@ -12,7 +12,7 @@ export function ExpenseForm() {
       <div className="grid grid-cols-2 gap-3">
         <Field label="Jenis">
           <select name="expenseType" className={selectCls} defaultValue="CONSUMABLE">
-            <option value="CONSUMABLE">Consumable (Caustic, Texapon, karung…)</option>
+            <option value="CONSUMABLE">Consumable (Caustic, Texapon, karungâ€¦)</option>
             <option value="ENERGY">Energi (listrik/solar)</option>
             <option value="LABOR">Tenaga Kerja</option>
             <option value="FREIGHT">Ekspedisi</option>
@@ -35,3 +35,4 @@ export function ExpenseForm() {
     </form>
   );
 }
+

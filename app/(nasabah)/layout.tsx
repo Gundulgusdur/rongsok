@@ -1,4 +1,4 @@
-import { PortalBottomNav } from "@/components/shell/portal-bottom-nav";
+﻿import { PortalBottomNav } from "@/components/shell/portal-bottom-nav";
 import { LogoutButton } from "@/components/shell/logout-button";
 import { CONTENT } from "@/lib/content";
 import { requireNasabah } from "@/lib/dal";
@@ -13,7 +13,7 @@ export default async function PortalLayout({ children }: { children: React.React
           <div className="min-w-0">
             <p className="text-[11px] text-neutral-400">{CONTENT.portal.greeting}</p>
             <p className="truncate text-sm font-semibold">
-              {profile?.accountNo ? `${user.name} · ${profile.accountNo}` : user.name}
+              {profile?.accountNo ? `${user.name} Â· ${profile.accountNo}` : user.name}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -26,3 +26,4 @@ export default async function PortalLayout({ children }: { children: React.React
     </div>
   );
 }
+

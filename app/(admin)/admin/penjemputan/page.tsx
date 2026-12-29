@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatKg, formatDateWIB, dateKeyWIB } from "@/lib/format";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
@@ -30,7 +30,7 @@ export default async function PenjemputanPage() {
     const u = userMap.get(r.nasabah.userId);
     return (
       <tr key={r.id}>
-        <Td className="font-medium">{u?.name ?? "—"}</Td>
+        <Td className="font-medium">{u?.name ?? "â€”"}</Td>
         <Td>{u?.phone ?? r.nasabah.accountNo}</Td>
         <Td>{formatKg(Number(r.estimatedWeightKg))}</Td>
         <Td className="max-w-[220px] text-xs text-neutral-500">{r.pickupAddress}</Td>
@@ -59,7 +59,7 @@ export default async function PenjemputanPage() {
         description="Permintaan penjemputan dari nasabah + penyusunan jadwal (FR-C4)."
         action={
           <Link href="/admin/nasabah">
-            <SecondaryButton>← Nasabah</SecondaryButton>
+            <SecondaryButton>â† Nasabah</SecondaryButton>
           </Link>
         }
       />
@@ -99,3 +99,4 @@ export default async function PenjemputanPage() {
     </div>
   );
 }
+

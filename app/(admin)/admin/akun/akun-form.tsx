@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useActionState } from "react";
 import Link from "next/link";
@@ -61,7 +61,7 @@ export function AkunForm({
         {selectedArea === "ADMIN" ? (
           <Field label="Cabang (opsional)">
             <select name="branchId" defaultValue="" className={selectCls}>
-              <option value="">— Pusat (tanpa cabang) —</option>
+              <option value="">â€” Pusat (tanpa cabang) â€”</option>
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
@@ -73,8 +73,8 @@ export function AkunForm({
       </div>
 
       {selectedArea === "PORTAL" ? (
-        <p className="mt-3 rounded-xl border-2 border-ink bg-emerald-100 px-3 py-2 text-xs font-medium text-ink shadow-sm">
-          Role area Portal otomatis mendapat nomor rekening tabungan (BS-…) dan langsung bisa
+        <p className="mt-3 rounded-xl border-2 border-ink bg-blue-100 px-3 py-2 text-xs font-medium text-ink shadow-sm">
+          Role area Portal otomatis mendapat nomor rekening tabungan (BS-â€¦) dan langsung bisa
           masuk portal.
         </p>
       ) : null}
@@ -98,3 +98,4 @@ export function AkunForm({
     </form>
   );
 }
+

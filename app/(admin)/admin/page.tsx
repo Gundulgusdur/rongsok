@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
@@ -30,7 +30,7 @@ function StatCard({
   return (
     <div
       className={`rounded-[14px] border-2 border-ink p-4 shadow-md ${
-        tone === "warn" ? "bg-amber-100" : tone === "good" ? "bg-emerald-100" : "bg-surface"
+        tone === "warn" ? "bg-amber-100" : tone === "good" ? "bg-blue-100" : "bg-surface"
       }`}
     >
       <p className="text-xs font-bold text-ink">{label}</p>
@@ -103,19 +103,19 @@ export default async function AdminDashboardPage({
             <ScrambleText text="Dashboard Admin" />
           </h1>
           <p className="mt-0.5 text-sm text-neutral-500">
-            Halo, {user.name} — ringkasan {periodLabel}.
+            Halo, {user.name} â€” ringkasan {periodLabel}.
           </p>
         </div>
         <div className="flex gap-1.5">
           <Link
             href="/admin?period=week"
-            className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${period === "week" ? "border-ink bg-emerald-300 text-ink shadow-sm" : "border-ink bg-surface text-ink"}`}
+            className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${period === "week" ? "border-ink bg-blue-200 text-ink shadow-sm" : "border-ink bg-surface text-ink"}`}
           >
             7 Hari
           </Link>
           <Link
             href="/admin?period=month"
-            className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${period === "month" ? "border-ink bg-emerald-300 text-ink shadow-sm" : "border-ink bg-surface text-ink"}`}
+            className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${period === "month" ? "border-ink bg-blue-200 text-ink shadow-sm" : "border-ink bg-surface text-ink"}`}
           >
             Bulan Ini
           </Link>
@@ -135,7 +135,7 @@ export default async function AdminDashboardPage({
           <StatCard
             label={<TermHint term="rendemen">Produksi & Rendemen</TermHint>}
             value={pnl.production.outputKg > 0 ? formatKg(pnl.production.outputKg) : "0 kg"}
-            hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` · rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
+            hint={`${pnl.production.batchCount} batch selesai${pnl.production.avgYieldPct !== null ? ` Â· rendemen ${pnl.production.avgYieldPct.toFixed(1)}%` : ""}`}
           />
         </RevealItem>
         <RevealItem>
@@ -150,15 +150,15 @@ export default async function AdminDashboardPage({
             label={<TermHint term="kasBebas">Kas Bebas Operasional</TermHint>}
             value={formatIDR(cash.cash)}
             tone={cash.warning ? "warn" : "default"}
-            hint={cash.warning ? "⚠ Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
+            hint={cash.warning ? "âš  Di bawah dana titipan nasabah!" : `Dana titipan: ${formatIDR(cash.liabilities)}`}
           />
         </RevealItem>
         <RevealItem>
           <StatCard
             label={<TermHint term="margin">Margin / kg</TermHint>}
-            value={pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)}
+            value={pnl.marginPerKg === null ? "â€”" : formatIDR(pnl.marginPerKg)}
             tone={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "good" : "default"}
-            hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "≥ tolok ukur Rp1.000/kg ✓" : "Tolok ukur: min ± Rp1.000/kg"}
+            hint={pnl.marginPerKg !== null && pnl.marginPerKg >= 1000 ? "â‰¥ tolok ukur Rp1.000/kg âœ“" : "Tolok ukur: min Â± Rp1.000/kg"}
           />
         </RevealItem>
         <RevealItem>
@@ -203,7 +203,7 @@ export default async function AdminDashboardPage({
                   {t.name}
                 </span>
                 <span className="text-neutral-500">
-                  {formatKg(t.kg)} · {formatIDR(t.value)}
+                  {formatKg(t.kg)} Â· {formatIDR(t.value)}
                 </span>
               </li>
             ))}
@@ -213,13 +213,14 @@ export default async function AdminDashboardPage({
 
       <p className="text-[11px] text-neutral-400">
         Navigasi cepat:{" "}
-        <Link href="/admin/setoran" className="underline">setoran</Link> ·{" "}
-        <Link href="/admin/produksi" className="underline">produksi</Link> ·{" "}
-        <Link href="/admin/gudang" className="underline">gudang</Link> ·{" "}
-        <Link href="/admin/penjualan" className="underline">penjualan</Link> ·{" "}
-        <Link href="/admin/keuangan" className="underline">keuangan</Link> ·{" "}
+        <Link href="/admin/setoran" className="underline">setoran</Link> Â·{" "}
+        <Link href="/admin/produksi" className="underline">produksi</Link> Â·{" "}
+        <Link href="/admin/gudang" className="underline">gudang</Link> Â·{" "}
+        <Link href="/admin/penjualan" className="underline">penjualan</Link> Â·{" "}
+        <Link href="/admin/keuangan" className="underline">keuangan</Link> Â·{" "}
         <Link href="/admin/penjemputan" className="underline">penjemputan</Link>
       </p>
     </div>
   );
 }
+

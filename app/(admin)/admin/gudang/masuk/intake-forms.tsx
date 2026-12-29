@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { intakeRawAction, intakeSuppliesAction, type FormState } from "../actions";
@@ -12,13 +12,13 @@ export function RawIntakeForm({ categories }: { categories: CatOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(intakeRawAction, undefined);
   return (
     <form action={action} className="space-y-3 nb-card p-4">
-      <h2 className="text-sm font-semibold">Bahan Baku → WH-RAW</h2>
+      <h2 className="text-sm font-semibold">Bahan Baku â†’ WH-RAW</h2>
       <p className="text-xs text-neutral-500">
         Pembelian/sampah kolektor yang belum disortir. Pilih kategori jenisnya (akan disortasi terpisah).
       </p>
       <Field label="Kategori">
         <select name="categoryId" required className={selectCls} defaultValue="">
-          <option value="" disabled>— pilih kategori —</option>
+          <option value="" disabled>â€” pilih kategori â€”</option>
           {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </Field>
@@ -34,18 +34,18 @@ export function RawIntakeForm({ categories }: { categories: CatOption[] }) {
   );
 }
 
-/** Pemasukan bahan habis pakai / suku cadang → WH-SUP (+ biaya → pengeluaran). */
+/** Pemasukan bahan habis pakai / suku cadang â†’ WH-SUP (+ biaya â†’ pengeluaran). */
 export function SuppliesIntakeForm({ consumables }: { consumables: ConsOption[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(intakeSuppliesAction, undefined);
   return (
     <form action={action} className="space-y-3 nb-card p-4">
-      <h2 className="text-sm font-semibold">Bahan Habis Pakai / Suku Cadang → WH-SUP</h2>
+      <h2 className="text-sm font-semibold">Bahan Habis Pakai / Suku Cadang â†’ WH-SUP</h2>
       <p className="text-xs text-neutral-500">
         Caustic, Texapon, vanbelt, pisau, karung, solar, dll. Biaya total otomatis tercatat sebagai pengeluaran CONSUMABLE.
       </p>
       <Field label="Barang">
         <select name="consumableId" required className={selectCls} defaultValue="">
-          <option value="" disabled>— pilih barang —</option>
+          <option value="" disabled>â€” pilih barang â€”</option>
           {consumables.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.unit})</option>)}
         </select>
       </Field>
@@ -53,7 +53,7 @@ export function SuppliesIntakeForm({ consumables }: { consumables: ConsOption[] 
         <Field label="Jumlah">
           <input name="quantity" type="number" min={0} step={0.01} required className={inputCls} />
         </Field>
-        <Field label="Harga Satuan (Rp)" hint="opsional — untuk catatan biaya">
+        <Field label="Harga Satuan (Rp)" hint="opsional â€” untuk catatan biaya">
           <input name="unitCost" type="number" min={0} step={1} defaultValue={0} className={inputCls} />
         </Field>
       </div>
@@ -65,3 +65,4 @@ export function SuppliesIntakeForm({ consumables }: { consumables: ConsOption[] 
     </form>
   );
 }
+

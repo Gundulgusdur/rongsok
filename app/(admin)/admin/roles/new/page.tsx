@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { PageHeader, Card } from "@/components/ui";
 import { RoleForm } from "../role-form";
 
@@ -18,3 +18,4 @@ export default async function NewRolePage() {
     </div>
   );
 }
+

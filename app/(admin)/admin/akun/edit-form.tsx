@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useActionState } from "react";
 import { updateAkunAction, type FormState } from "./actions";
@@ -71,7 +71,7 @@ export function AkunEditForm({
         </Field>
         <Field label="Cabang" hint={selectedArea === "PORTAL" ? "biasanya untuk role admin" : undefined}>
           <select name="branchId" defaultValue={akun.branchId ?? ""} className={selectCls}>
-            <option value="">— Pusat (tanpa cabang) —</option>
+            <option value="">â€” Pusat (tanpa cabang) â€”</option>
             {branches.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
@@ -83,7 +83,7 @@ export function AkunEditForm({
 
       {isSelf ? (
         <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-          Ini akun kamu sendiri — role tidak bisa diubah di sini (pengaman admin).
+          Ini akun kamu sendiri â€” role tidak bisa diubah di sini (pengaman admin).
         </p>
       ) : null}
 
@@ -101,3 +101,4 @@ export function AkunEditForm({
     </form>
   );
 }
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { registerAction, type FormState } from "./actions";
@@ -66,3 +66,4 @@ export function NasabahForm() {
     </form>
   );
 }
+

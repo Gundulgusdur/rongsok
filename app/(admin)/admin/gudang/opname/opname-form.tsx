@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState, useActionState } from "react";
 import { opnameAction, type FormState } from "../actions";
@@ -12,7 +12,7 @@ type OpnameItem = {
   balance: number;
 };
 
-/** Stock opname per gudang: qty fisik → selisih → penyesuaian (FR-E2). */
+/** Stock opname per gudang: qty fisik â†’ selisih â†’ penyesuaian (FR-E2). */
 export function OpnameForm({ items }: { items: OpnameItem[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(opnameAction, undefined);
   const warehouses = useMemo(
@@ -86,8 +86,8 @@ export function OpnameForm({ items }: { items: OpnameItem[] }) {
                       className="w-28 rounded border border-neutral-300 px-2 py-1 text-sm"
                     />
                   </td>
-                  <td className={`border-b border-neutral-100 px-3 py-2 text-xs ${diff !== null && Math.abs(diff) > 0.004 ? (diff > 0 ? "text-emerald-700" : "text-red-600") : "text-neutral-400"}`}>
-                    {diff === null ? "—" : (diff > 0 ? "+" : "") + diff.toFixed(2)}
+                  <td className={`border-b border-neutral-100 px-3 py-2 text-xs ${diff !== null && Math.abs(diff) > 0.004 ? (diff > 0 ? "text-blue-700" : "text-red-600") : "text-neutral-400"}`}>
+                    {diff === null ? "â€”" : (diff > 0 ? "+" : "") + diff.toFixed(2)}
                   </td>
                 </tr>
               );
@@ -100,7 +100,7 @@ export function OpnameForm({ items }: { items: OpnameItem[] }) {
       </div>
 
       <p className="text-[11px] text-neutral-400">
-        Kosong = sama dengan saldo sistem. Selisih ≠ 0 dicatat sebagai penyesuaian ADJUSTMENT + log item opname (otorisasi admin saat ini).
+        Kosong = sama dengan saldo sistem. Selisih â‰  0 dicatat sebagai penyesuaian ADJUSTMENT + log item opname (otorisasi admin saat ini).
       </p>
 
       {state?.message ? <ErrorBanner message={state.message} /> : null}
@@ -108,3 +108,4 @@ export function OpnameForm({ items }: { items: OpnameItem[] }) {
     </form>
   );
 }
+

@@ -1,4 +1,4 @@
-import { requireNasabah } from "@/lib/dal";
+﻿import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { or } from "@prisma/orm-postgres/orm-client";
 import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
@@ -71,14 +71,14 @@ export default async function PortalHomePage() {
       const nameMap = new Map(topUsers.map((u) => [u.id, u.name]));
       leaderboard = top.map((r, i) => ({
         rank: i + 1,
-        name: nameMap.get(r.nasabahId) ?? "—",
+        name: nameMap.get(r.nasabahId) ?? "â€”",
         kg: r.kg,
         isMe: r.nasabahId === user.id,
       }));
       const idx = sorted.findIndex((r) => r.nasabahId === user.id);
       myRank = idx >= 0 ? idx + 1 : null;
     } catch {
-      // DB belum siap — abaikan
+      // DB belum siap â€” abaikan
     }
   }
 
@@ -90,18 +90,18 @@ export default async function PortalHomePage() {
           pendaftaran (nomor rekening tabungan).
         </div>
       ) : (
-        <Spotlight className="rounded-[14px] border-2 border-ink bg-emerald-300 p-5 text-ink shadow-md">
+        <Spotlight className="rounded-[14px] border-2 border-ink bg-blue-200 p-5 text-ink shadow-md">
           <span className="inline-block rounded-lg border-2 border-ink bg-surface px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-ink">
             <TermHint term="saldo">Saldo Tabungan</TermHint>
           </span>
           <p className="font-display mt-1 text-3xl font-extrabold">{formatIDR(summary?.saldo ?? 0)}</p>
           <p className="mt-1 text-[11px] font-medium text-ink/70">
-            {profile.accountNo} · a.n. {user.name}
+            {profile.accountNo} Â· a.n. {user.name}
           </p>
         </Spotlight>
       )}
 
-      {/* Aksi cepat — taruh paling atas untuk mobile (tap target besar) */}
+      {/* Aksi cepat â€” taruh paling atas untuk mobile (tap target besar) */}
       <section aria-label="Aksi cepat">
         <RevealGroup className="grid grid-cols-2 gap-2.5">
           <RevealItem>
@@ -202,15 +202,15 @@ export default async function PortalHomePage() {
             </div>
             <div>
               <p className="text-lg font-bold text-green-800">{formatKg(summary.totalKg * CO2E_PER_KG)}</p>
-              <p className="text-[10px] text-green-600">estimasi CO₂e dicegah*</p>
+              <p className="text-[10px] text-green-600">estimasi COâ‚‚e dicegah*</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-green-800">#{myRank ?? "—"}</p>
+              <p className="text-lg font-bold text-green-800">#{myRank ?? "â€”"}</p>
               <p className="text-[10px] text-green-600">peringkat penabung</p>
             </div>
           </div>
           <p className="mt-2 text-[10px] text-green-600">
-            *estimasi {CO2E_PER_KG} kg CO₂e per kg plastik didaur ulang (referensi)
+            *estimasi {CO2E_PER_KG} kg COâ‚‚e per kg plastik didaur ulang (referensi)
           </p>
         </section>
       ) : null}
@@ -223,7 +223,7 @@ export default async function PortalHomePage() {
               {leaderboard.map((l) => (
                 <li
                   key={l.rank}
-                  className={`flex justify-between gap-2 ${l.isMe ? "font-semibold text-emerald-700" : ""}`}
+                  className={`flex justify-between gap-2 ${l.isMe ? "font-semibold text-blue-700" : ""}`}
                 >
                   <span>
                     #{l.rank} {l.name}
@@ -240,3 +240,4 @@ export default async function PortalHomePage() {
     </div>
   );
 }
+

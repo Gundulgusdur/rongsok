@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { deleteRoleAction, type FormState } from "./actions";
@@ -32,3 +32,4 @@ export function RoleDeleteZone({ id, label }: { id: string; label: string }) {
     </form>
   );
 }
+

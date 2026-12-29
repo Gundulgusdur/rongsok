@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { formatIDR, formatKg, formatNumber } from "@/lib/format";
 
-/** Format angka di dalam client (function prop tidak bisa lintas server→client). */
+/** Format angka di dalam client (function prop tidak bisa lintas serverâ†’client). */
 const FORMATS = {
   kg: (n: number) => formatKg(n),
   int: (n: number) => formatNumber(n),
@@ -38,7 +38,7 @@ export function CountUp({
     const t0 = performance.now();
     const tick = (t: number) => {
       const p = Math.min(1, (t - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic — mendarat tegas
+      const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic â€” mendarat tegas
       setN(value * eased);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
@@ -52,3 +52,4 @@ export function CountUp({
     </span>
   );
 }
+

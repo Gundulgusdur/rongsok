@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and, or } from "@prisma/orm-postgres/orm-client";
@@ -64,7 +64,7 @@ export default async function AkunListPage({
           <input
             name="q"
             defaultValue={query ?? ""}
-            placeholder="Cari nama / WA / email…"
+            placeholder="Cari nama / WA / emailâ€¦"
             className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
           />
           {roleFilter ? <input type="hidden" name="role" value={roleFilter} /> : null}
@@ -75,7 +75,7 @@ export default async function AkunListPage({
             href={query ? `/admin/akun?q=${encodeURIComponent(query)}` : "/admin/akun"}
             className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${
               !roleFilter
-                ? "border-ink bg-emerald-300 text-ink shadow-sm"
+                ? "border-ink bg-blue-200 text-ink shadow-sm"
                 : "border-ink bg-surface text-ink hover:bg-neutral-100"
             }`}
           >
@@ -90,7 +90,7 @@ export default async function AkunListPage({
                 href={href}
                 className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition ${
                   active
-                    ? "border-ink bg-emerald-300 text-ink shadow-sm"
+                    ? "border-ink bg-blue-200 text-ink shadow-sm"
                     : "border-ink bg-surface text-ink hover:bg-neutral-100"
                 }`}
               >
@@ -119,7 +119,7 @@ export default async function AkunListPage({
             <tr key={u.id}>
               <Td className="font-medium">{u.name}</Td>
               <Td>{u.phone}</Td>
-              <Td>{u.email ?? "—"}</Td>
+              <Td>{u.email ?? "â€”"}</Td>
               <Td>
                 <Badge tone={roleArea.get(u.role) === "ADMIN" ? "blue" : "green"}>
                   {roleLabel.get(u.role) ?? u.role}
@@ -134,14 +134,14 @@ export default async function AkunListPage({
                   <Badge tone="red">Nonaktif</Badge>
                 )}
               </Td>
-              <Td>{u.branch?.name ?? "—"}</Td>
+              <Td>{u.branch?.name ?? "â€”"}</Td>
               <Td>{formatDateWIB(u.createdAt)}</Td>
               <Td>
                 <Link
                   href={`/admin/akun/${u.id}`}
-                  className="text-xs font-medium text-emerald-700 hover:underline"
+                  className="text-xs font-medium text-blue-700 hover:underline"
                 >
-                  Detail →
+                  Detail â†’
                 </Link>
               </Td>
             </tr>
@@ -152,3 +152,4 @@ export default async function AkunListPage({
     </div>
   );
 }
+

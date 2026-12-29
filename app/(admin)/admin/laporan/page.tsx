@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { getPnl } from "@/lib/services/finance";
 import { formatIDR, formatKg } from "@/lib/format";
 import { PageHeader, Card, Table, Th, Td, EmptyRow } from "@/components/ui";
@@ -14,7 +14,7 @@ function monthRange(): { from: Date; to: Date } {
 }
 
 const btn =
-  "rounded-xl border-2 border-ink bg-emerald-300 px-4 py-2 text-sm font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-md";
+  "rounded-xl border-2 border-ink bg-blue-200 px-4 py-2 text-sm font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-md";
 
 export default async function LaporanPage({
   searchParams,
@@ -52,25 +52,25 @@ export default async function LaporanPage({
       </form>
 
       <div className="flex flex-wrap gap-2">
-        <a href={`/api/laporan/xlsx?${q}`} className={btn}>⬇ Unduh Excel (.xlsx)</a>
-        <a href={`/api/laporan/pdf?${q}`} className={btn}>⬇ Unduh PDF</a>
+        <a href={`/api/laporan/xlsx?${q}`} className={btn}>â¬‡ Unduh Excel (.xlsx)</a>
+        <a href={`/api/laporan/pdf?${q}`} className={btn}>â¬‡ Unduh PDF</a>
       </div>
 
       <Card>
         <h2 className="mb-3 text-sm font-semibold">Ringkasan Laba/Rugi</h2>
         <div className="space-y-1.5 text-sm">
           <p className="flex justify-between"><span>Pendapatan Offtaker</span><strong>{formatIDR(pnl.revenue)}</strong></p>
-          <p className="flex justify-between"><span>Bahan Baku</span><span>−{formatIDR(pnl.rawCost)}</span></p>
-          <p className="flex justify-between"><span>Consumables & Energi</span><span>−{formatIDR(pnl.expenses.consumable + pnl.expenses.energy)}</span></p>
-          <p className="flex justify-between"><span>Tenaga Kerja</span><span>−{formatIDR(pnl.expenses.labor)}</span></p>
-          <p className="flex justify-between"><span>Ekspedisi</span><span>−{formatIDR(pnl.expenses.freight)}</span></p>
-          <p className="flex justify-between"><span>Sparepart & Lain-lain</span><span>−{formatIDR(pnl.expenses.sparepart + pnl.expenses.other)}</span></p>
+          <p className="flex justify-between"><span>Bahan Baku</span><span>âˆ’{formatIDR(pnl.rawCost)}</span></p>
+          <p className="flex justify-between"><span>Consumables & Energi</span><span>âˆ’{formatIDR(pnl.expenses.consumable + pnl.expenses.energy)}</span></p>
+          <p className="flex justify-between"><span>Tenaga Kerja</span><span>âˆ’{formatIDR(pnl.expenses.labor)}</span></p>
+          <p className="flex justify-between"><span>Ekspedisi</span><span>âˆ’{formatIDR(pnl.expenses.freight)}</span></p>
+          <p className="flex justify-between"><span>Sparepart & Lain-lain</span><span>âˆ’{formatIDR(pnl.expenses.sparepart + pnl.expenses.other)}</span></p>
           <p className="flex justify-between border-t border-neutral-300 pt-2 font-semibold">
             <span>Margin Bersih</span>
-            <span className={pnl.margin >= 0 ? "text-emerald-700" : "text-red-600"}>{formatIDR(pnl.margin)}</span>
+            <span className={pnl.margin >= 0 ? "text-blue-700" : "text-red-600"}>{formatIDR(pnl.margin)}</span>
           </p>
           <p className="text-xs text-neutral-500">
-            Margin/kg: {pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)} · Berat terkumpul: {formatKg(pnl.collectedWeightKg)} · Produksi: {formatKg(pnl.production.outputKg)}
+            Margin/kg: {pnl.marginPerKg === null ? "â€”" : formatIDR(pnl.marginPerKg)} Â· Berat terkumpul: {formatKg(pnl.collectedWeightKg)} Â· Produksi: {formatKg(pnl.production.outputKg)}
           </p>
         </div>
       </Card>
@@ -92,8 +92,8 @@ export default async function LaporanPage({
                 <Td>{formatIDR(b.revenue)}</Td>
                 <Td>{b.rawCostKg.toFixed(2)}</Td>
                 <Td>{formatIDR(b.rawCost)}</Td>
-                <Td className={b.margin >= 0 ? "text-emerald-700" : "text-red-600"}>{formatIDR(b.margin)}</Td>
-                <Td>{b.marginPerKg === null ? "—" : formatIDR(b.marginPerKg)}</Td>
+                <Td className={b.margin >= 0 ? "text-blue-700" : "text-red-600"}>{formatIDR(b.margin)}</Td>
+                <Td>{b.marginPerKg === null ? "â€”" : formatIDR(b.marginPerKg)}</Td>
               </tr>
             ))}
             {pnl.breakdown.length === 0 ? <EmptyRow colSpan={7} text="Tidak ada data periode ini." /> : null}
@@ -103,3 +103,4 @@ export default async function LaporanPage({
     </div>
   );
 }
+

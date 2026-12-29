@@ -1,4 +1,4 @@
-import { LoginForm } from "./login-form";
+﻿import { LoginForm } from "./login-form";
 import { ScrambleText } from "@/components/motion/ScrambleText";
 import { NavIcon } from "@/components/shell/nav-icons";
 import { CONTENT } from "@/lib/content";
@@ -10,7 +10,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   Configuration: "Konfigurasi autentikasi bermasalah. Hubungi admin.",
   SessionExpired: "Sesi berakhir. Silakan masuk kembali.",
   SessionMissing:
-    "Sesi tidak ditemukan atau sudah berakhir — silakan masuk kembali. (Kalau ini terus terjadi tepat setelah login, izinkan cookie untuk situs ini.)",
+    "Sesi tidak ditemukan atau sudah berakhir â€” silakan masuk kembali. (Kalau ini terus terjadi tepat setelah login, izinkan cookie untuk situs ini.)",
   OAuthAccountNotLinked: "Akun terhubung tidak cocok. Gunakan akun lain.",
 };
 
@@ -27,7 +27,7 @@ export default async function LoginPage({
     <main className="relative flex min-h-screen items-center justify-center bg-gradient-to-b from-emerald-50 to-neutral-50 p-4">
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-xl border-2 border-ink bg-emerald-300 text-ink shadow-md">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-xl border-2 border-ink bg-blue-200 text-ink shadow-md">
             <NavIcon name="recycle" className="h-7 w-7" strokeWidth={2.4} />
           </div>
           <h1 className="font-display text-xl font-extrabold tracking-tight">
@@ -43,3 +43,4 @@ export default async function LoginPage({
     </main>
   );
 }
+

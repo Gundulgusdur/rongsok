@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { getCashPosition, getPnl } from "@/lib/services/finance";
 import { formatIDR, formatKg } from "@/lib/format";
 import { PageHeader, Card, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
@@ -27,7 +27,7 @@ export default async function KeuanganPage({
 
   const [cash, pnl] = await Promise.all([getCashPosition(), getPnl({ from, to })]);
 
-  const periodLabel = `${from.toLocaleDateString("id-ID")} – ${to.toLocaleDateString("id-ID")}`;
+  const periodLabel = `${from.toLocaleDateString("id-ID")} â€“ ${to.toLocaleDateString("id-ID")}`;
 
   return (
     <div className="space-y-5">
@@ -36,7 +36,7 @@ export default async function KeuanganPage({
         description="Kas operasional vs dana titipan nasabah, Laba/Rugi per jenis & warna, margin per kg."
         action={
           <Link href="/admin/laporan">
-            <SecondaryButton>📈 Laporan & Ekspor</SecondaryButton>
+            <SecondaryButton>ðŸ“ˆ Laporan & Ekspor</SecondaryButton>
           </Link>
         }
       />
@@ -47,11 +47,11 @@ export default async function KeuanganPage({
           <p className="text-xs font-medium text-neutral-500">
             <TermHint term="kasBebas">Kas Bebas Operasional</TermHint>
           </p>
-          <p className={`mt-1 text-2xl font-semibold ${cash.cash < 0 ? "text-red-600" : "text-emerald-700"}`}>
+          <p className={`mt-1 text-2xl font-semibold ${cash.cash < 0 ? "text-red-600" : "text-blue-700"}`}>
             {formatIDR(cash.cash)}
           </p>
           <p className="mt-1 text-[11px] text-neutral-400">
-            Pemasukan offtaker {formatIDR(cash.inflow)} − pengeluaran {formatIDR(cash.expenseOut)} − pencairan {formatIDR(cash.withdrawOut)}
+            Pemasukan offtaker {formatIDR(cash.inflow)} âˆ’ pengeluaran {formatIDR(cash.expenseOut)} âˆ’ pencairan {formatIDR(cash.withdrawOut)}
           </p>
         </Card>
         <Card>
@@ -64,14 +64,14 @@ export default async function KeuanganPage({
         <Card>
           <p className="text-xs font-medium text-neutral-500">Rasio Kas / Liabilitas</p>
           <p className="mt-1 text-2xl font-semibold">
-            {cash.ratio === null ? "—" : `${(cash.ratio * 100).toFixed(0)}%`}
+            {cash.ratio === null ? "â€”" : `${(cash.ratio * 100).toFixed(0)}%`}
           </p>
           {cash.warning ? (
             <p className="mt-1 text-[11px] font-medium text-amber-700">
-              ⚠ Kas lebih kecil dari kewajiban saldo — jangan pakai dana titipan untuk belanja operasional.
+              âš  Kas lebih kecil dari kewajiban saldo â€” jangan pakai dana titipan untuk belanja operasional.
             </p>
           ) : (
-            <p className="mt-1 text-[11px] text-neutral-400">Aman: kas ≥ dana titipan</p>
+            <p className="mt-1 text-[11px] text-neutral-400">Aman: kas â‰¥ dana titipan</p>
           )}
         </Card>
       </section>
@@ -93,22 +93,22 @@ export default async function KeuanganPage({
         <Card>
           <h2 className="mb-3 text-sm font-semibold">Laba / Rugi ({periodLabel})</h2>
           <div className="space-y-1.5 text-sm">
-            <p className="flex justify-between"><span>Pendapatan Offtaker</span><strong className="text-emerald-700">{formatIDR(pnl.revenue)}</strong></p>
-            <p className="flex justify-between"><span>(−) Bahan Baku (pembelian setoran)</span><span>−{formatIDR(pnl.rawCost)}</span></p>
-            <p className="flex justify-between"><span>(−) Consumables & Energi</span><span>−{formatIDR(pnl.expenses.consumable + pnl.expenses.energy)}</span></p>
-            <p className="flex justify-between"><span>(−) Tenaga Kerja</span><span>−{formatIDR(pnl.expenses.labor)}</span></p>
-            <p className="flex justify-between"><span>(−) Ekspedisi</span><span>−{formatIDR(pnl.expenses.freight)}</span></p>
-            <p className="flex justify-between"><span>(−) Sparepart & Lain-lain</span><span>−{formatIDR(pnl.expenses.sparepart + pnl.expenses.other)}</span></p>
+            <p className="flex justify-between"><span>Pendapatan Offtaker</span><strong className="text-blue-700">{formatIDR(pnl.revenue)}</strong></p>
+            <p className="flex justify-between"><span>(âˆ’) Bahan Baku (pembelian setoran)</span><span>âˆ’{formatIDR(pnl.rawCost)}</span></p>
+            <p className="flex justify-between"><span>(âˆ’) Consumables & Energi</span><span>âˆ’{formatIDR(pnl.expenses.consumable + pnl.expenses.energy)}</span></p>
+            <p className="flex justify-between"><span>(âˆ’) Tenaga Kerja</span><span>âˆ’{formatIDR(pnl.expenses.labor)}</span></p>
+            <p className="flex justify-between"><span>(âˆ’) Ekspedisi</span><span>âˆ’{formatIDR(pnl.expenses.freight)}</span></p>
+            <p className="flex justify-between"><span>(âˆ’) Sparepart & Lain-lain</span><span>âˆ’{formatIDR(pnl.expenses.sparepart + pnl.expenses.other)}</span></p>
             <p className="flex justify-between border-t border-neutral-300 pt-2 text-base">
               <span className="font-semibold">Margin Bersih</span>
-              <strong className={pnl.margin >= 0 ? "text-emerald-700" : "text-red-600"}>{formatIDR(pnl.margin)}</strong>
+              <strong className={pnl.margin >= 0 ? "text-blue-700" : "text-red-600"}>{formatIDR(pnl.margin)}</strong>
             </p>
             <p className="flex justify-between text-xs text-neutral-500">
               <span>Margin per kg (dari {formatKg(pnl.sentWeightKg)} terkirim)</span>
-              <span>{pnl.marginPerKg === null ? "—" : formatIDR(pnl.marginPerKg)}/kg</span>
+              <span>{pnl.marginPerKg === null ? "â€”" : formatIDR(pnl.marginPerKg)}/kg</span>
             </p>
             <p className="text-[11px] text-neutral-400">
-              Tolok ukur bisnis: margin minimal ± Rp1.000/kg pada kapasitas 2 ton/minggu.
+              Tolok ukur bisnis: margin minimal Â± Rp1.000/kg pada kapasitas 2 ton/minggu.
             </p>
           </div>
         </Card>
@@ -122,7 +122,7 @@ export default async function KeuanganPage({
             <p className="flex justify-between"><span>Output cacahan</span><strong>{formatKg(pnl.production.outputKg)}</strong></p>
             <p className="flex justify-between">
               <span>Rendemen rata-rata</span>
-              <strong>{pnl.production.avgYieldPct === null ? "—" : `${pnl.production.avgYieldPct.toFixed(2)}%`}</strong>
+              <strong>{pnl.production.avgYieldPct === null ? "â€”" : `${pnl.production.avgYieldPct.toFixed(2)}%`}</strong>
             </p>
           </div>
         </Card>
@@ -132,7 +132,7 @@ export default async function KeuanganPage({
       <section>
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-sm font-semibold">Per Jenis & Warna ({periodLabel})</h2>
-          <Link href="/admin/keuangan/pengeluaran"><SecondaryButton>💸 Pengeluaran</SecondaryButton></Link>
+          <Link href="/admin/keuangan/pengeluaran"><SecondaryButton>ðŸ’¸ Pengeluaran</SecondaryButton></Link>
         </div>
         <Table>
           <thead>
@@ -149,8 +149,8 @@ export default async function KeuanganPage({
                 <Td>{formatIDR(b.revenue)}</Td>
                 <Td>{formatKg(b.rawCostKg)}</Td>
                 <Td>{formatIDR(b.rawCost)}</Td>
-                <Td className={b.margin >= 0 ? "text-emerald-700" : "text-red-600"}>{formatIDR(b.margin)}</Td>
-                <Td>{b.marginPerKg === null ? "—" : formatIDR(b.marginPerKg)}</Td>
+                <Td className={b.margin >= 0 ? "text-blue-700" : "text-red-600"}>{formatIDR(b.margin)}</Td>
+                <Td>{b.marginPerKg === null ? "â€”" : formatIDR(b.marginPerKg)}</Td>
               </tr>
             ))}
             {pnl.breakdown.length === 0 ? <EmptyRow colSpan={7} text="Tidak ada data periode ini." /> : null}
@@ -164,3 +164,4 @@ export default async function KeuanganPage({
     </div>
   );
 }
+

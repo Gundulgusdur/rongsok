@@ -1,4 +1,4 @@
-import { logout } from "@/app/actions/account";
+﻿import { logout } from "@/app/actions/account";
 
 export function LogoutButton() {
   return (
@@ -12,3 +12,4 @@ export function LogoutButton() {
     </form>
   );
 }
+

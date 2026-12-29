@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { updateProfileAction, changePasswordAction, type FormState } from "../actions";
@@ -70,3 +70,4 @@ export function PasswordForm() {
     </form>
   );
 }
+

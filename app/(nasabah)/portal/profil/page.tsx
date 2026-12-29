@@ -1,4 +1,4 @@
-import { requireNasabah } from "@/lib/dal";
+﻿import { requireNasabah } from "@/lib/dal";
 import { PageHeader, Card } from "@/components/ui";
 import { ProfileForm, PasswordForm } from "./forms";
 
@@ -32,3 +32,4 @@ export default async function PortalProfilPage() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import { requireNasabah } from "@/lib/dal";
+﻿import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
 import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
@@ -52,7 +52,7 @@ export default async function PortalRiwayatPage({
     .limit(50)
     .all();
 
-  // Rincian item per struk (2 langkah: items → kategori)
+  // Rincian item per struk (2 langkah: items â†’ kategori)
   const trxIds = deposits.map((d) => d.id);
   const items = trxIds.length
     ? await db.orm.public.DepositItem.where((i) => i.transactionId.in(trxIds)).all()
@@ -95,7 +95,7 @@ export default async function PortalRiwayatPage({
         </label>
         <button
           type="submit"
-          className="rounded-xl border-2 border-ink bg-emerald-300 px-4 py-2.5 text-sm font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm sm:w-auto sm:py-2 sm:text-xs"
+          className="rounded-xl border-2 border-ink bg-blue-200 px-4 py-2.5 text-sm font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm sm:w-auto sm:py-2 sm:text-xs"
         >
           Filter
         </button>
@@ -112,18 +112,18 @@ export default async function PortalRiwayatPage({
                   <span className="font-medium">{d.trxNo}</span>
                   <span className="text-neutral-500">{formatDateTimeWIB(d.trxDate)}</span>
                   <span>
-                    {formatKg(Number(d.totalWeightKg))} ·{" "}
-                    <strong className="text-emerald-700">{formatIDR(Number(d.totalAmount))}</strong>
+                    {formatKg(Number(d.totalWeightKg))} Â·{" "}
+                    <strong className="text-blue-700">{formatIDR(Number(d.totalAmount))}</strong>
                   </span>
                 </summary>
                 <div className="mt-2 space-y-1 border-t border-neutral-100 pt-2 text-xs text-neutral-600">
                   {dItems.map((i) => (
                     <p key={i.id} className="flex justify-between gap-2">
                       <span>
-                        {catMap.get(i.categoryId)?.name ?? "?"} — {formatKg(Number(i.weightKg))} ×{" "}
+                        {catMap.get(i.categoryId)?.name ?? "?"} â€” {formatKg(Number(i.weightKg))} Ã—{" "}
                         {formatIDR(Number(i.unitPrice))}
                         {Number(i.discountPct) > 0 ? ` (potong ${Number(i.discountPct)}%)` : ""}
-                        {i.conditionNote ? ` · ${i.conditionNote}` : ""}
+                        {i.conditionNote ? ` Â· ${i.conditionNote}` : ""}
                       </span>
                       <span>{formatIDR(Number(i.subtotal))}</span>
                     </p>
@@ -161,3 +161,4 @@ export default async function PortalRiwayatPage({
     </div>
   );
 }
+

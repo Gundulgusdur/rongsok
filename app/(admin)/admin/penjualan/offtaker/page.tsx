@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatKg } from "@/lib/format";
@@ -35,14 +35,14 @@ export default async function OfftakerListPage() {
           {offtakers.map((o) => (
             <tr key={o.id}>
               <Td className="font-medium">{o.name}</Td>
-              <Td>{o.contactPhone ?? "—"}</Td>
-              <Td>{o.freePickupZones.length ? o.freePickupZones.join(", ") : "—"}</Td>
-              <Td>{o.truckCapacityKg ? formatKg(Number(o.truckCapacityKg)) : "—"}</Td>
-              <Td className="max-w-[260px] text-xs text-neutral-500">{o.qcSpecs ?? "—"}</Td>
+              <Td>{o.contactPhone ?? "â€”"}</Td>
+              <Td>{o.freePickupZones.length ? o.freePickupZones.join(", ") : "â€”"}</Td>
+              <Td>{o.truckCapacityKg ? formatKg(Number(o.truckCapacityKg)) : "â€”"}</Td>
+              <Td className="max-w-[260px] text-xs text-neutral-500">{o.qcSpecs ?? "â€”"}</Td>
               <Td>{o.isActive ? <Badge tone="green">Aktif</Badge> : <Badge>Inaktif</Badge>}</Td>
               <Td>
-                <Link href={`/admin/penjualan/offtaker/${o.id}/edit`} className="text-xs font-medium text-emerald-700 hover:underline">
-                  Edit →
+                <Link href={`/admin/penjualan/offtaker/${o.id}/edit`} className="text-xs font-medium text-blue-700 hover:underline">
+                  Edit â†’
                 </Link>
               </Td>
             </tr>
@@ -53,3 +53,4 @@ export default async function OfftakerListPage() {
     </div>
   );
 }
+

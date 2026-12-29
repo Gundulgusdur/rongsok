@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { getAnalytics } from "@/lib/services/analytics";
 import { formatKg } from "@/lib/format";
 import { PageHeader, Card, Table, Th, Td, EmptyRow, Badge } from "@/components/ui";
@@ -22,11 +22,11 @@ export default async function AnalitikPage() {
   const maxHeatKg = Math.max(1, ...a.heat.map((h) => h.kg));
   const heatCell = (day: number, hour: number) => {
     const c = a.heat.find((h) => h.day === day && h.hour === hour);
-    if (!c) return { bg: "bg-neutral-100", title: `${DAY_NAMES[day]} ${hour}:00 — 0` };
+    if (!c) return { bg: "bg-neutral-100", title: `${DAY_NAMES[day]} ${hour}:00 â€” 0` };
     const intensity = Math.min(1, c.kg / maxHeatKg);
     return {
-      bg: intensity > 0.66 ? "bg-emerald-600" : intensity > 0.33 ? "bg-emerald-400" : "bg-emerald-200",
-      title: `${DAY_NAMES[day]} ${hour}:00 — ${c.n} struk · ${formatKg(c.kg)}`,
+      bg: intensity > 0.66 ? "bg-blue-600" : intensity > 0.33 ? "bg-emerald-400" : "bg-emerald-200",
+      title: `${DAY_NAMES[day]} ${hour}:00 â€” ${c.n} struk Â· ${formatKg(c.kg)}`,
     };
   };
 
@@ -36,7 +36,7 @@ export default async function AnalitikPage() {
         title="Analitik"
         description={
           <>
-          Kebiasaan dari <TermHint term="channel">waktu, barang, dan transaksi nasabah</TermHint> —
+          Kebiasaan dari <TermHint term="channel">waktu, barang, dan transaksi nasabah</TermHint> â€”
           plus sinyal untuk keputusan ekspansi.
         </>
         }
@@ -48,7 +48,7 @@ export default async function AnalitikPage() {
           <div className="nb-card p-4">
             <span className="mb-2 block h-1.5 w-10 rounded-full bg-emerald-400" />
             <p className="text-xs font-bold text-ink">Total Plastik</p>
-            <p className="font-display mt-1 text-2xl font-extrabold text-emerald-700">
+            <p className="font-display mt-1 text-2xl font-extrabold text-blue-700">
               <CountUp value={a.kpi.totalKg} kind="kg" />
             </p>
           </div>
@@ -77,7 +77,7 @@ export default async function AnalitikPage() {
             <span className="mb-2 block h-1.5 w-10 rounded-full bg-red-300" />
             <p className="text-xs font-bold text-ink">Kecamatan Terpadat</p>
             <p className="font-display mt-1 truncate text-2xl font-extrabold">
-              {a.kecamatan[0]?.name ?? "—"}
+              {a.kecamatan[0]?.name ?? "â€”"}
             </p>
           </div>
         </RevealItem>
@@ -86,7 +86,7 @@ export default async function AnalitikPage() {
       {/* Heatmap kebiasaan waktu */}
       <Reveal>
         <Card>
-          <h2 className="mb-1 text-sm font-bold">Kebiasaan Waktu — heatmap hari × jam</h2>
+          <h2 className="mb-1 text-sm font-bold">Kebiasaan Waktu â€” heatmap hari Ã— jam</h2>
           <p className="mb-3 text-xs text-neutral-500">
             Intensitas = berat setoran. Titik gelap = jam ramai.
           </p>
@@ -150,7 +150,7 @@ export default async function AnalitikPage() {
                     <span className="w-12 text-xs text-neutral-500">{f.label}</span>
                     <div className="h-3 flex-1 overflow-hidden rounded-full bg-neutral-100">
                       <div
-                        className="h-full rounded-full bg-emerald-500"
+                        className="h-full rounded-full bg-blue-500"
                         style={{ width: `${(f.n / max) * 100}%` }}
                       />
                     </div>
@@ -207,7 +207,7 @@ export default async function AnalitikPage() {
       <Reveal>
         <Card>
           <h2 className="mb-1 text-sm font-bold">
-            <TermHint term="kecamatan">Ekspansi — Sebaran Kecamatan</TermHint>
+            <TermHint term="kecamatan">Ekspansi â€” Sebaran Kecamatan</TermHint>
           </h2>
           <Table>
             <thead>
@@ -282,10 +282,10 @@ export default async function AnalitikPage() {
               <div key={o.name} className="flex items-center gap-2">
                 <span className="w-40 truncate text-xs font-medium">{o.name}</span>
                 <div className="h-3 flex-1 overflow-hidden rounded-full bg-neutral-100">
-                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${o.sharePct}%` }} />
+                  <div className="h-full rounded-full bg-blue-500" style={{ width: `${o.sharePct}%` }} />
                 </div>
                 <span className="w-20 text-right text-xs text-neutral-500">
-                  {o.sharePct}% · {formatKg(o.kg)}
+                  {o.sharePct}% Â· {formatKg(o.kg)}
                 </span>
               </div>
             ))}
@@ -297,9 +297,10 @@ export default async function AnalitikPage() {
       </Reveal>
 
       <p className="text-[11px] text-neutral-400">
-        Semua angka diturunkan dari jurnal &amp; movement yang append-only — tidak ada angka yang
+        Semua angka diturunkan dari jurnal &amp; movement yang append-only â€” tidak ada angka yang
         diedit manual.
       </p>
     </div>
   );
 }
+

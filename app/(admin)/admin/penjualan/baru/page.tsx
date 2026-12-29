@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
 import { WAREHOUSES } from "@/lib/services/inventory";
@@ -36,7 +36,7 @@ export default async function NewShipmentPage() {
     <div>
       <PageHeader
         title="Surat Jalan Baru"
-        description="Manifest muatan per lot karung — kapasitas armada divalidasi, biaya ekspedisi/kg dihitung otomatis."
+        description="Manifest muatan per lot karung â€” kapasitas armada divalidasi, biaya ekspedisi/kg dihitung otomatis."
       />
       <ShipmentForm
         offtakers={offtakers.map((o) => ({
@@ -47,10 +47,11 @@ export default async function NewShipmentPage() {
         }))}
         lots={fgLots.map((l) => ({
           id: l.id,
-          label: `${catMap.get(l.categoryId ?? "") ?? "?"}${l.lotNo ? ` · Lot ${l.lotNo}` : ""}`,
+          label: `${catMap.get(l.categoryId ?? "") ?? "?"}${l.lotNo ? ` Â· Lot ${l.lotNo}` : ""}`,
           balanceKg: Number(l.quantity),
         }))}
       />
     </div>
   );
 }
+

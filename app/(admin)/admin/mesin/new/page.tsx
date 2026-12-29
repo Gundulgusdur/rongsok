@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { PageHeader, Card } from "@/components/ui";
 import { MachineForm } from "../machine-form";
 
@@ -15,3 +15,4 @@ export default async function NewMachinePage() {
     </div>
   );
 }
+

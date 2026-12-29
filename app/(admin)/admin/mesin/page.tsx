@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatIDR, formatDateWIB, dateKeyWIB } from "@/lib/format";
@@ -61,11 +61,11 @@ export default async function MesinPage() {
             {machines.map((m) => (
               <tr key={m.id}>
                 <Td className="font-medium">{m.modelName}</Td>
-                <Td>{m.serialNo ?? "—"}</Td>
-                <Td>{m.capacityMinKg}–{m.capacityMaxKg}</Td>
-                <Td className="text-xs text-neutral-500">{m.powerType ?? "—"}</Td>
+                <Td>{m.serialNo ?? "â€”"}</Td>
+                <Td>{m.capacityMinKg}â€“{m.capacityMaxKg}</Td>
+                <Td className="text-xs text-neutral-500">{m.powerType ?? "â€”"}</Td>
                 <Td>
-                  {m.purchaseValue ? formatIDR(Number(m.purchaseValue)) : "—"}
+                  {m.purchaseValue ? formatIDR(Number(m.purchaseValue)) : "â€”"}
                   {m.dpAmount ? <span className="block text-[10px] text-neutral-400">DP {formatIDR(Number(m.dpAmount))}</span> : null}
                 </Td>
                 <Td>
@@ -75,11 +75,11 @@ export default async function MesinPage() {
                       {m.warrantyUntil ? <span className="block text-[10px] text-neutral-400">s/d {formatDateWIB(m.warrantyUntil)}</span> : null}
                     </span>
                   ) : (
-                    <span className="text-neutral-400">—</span>
+                    <span className="text-neutral-400">â€”</span>
                   )}
                 </Td>
                 <Td className="whitespace-nowrap">
-                  <Link href={`/admin/mesin/${m.id}/edit`} className="mr-2 text-xs font-medium text-emerald-700 hover:underline">
+                  <Link href={`/admin/mesin/${m.id}/edit`} className="mr-2 text-xs font-medium text-blue-700 hover:underline">
                     Edit
                   </Link>
                   <form action={deactivateMachineAction} className="inline">
@@ -111,14 +111,14 @@ export default async function MesinPage() {
               {logs.map((l) => (
                 <tr key={l.id}>
                   <Td className="whitespace-nowrap">{formatDateWIB(l.logDate)}</Td>
-                  <Td>{machineMap.get(l.machineId) ?? "—"}</Td>
+                  <Td>{machineMap.get(l.machineId) ?? "â€”"}</Td>
                   <Td><Badge tone="neutral">{TYPE_LABEL[l.type] ?? l.type}</Badge></Td>
                   <Td className="max-w-[220px] text-xs">
                     {l.description}
                     {l.sparepartUsed ? <span className="block text-[10px] text-neutral-400">sparepart: {l.sparepartUsed}</span> : null}
                     {l.vendorTicket ? <span className="block text-[10px] text-neutral-400">tiket: {l.vendorTicket}</span> : null}
                   </Td>
-                  <Td>{l.cost ? formatIDR(Number(l.cost)) : "—"}</Td>
+                  <Td>{l.cost ? formatIDR(Number(l.cost)) : "â€”"}</Td>
                 </tr>
               ))}
               {logs.length === 0 ? <EmptyRow colSpan={5} text="Belum ada log." /> : null}
@@ -130,7 +130,7 @@ export default async function MesinPage() {
 
       {/* ---- Checklist onboarding ---- */}
       <section>
-        <h2 className="mb-1 text-sm font-semibold">Checklist Onboarding — Masa Persiapan 60 Hari (FR-G2)</h2>
+        <h2 className="mb-1 text-sm font-semibold">Checklist Onboarding â€” Masa Persiapan 60 Hari (FR-G2)</h2>
         <p className="mb-2 text-xs text-neutral-500">
           Set tenggat tiap tahap supaya jadwal (termasuk pelatihan 6 hari bersama trainer) tidak bergeser.
           Item lewat tenggat & belum selesai ditandai merah.
@@ -156,3 +156,4 @@ export default async function MesinPage() {
     </div>
   );
 }
+

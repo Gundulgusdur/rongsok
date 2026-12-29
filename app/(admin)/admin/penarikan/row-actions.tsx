@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import {
@@ -56,7 +56,7 @@ export function RowActions({ id, mode }: { id: string; mode: "diajukan" | "dipro
         <input type="hidden" name="id" value={id} />
         <input
           name="rejectNote"
-          placeholder="Alasan tolak…"
+          placeholder="Alasan tolakâ€¦"
           className="w-44 rounded border border-neutral-300 px-2 py-1 text-[11px]"
         />
         <DangerButton type="submit" pending={rejPending}>Tolak</DangerButton>
@@ -67,3 +67,4 @@ export function RowActions({ id, mode }: { id: string; mode: "diajukan" | "dipro
     </div>
   );
 }
+

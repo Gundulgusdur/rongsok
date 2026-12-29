@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { addMaintenanceLogAction, saveChecklistItemAction, type FormState } from "./actions";
@@ -15,7 +15,7 @@ export function MaintenanceLogForm({ machines }: { machines: MachineOption[] }) 
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Mesin">
           <select name="machineId" required defaultValue="" className={selectCls}>
-            <option value="" disabled>— pilih mesin —</option>
+            <option value="" disabled>â€” pilih mesin â€”</option>
             {machines.map((m) => <option key={m.id} value={m.id}>{m.modelName}</option>)}
           </select>
         </Field>
@@ -35,7 +35,7 @@ export function MaintenanceLogForm({ machines }: { machines: MachineOption[] }) 
         <textarea name="description" rows={2} required className={textareaCls} placeholder="mis. pengasahan pisau + ganti vanbelt" />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Biaya (Rp)" hint="→ tercatat sebagai pengeluaran SPAREPART/OTHER">
+        <Field label="Biaya (Rp)" hint="â†’ tercatat sebagai pengeluaran SPAREPART/OTHER">
           <input name="cost" type="number" min={0} step={1000} className={inputCls} />
         </Field>
         <Field label="Tiket Servis Vendor">
@@ -88,7 +88,7 @@ export function ChecklistItemForm({
       <input
         name="notes"
         defaultValue={notes ?? ""}
-        placeholder="catatan…"
+        placeholder="catatanâ€¦"
         className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-2 py-1 text-xs"
       />
       <PrimaryButton type="submit" pending={pending} className="!px-2.5 !py-1 !text-[11px]">Simpan</PrimaryButton>
@@ -96,3 +96,4 @@ export function ChecklistItemForm({
     </form>
   );
 }
+

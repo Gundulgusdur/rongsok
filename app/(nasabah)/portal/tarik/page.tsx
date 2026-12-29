@@ -1,4 +1,4 @@
-import { requireNasabah } from "@/lib/dal";
+﻿import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatIDR, formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Card, Badge, Table, Th, Td, EmptyRow } from "@/components/ui";
@@ -33,7 +33,7 @@ export default async function PortalTarikPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Tarik Saldo" description="Ajukan pencairan — status dipantau admin." />
+      <PageHeader title="Tarik Saldo" description="Ajukan pencairan â€” status dipantau admin." />
 
       <TarikForm balance={Number(profile.balance)} />
 
@@ -53,11 +53,11 @@ export default async function PortalTarikPage() {
                 <Td><Badge tone={STATUS_TONE[w.status] ?? "neutral"}>{w.status}</Badge></Td>
                 <Td>
                   {w.proofUrl ? (
-                    <a href={w.proofUrl} target="_blank" className="text-xs text-emerald-700 underline">
+                    <a href={w.proofUrl} target="_blank" className="text-xs text-blue-700 underline">
                       lihat
                     </a>
                   ) : (
-                    "—"
+                    "â€”"
                   )}
                 </Td>
               </tr>
@@ -69,3 +69,4 @@ export default async function PortalTarikPage() {
     </div>
   );
 }
+

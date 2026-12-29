@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
@@ -42,7 +42,7 @@ export function LoginForm({
         type="password"
         required
         autoComplete="current-password"
-        placeholder="••••••••"
+        placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
         className="mb-4 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
       />
 
@@ -58,9 +58,10 @@ export function LoginForm({
           disabled={pending}
           className="w-full rounded-xl border-2 border-ink bg-blue-600 px-4 py-3 text-base font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0.5 active:shadow-sm disabled:opacity-60"
         >
-          {pending ? "Memproses…" : "Masuk"}
+          {pending ? "Memprosesâ€¦" : "Masuk"}
         </button>
       </Magnetic>
     </form>
   );
 }
+

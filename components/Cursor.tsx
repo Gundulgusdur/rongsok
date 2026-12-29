@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 
 /**
- * Kursor kustom (dot + ring) — hanya desktop (pointer: fine).
+ * Kursor kustom (dot + ring) â€” hanya desktop (pointer: fine).
  * Ring membesar di atas link/tombol/area klik.
  */
 export function Cursor() {
@@ -53,3 +53,4 @@ export function Cursor() {
     </>
   );
 }
+

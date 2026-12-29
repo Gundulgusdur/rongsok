@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { PageHeader, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
@@ -39,11 +39,11 @@ export default async function CabangPage() {
             <tr key={b.id}>
               <Td className="font-mono font-medium">{b.code}</Td>
               <Td>{b.name}</Td>
-              <Td className="text-xs text-neutral-500">{b.address ?? "—"}</Td>
+              <Td className="text-xs text-neutral-500">{b.address ?? "â€”"}</Td>
               <Td>{countByBranch(b.id)}</Td>
-              <Td>{b.deletedAt ? <span className="text-xs text-neutral-400">Nonaktif</span> : <span className="text-xs text-emerald-700">Aktif</span>}</Td>
+              <Td>{b.deletedAt ? <span className="text-xs text-neutral-400">Nonaktif</span> : <span className="text-xs text-blue-700">Aktif</span>}</Td>
               <Td className="whitespace-nowrap">
-                <Link href={`/admin/cabang/${b.id}/edit`} className="mr-2 text-xs font-medium text-emerald-700 hover:underline">
+                <Link href={`/admin/cabang/${b.id}/edit`} className="mr-2 text-xs font-medium text-blue-700 hover:underline">
                   Edit
                 </Link>
                 {!b.deletedAt ? (
@@ -61,3 +61,4 @@ export default async function CabangPage() {
     </div>
   );
 }
+

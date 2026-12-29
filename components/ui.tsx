@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 
-/** Primitif UI kecil bergaya konsisten (Tailwind murni — tanpa shadcn di MVP). */
+/** Primitif UI kecil bergaya konsisten (Tailwind murni â€” tanpa shadcn di MVP). */
 
 export function PageHeader({
   title,
@@ -42,7 +42,7 @@ export function Badge({
   // Chip brutal: solid aksen cerah + border ink + teks ink
   const tones: Record<string, string> = {
     neutral: "bg-surface text-ink",
-    green: "bg-emerald-300 text-ink",
+    green: "bg-blue-200 text-ink",
     amber: "bg-amber-300 text-ink",
     red: "bg-red-300 text-ink",
     blue: "bg-blue-200 text-ink",
@@ -101,7 +101,7 @@ export function PrimaryButton({
       disabled={pending || rest.disabled}
       className={`rounded-xl border-2 border-ink bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0.5 active:shadow-sm disabled:opacity-60 sm:py-2 ${className}`}
     >
-      {pending ? "Memproses…" : children}
+      {pending ? "Memprosesâ€¦" : children}
     </button>
   );
 }
@@ -133,7 +133,7 @@ export function DangerButton({
       disabled={pending || rest.disabled}
       className={`rounded-xl border-2 border-ink bg-red-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm disabled:opacity-60 sm:py-1.5 ${className}`}
     >
-      {pending ? "…" : children}
+      {pending ? "â€¦" : children}
     </button>
   );
 }
@@ -182,3 +182,4 @@ export function EmptyRow({ colSpan, text }: { colSpan: number; text: string }) {
     </tr>
   );
 }
+

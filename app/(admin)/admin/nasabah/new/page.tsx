@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { PageHeader, Card } from "@/components/ui";
 import { NasabahForm } from "../nasabah-form";
 
@@ -18,3 +18,4 @@ export default async function NewNasabahPage() {
     </div>
   );
 }
+

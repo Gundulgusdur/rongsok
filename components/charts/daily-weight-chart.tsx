@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   BarChart,
@@ -33,3 +33,4 @@ export function DailyWeightChart({ data }: { data: Array<{ day: string; kg: numb
     </div>
   );
 }
+

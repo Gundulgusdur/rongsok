@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { listCatalog } from "@/lib/services/pricing";
 import { PageHeader } from "@/components/ui";
@@ -29,3 +29,4 @@ export default async function GudangMasukPage() {
     </div>
   );
 }
+

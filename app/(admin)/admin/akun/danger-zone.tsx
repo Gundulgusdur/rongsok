@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { resetPasswordAction, deleteAkunAction, type FormState } from "./actions";
@@ -77,3 +77,4 @@ export function AkunDangerZone({
     </div>
   );
 }
+

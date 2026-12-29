@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatKg, formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Table, Th, Td, EmptyRow, Badge } from "@/components/ui";
@@ -34,7 +34,7 @@ export default async function GudangStokPage() {
         return (
           <section key={w.id}>
             <h2 className="mb-2 font-mono text-sm font-semibold">
-              {w.code} <span className="font-sans font-normal text-neutral-400">— {w.name} ({whItems.length} item)</span>
+              {w.code} <span className="font-sans font-normal text-neutral-400">â€” {w.name} ({whItems.length} item)</span>
             </h2>
             <Table>
               <thead>
@@ -74,13 +74,13 @@ export default async function GudangStokPage() {
               return (
                 <tr key={m.id}>
                   <Td>{formatDateTimeWIB(m.createdAt)}</Td>
-                  <Td className="font-mono text-xs">{whName.get(m.warehouseId) ?? "—"}</Td>
+                  <Td className="font-mono text-xs">{whName.get(m.warehouseId) ?? "â€”"}</Td>
                   <Td>{item ? itemName(item) : m.itemId.slice(0, 8)}</Td>
                   <Td><Badge tone="neutral">{m.refType}</Badge></Td>
-                  <Td className={qty >= 0 ? "text-emerald-700" : "text-red-600"}>
+                  <Td className={qty >= 0 ? "text-blue-700" : "text-red-600"}>
                     {qty >= 0 ? "+" : ""}{formatKg(qty)}
                   </Td>
-                  <Td className="max-w-[240px] text-xs text-neutral-500">{m.note ?? "—"}</Td>
+                  <Td className="max-w-[240px] text-xs text-neutral-500">{m.note ?? "â€”"}</Td>
                 </tr>
               );
             })}
@@ -91,3 +91,4 @@ export default async function GudangStokPage() {
     </div>
   );
 }
+

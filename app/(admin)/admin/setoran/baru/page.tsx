@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { and } from "@prisma/orm-postgres/orm-client";
 import { roleNamesByArea } from "@/lib/roles";
@@ -56,10 +56,10 @@ export default async function NewSetoranPage() {
         .include("user")
         .all()
     : [];
-  const nameMap = new Map(profiles.map((p) => [p.userId, p.user?.name ?? "—"]));
+  const nameMap = new Map(profiles.map((p) => [p.userId, p.user?.name ?? "â€”"]));
   const pickups: PickupOption[] = pickupRows.map((p) => ({
     id: p.id,
-    label: `${nameMap.get(p.nasabahId) ?? "—"} · ${p.pickupAddress} · ${formatDateWIB(
+    label: `${nameMap.get(p.nasabahId) ?? "â€”"} Â· ${p.pickupAddress} Â· ${formatDateWIB(
       p.scheduledDate ?? p.createdAt,
     )}`,
   }));
@@ -68,9 +68,10 @@ export default async function NewSetoranPage() {
     <div>
       <PageHeader
         title="Setoran Baru"
-        description="Timbang & catat beberapa item plastik sekaligus — saldo nasabah otomatis bertambah."
+        description="Timbang & catat beberapa item plastik sekaligus â€” saldo nasabah otomatis bertambah."
       />
       <SetoranForm nasabahas={nasabahas} categories={categories} pickups={pickups} />
     </div>
   );
 }
+

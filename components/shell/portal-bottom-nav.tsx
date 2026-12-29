@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -28,7 +28,7 @@ export function PortalBottomNav({ permissions }: { permissions: readonly string[
             >
               <span
                 className={`flex h-9 w-12 items-center justify-center rounded-full border-2 transition ${
-                  active ? "border-ink bg-emerald-300 text-ink shadow-sm" : "border-transparent"
+                  active ? "border-ink bg-blue-200 text-ink shadow-sm" : "border-transparent"
                 }`}
                 aria-hidden
               >
@@ -42,3 +42,4 @@ export function PortalBottomNav({ permissions }: { permissions: readonly string[
     </nav>
   );
 }
+

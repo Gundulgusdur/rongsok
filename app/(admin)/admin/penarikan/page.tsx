@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatIDR, formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow } from "@/components/ui";
@@ -25,7 +25,7 @@ export default async function PenarikanPage({
   const rows = await db.orm.public.WithdrawalRequest
     .where((w) =>
       status === "all"
-        ? w.id.isNotNull() // "semua" — filter selalu-true (uuid tidak bisa dibandingkan string kosong)
+        ? w.id.isNotNull() // "semua" â€” filter selalu-true (uuid tidak bisa dibandingkan string kosong)
         : w.status.eq(status as "DIAJUKAN" | "DIPROSES" | "SELESAI" | "DITOLAK"),
     )
     .include("nasabah")
@@ -51,7 +51,7 @@ export default async function PenarikanPage({
     <div>
       <PageHeader
         title="Penarikan Saldo"
-        description="Diajukan → Diproses → Selesai/Ditolak. Bukti transfer/kwitansi diunggah saat diselesaikan."
+        description="Diajukan â†’ Diproses â†’ Selesai/Ditolak. Bukti transfer/kwitansi diunggah saat diselesaikan."
       />
 
       <div className="mb-3 flex flex-wrap gap-1.5">
@@ -63,7 +63,7 @@ export default async function PenarikanPage({
               key={t.key}
               href={href}
               className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-                active ? "border-2 border-ink bg-emerald-300 text-ink shadow-sm" : "border-2 border-ink bg-surface text-ink hover:bg-neutral-100"
+                active ? "border-2 border-ink bg-blue-200 text-ink shadow-sm" : "border-2 border-ink bg-surface text-ink hover:bg-neutral-100"
               }`}
             >
               {t.label}
@@ -95,11 +95,11 @@ export default async function PenarikanPage({
               <Td>{w.method === "TRANSFER" ? "Transfer" : "Tunai"}</Td>
               <Td><Badge tone={STATUS_TONE[w.status] ?? "neutral"}>{w.status}</Badge></Td>
               <Td className="max-w-[220px] text-xs text-neutral-500">
-                {w.rejectNote ? `Ditolak: ${w.rejectNote}` : w.note ?? "—"}
+                {w.rejectNote ? `Ditolak: ${w.rejectNote}` : w.note ?? "â€”"}
                 {w.proofUrl ? (
                   <>
-                    {" · "}
-                    <a href={w.proofUrl} target="_blank" className="text-emerald-700 underline">
+                    {" Â· "}
+                    <a href={w.proofUrl} target="_blank" className="text-blue-700 underline">
                       bukti
                     </a>
                   </>
@@ -108,7 +108,7 @@ export default async function PenarikanPage({
               <Td>
                 {w.status === "DIAJUKAN" ? <RowActions id={w.id} mode="diajukan" />
                   : w.status === "DIPROSES" ? <RowActions id={w.id} mode="diproses" />
-                  : "—"}
+                  : "â€”"}
               </Td>
             </tr>
           ))}
@@ -118,3 +118,4 @@ export default async function PenarikanPage({
     </div>
   );
 }
+

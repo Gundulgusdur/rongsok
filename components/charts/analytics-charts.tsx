@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Bar,
@@ -82,3 +82,4 @@ export function MarginLineChart({
     </ResponsiveContainer>
   );
 }
+

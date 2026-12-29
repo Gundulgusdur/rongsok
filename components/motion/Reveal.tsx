@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 import { SNAP_SOFT, STAGGER_CHILD, STAGGER_VARIANTS } from "@/lib/motion";
 
-/** Reveal saat masuk viewport — island client, server tetap render konten. */
+/** Reveal saat masuk viewport â€” island client, server tetap render konten. */
 export function Reveal({
   children,
   className = "",
@@ -67,3 +67,4 @@ export function RevealItem({
     </motion.div>
   );
 }
+

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatIDR, formatKg, formatDateTimeWIB } from "@/lib/format";
@@ -35,10 +35,10 @@ export default async function PenjualanPage() {
     <div className="space-y-5">
       <PageHeader
         title="Penjualan Offtaker"
-        description="Surat jalan, rekonsiliasi, faktur, dan pembayaran — semua 100% terserap offtaker."
+        description="Surat jalan, rekonsiliasi, faktur, dan pembayaran â€” semua 100% terserap offtaker."
         action={
           <div className="flex gap-2">
-            <Link href="/admin/penjualan/offtaker"><SecondaryButton>🏢 Master Offtaker</SecondaryButton></Link>
+            <Link href="/admin/penjualan/offtaker"><SecondaryButton>ðŸ¢ Master Offtaker</SecondaryButton></Link>
             <Link href="/admin/penjualan/baru"><SecondaryButton>+ Surat Jalan</SecondaryButton></Link>
           </div>
         }
@@ -58,14 +58,14 @@ export default async function PenjualanPage() {
               <tr key={s.id}>
                 <Td className="font-medium">{s.sjNo}</Td>
                 <Td>{formatDateTimeWIB(s.sentDate)}</Td>
-                <Td>{offtakerMap.get(s.offtakerId)?.name ?? "—"}</Td>
+                <Td>{offtakerMap.get(s.offtakerId)?.name ?? "â€”"}</Td>
                 <Td>{formatKg(Number(s.sentWeightKg))}</Td>
-                <Td>{s.receivedWeightKg !== null ? formatKg(Number(s.receivedWeightKg)) : "—"}</Td>
+                <Td>{s.receivedWeightKg !== null ? formatKg(Number(s.receivedWeightKg)) : "â€”"}</Td>
                 <Td>{formatIDR(Number(s.freightPerKg))}/kg</Td>
                 <Td><Badge tone={SHIP_TONE[s.status] ?? "neutral"}>{s.status}</Badge></Td>
                 <Td>
-                  <Link href={`/admin/penjualan/${s.id}`} className="text-xs font-medium text-emerald-700 hover:underline">
-                    Detail →
+                  <Link href={`/admin/penjualan/${s.id}`} className="text-xs font-medium text-blue-700 hover:underline">
+                    Detail â†’
                   </Link>
                 </Td>
               </tr>
@@ -89,8 +89,8 @@ export default async function PenjualanPage() {
               <tr key={inv.id}>
                 <Td className="font-medium">{inv.invNo}</Td>
                 <Td>{formatDateTimeWIB(inv.issuedDate)}</Td>
-                <Td>{offtakerMap.get(inv.offtakerId)?.name ?? "—"}</Td>
-                <Td>{inv.shipmentId ? shipmentMap.get(inv.shipmentId)?.sjNo ?? "—" : "—"}</Td>
+                <Td>{offtakerMap.get(inv.offtakerId)?.name ?? "â€”"}</Td>
+                <Td>{inv.shipmentId ? shipmentMap.get(inv.shipmentId)?.sjNo ?? "â€”" : "â€”"}</Td>
                 <Td>{formatIDR(Number(inv.totalAmount))}</Td>
                 <Td>{formatIDR(Number(inv.paidAmount))}</Td>
                 <Td><Badge tone={inv.status === "PAID" ? "green" : "amber"}>{inv.status}</Badge></Td>
@@ -103,3 +103,4 @@ export default async function PenjualanPage() {
     </div>
   );
 }
+

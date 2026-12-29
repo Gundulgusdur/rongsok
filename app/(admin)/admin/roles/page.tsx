@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
 import { listRoles, countUsersByRole } from "@/lib/roles";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
@@ -61,9 +61,9 @@ export default async function RolesListPage() {
               <Td>
                 <Link
                   href={`/admin/roles/${r.id}`}
-                  className="text-xs font-medium text-emerald-700 hover:underline"
+                  className="text-xs font-medium text-blue-700 hover:underline"
                 >
-                  Edit →
+                  Edit â†’
                 </Link>
               </Td>
             </tr>
@@ -74,3 +74,4 @@ export default async function RolesListPage() {
     </div>
   );
 }
+

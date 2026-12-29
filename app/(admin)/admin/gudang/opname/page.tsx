@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { PageHeader } from "@/components/ui";
 import { OpnameForm } from "./opname-form";
@@ -30,7 +30,7 @@ export default async function GudangOpnamePage() {
     <div className="space-y-4">
       <PageHeader
         title="Stock Opname"
-        description="Hitung fisik berkala per gudang — antisipasi susut simpan / kadar air. Selisih butuh otorisasi admin."
+        description="Hitung fisik berkala per gudang â€” antisipasi susut simpan / kadar air. Selisih butuh otorisasi admin."
       />
       <div className="max-w-3xl">
         <OpnameForm items={opnameItems} />
@@ -38,3 +38,4 @@ export default async function GudangOpnamePage() {
     </div>
   );
 }
+

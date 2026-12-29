@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { saveCategory, type FormState } from "./actions";
@@ -86,3 +86,4 @@ export function CategoryForm({ values }: { values?: CategoryValues }) {
     </form>
   );
 }
+

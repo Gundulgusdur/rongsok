@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useState, useActionState } from "react";
 import { createDepositAction, type FormState } from "../actions";
@@ -28,11 +28,11 @@ export function SetoranForm({
       <Field label="Nasabah (Penabung)">
         <select name="nasabahId" required className={selectCls} defaultValue="">
           <option value="" disabled>
-            — pilih nasabah —
+            â€” pilih nasabah â€”
           </option>
           {nasabahas.map((n) => (
             <option key={n.id} value={n.id}>
-              {n.name} — {n.accountNo}
+              {n.name} â€” {n.accountNo}
             </option>
           ))}
         </select>
@@ -52,7 +52,7 @@ export function SetoranForm({
       {channel === "PICKUP" ? (
         <Field label="Permintaan Jemput" hint="tautkan struk ke permintaan jemput yang sesuai">
           <select name="pickupRequestId" defaultValue="" className={selectCls}>
-            <option value="">— tanpa tautan —</option>
+            <option value="">â€” tanpa tautan â€”</option>
             {pickups.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.label}
@@ -76,8 +76,9 @@ export function SetoranForm({
       {state?.message ? <ErrorBanner message={state.message} /> : null}
 
       <PrimaryButton type="submit" pending={pending}>
-        Simpan Setoran → Struk
+        Simpan Setoran â†’ Struk
       </PrimaryButton>
     </form>
   );
 }
+

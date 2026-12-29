@@ -1,19 +1,19 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { adminMenusByGroup } from "@/lib/menu";
 import { NavIcon } from "./nav-icons";
 
-/** Warna chip per grup — kombinasi 4-6 palet neo-brutal. */
+/** Warna chip per grup â€” kombinasi 4-6 palet neo-brutal. */
 const GROUP_COLORS: Record<string, string> = {
-  ringkasan: "bg-emerald-300",
+  ringkasan: "bg-blue-200",
   transaksi: "bg-blue-200",
   produksi: "bg-orange-300",
   penjualan: "bg-red-300",
   keuangan: "bg-amber-300",
   aset: "bg-sky-300",
-  pengaturan: "bg-emerald-300",
+  pengaturan: "bg-blue-200",
   analitik: "bg-orange-300",
 };
 
@@ -26,10 +26,10 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
 
   return (
     <>
-      {/* Sidebar desktop — ter-grup + chip warna per grup (neo-brutal) */}
+      {/* Sidebar desktop â€” ter-grup + chip warna per grup (neo-brutal) */}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r-2 border-ink bg-paper md:flex print:hidden">
         <div className="flex items-center gap-2 border-b-2 border-ink px-4 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-emerald-300 text-ink shadow-sm">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-blue-200 text-ink shadow-sm">
             <NavIcon name="recycle" className="h-5 w-5" strokeWidth={2.4} />
           </div>
           <div>
@@ -42,7 +42,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
             <div key={group.key} className="mb-1">
               <div className="flex items-center gap-1.5 px-3 pb-1 pt-3 text-[10px] font-extrabold uppercase tracking-wider text-neutral-500">
                 <span
-                  className={`flex h-4 w-4 items-center justify-center rounded-[5px] border-2 border-ink ${GROUP_COLORS[group.key] ?? "bg-emerald-300"}`}
+                  className={`flex h-4 w-4 items-center justify-center rounded-[5px] border-2 border-ink ${GROUP_COLORS[group.key] ?? "bg-blue-200"}`}
                 >
                   <NavIcon name={group.icon} className="h-2.5 w-2.5 text-ink" strokeWidth={3} />
                 </span>
@@ -55,7 +55,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
                     href={item.href}
                     className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-sm transition ${
                       isActive(item.href)
-                        ? "border-ink bg-emerald-300 font-bold text-ink shadow-sm"
+                        ? "border-ink bg-blue-200 font-bold text-ink shadow-sm"
                         : "border-transparent text-neutral-700 hover:border-ink hover:bg-surface"
                     }`}
                   >
@@ -81,7 +81,7 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
             href={item.href}
             className={`flex shrink-0 items-center gap-1.5 rounded-xl border-2 px-3.5 py-2 text-xs transition active:scale-[0.97] ${
               isActive(item.href)
-                ? "border-ink bg-emerald-300 font-bold text-ink shadow-sm"
+                ? "border-ink bg-blue-200 font-bold text-ink shadow-sm"
                 : "border-ink bg-surface text-ink"
             }`}
           >
@@ -93,3 +93,4 @@ export function AdminSidebar({ permissions }: { permissions: readonly string[] }
     </>
   );
 }
+

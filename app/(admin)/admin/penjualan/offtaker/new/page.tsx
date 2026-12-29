@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { PageHeader, Card } from "@/components/ui";
 import { OfftakerForm } from "../offtaker-form";
 
@@ -15,3 +15,4 @@ export default async function NewOfftakerPage() {
     </div>
   );
 }
+

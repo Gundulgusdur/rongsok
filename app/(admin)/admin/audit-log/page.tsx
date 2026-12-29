@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Badge, Table, Th, Td, EmptyRow, SecondaryButton } from "@/components/ui";
@@ -48,7 +48,7 @@ export default async function AuditLogPage({
     <div className="space-y-4">
       <PageHeader
         title="Audit Log Sistem"
-        description={`Jejak perubahan (siapa, kapan, sebelum/sesudah) — ${countAgg.n} entri.`}
+        description={`Jejak perubahan (siapa, kapan, sebelum/sesudah) â€” ${countAgg.n} entri.`}
       />
 
       <Table>
@@ -63,18 +63,18 @@ export default async function AuditLogPage({
               <Td className="whitespace-nowrap">{formatDateTimeWIB(l.createdAt)}</Td>
               <Td>{l.userId ? userMap.get(l.userId) ?? l.userId.slice(0, 8) : "sistem"}</Td>
               <Td><Badge tone={ACTION_TONE[l.action] ?? "neutral"}>{l.action}</Badge></Td>
-              <Td className="font-mono text-xs">{l.tableName}{l.recordId ? ` · ${l.recordId.slice(0, 8)}` : ""}</Td>
+              <Td className="font-mono text-xs">{l.tableName}{l.recordId ? ` Â· ${l.recordId.slice(0, 8)}` : ""}</Td>
               <Td className="max-w-[420px]">
                 {l.oldValue || l.newValue ? (
                   <details>
                     <summary className="cursor-pointer text-xs text-neutral-500">lihat nilai</summary>
                     <pre className="mt-1 max-h-40 overflow-auto rounded bg-neutral-50 p-2 text-[10px] text-neutral-600">
-                      {l.oldValue ? `− ${JSON.stringify(l.oldValue)}\n` : ""}
+                      {l.oldValue ? `âˆ’ ${JSON.stringify(l.oldValue)}\n` : ""}
                       {l.newValue ? `+ ${JSON.stringify(l.newValue)}` : ""}
                     </pre>
                   </details>
                 ) : (
-                  <span className="text-xs text-neutral-400">—</span>
+                  <span className="text-xs text-neutral-400">â€”</span>
                 )}
               </Td>
             </tr>
@@ -87,7 +87,7 @@ export default async function AuditLogPage({
         <div className="flex items-center gap-2 text-sm">
           {page > 1 ? (
             <Link href={`/admin/audit-log?page=${page - 1}`}>
-              <SecondaryButton>← Prev</SecondaryButton>
+              <SecondaryButton>â† Prev</SecondaryButton>
             </Link>
           ) : null}
           <span className="text-xs text-neutral-500">
@@ -95,7 +95,7 @@ export default async function AuditLogPage({
           </span>
           {page < totalPages ? (
             <Link href={`/admin/audit-log?page=${page + 1}`}>
-              <SecondaryButton>Next →</SecondaryButton>
+              <SecondaryButton>Next â†’</SecondaryButton>
             </Link>
           ) : null}
         </div>
@@ -103,3 +103,4 @@ export default async function AuditLogPage({
     </div>
   );
 }
+

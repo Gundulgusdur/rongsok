@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/dal";
+﻿import { requireAdmin } from "@/lib/dal";
 import { GLOSSARY, GLOSSARY_GROUPS } from "@/lib/glossary";
 import { PageHeader, Card, Badge } from "@/components/ui";
 import { NavIcon } from "@/components/shell/nav-icons";
@@ -7,12 +7,12 @@ export const metadata = { title: "Bantuan & Glosarium" };
 
 const FLOW = [
   { title: "Daftarkan akun", desc: "Admin membuat akun nasabah + nomor rekening tabungan (Akun & Role / Nasabah)." },
-  { title: "Setor / jemput", desc: "Nasabah setor di lokasi (DROP_OFF) atau minta menjemput (PICKUP) → struk + saldo bertambah." },
+  { title: "Setor / jemput", desc: "Nasabah setor di lokasi (DROP_OFF) atau minta menjemput (PICKUP) â†’ struk + saldo bertambah." },
   { title: "Sortasi", desc: "Bahan mentah (WH-RAW) dipilah per jenis & warna (WH-SORT) + residu." },
-  { title: "Produksi", desc: "Batch cacah-cuci WH-SORT → WH-FG dengan rendemen & consumables tercatat." },
+  { title: "Produksi", desc: "Batch cacah-cuci WH-SORT â†’ WH-FG dengan rendemen & consumables tercatat." },
   { title: "Gudang & kemas", desc: "Stok FG diopname lalu dikemas per lot karung." },
-  { title: "Penjualan", desc: "Surat jalan → rekonsiliasi offtaker → faktur → pembayaran (kas masuk)." },
-  { title: "Penarikan", desc: "Nasabah mencairkan saldo: diajukan → diproses → selesai (debit + bukti)." },
+  { title: "Penjualan", desc: "Surat jalan â†’ rekonsiliasi offtaker â†’ faktur â†’ pembayaran (kas masuk)." },
+  { title: "Penarikan", desc: "Nasabah mencairkan saldo: diajukan â†’ diproses â†’ selesai (debit + bukti)." },
   { title: "Keuangan & laporan", desc: "Kas operasional vs dana titipan; pengeluaran; laporan PDF/Excel; audit trail." },
 ];
 
@@ -35,14 +35,14 @@ export default async function BantuanPage({
     <div className="space-y-5">
       <PageHeader
         title="Bantuan & Glosarium"
-        description="Terjemahan istilah ERP & akunting untuk orang awam — plus alur kerja end-to-end sistem."
+        description="Terjemahan istilah ERP & akunting untuk orang awam â€” plus alur kerja end-to-end sistem."
       />
 
       <form className="flex max-w-sm gap-2">
         <input
           name="q"
           defaultValue={q ?? ""}
-          placeholder="Cari istilah… (mis. reversal, opname)"
+          placeholder="Cari istilahâ€¦ (mis. reversal, opname)"
           className="w-full rounded-xl border border-neutral-300 bg-surface px-3 py-2.5 text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 sm:text-sm"
         />
       </form>
@@ -53,7 +53,7 @@ export default async function BantuanPage({
         <ol className="grid gap-2 sm:grid-cols-2">
           {FLOW.map((f, i) => (
             <li key={f.title} className="flex gap-3 rounded-xl border border-neutral-200 p-3">
-              <span className="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-emerald-300 text-xs font-extrabold text-ink">
+              <span className="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-blue-200 text-xs font-extrabold text-ink">
                 {i + 1}
               </span>
               <div>
@@ -105,3 +105,4 @@ export default async function BantuanPage({
     </div>
   );
 }
+

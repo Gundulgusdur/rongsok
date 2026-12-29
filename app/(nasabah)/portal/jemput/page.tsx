@@ -1,4 +1,4 @@
-import { requireNasabah } from "@/lib/dal";
+﻿import { requireNasabah } from "@/lib/dal";
 import { db } from "@/prisma/db";
 import { formatKg, formatDateTimeWIB } from "@/lib/format";
 import { PageHeader, Card, Badge } from "@/components/ui";
@@ -49,3 +49,4 @@ export default async function PortalJemputPage() {
     </div>
   );
 }
+

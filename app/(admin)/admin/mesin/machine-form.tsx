@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { saveMachineAction, type FormState } from "./actions";
@@ -88,3 +88,4 @@ export function MachineForm({ values }: { values?: MachineValues }) {
     </form>
   );
 }
+

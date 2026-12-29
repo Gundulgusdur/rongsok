@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import { getParticleDpr, particleDotRadius, sampleParticleTitle } from "@/lib/particleLayout";
@@ -19,7 +19,7 @@ type P = {
 };
 
 /**
- * Tipografi partikel interaktif (canvas 2D) — port dari abel-portfolio
+ * Tipografi partikel interaktif (canvas 2D) â€” port dari abel-portfolio
  * fx/ParticleText.jsx: partikel membentuk judul, pointer mengusir &
  * memanaskan (kobalt), reduced-motion -> frame statis.
  */
@@ -286,3 +286,4 @@ export function ParticleText({ text, className = "" }: { text: string; className
     </div>
   );
 }
+

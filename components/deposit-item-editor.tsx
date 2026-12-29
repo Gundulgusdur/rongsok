@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, use } from "react";
 import { browser } from "react-dom";
@@ -27,7 +27,7 @@ const emptyRow = (catId: string): EditorRow => ({
 
 /**
  * Editor item setoran multi-baris. Merender <input type="hidden" name="payload">
- * berisi JSON { items: [...] } — dipakai form induk (diparse server action).
+ * berisi JSON { items: [...] } â€” dipakai form induk (diparse server action).
  *
  * Browser-only (use(browser())) + draft queue di localStorage (NFR offline
  * tolerance): baris yang belum tersimpan pulih saat form dibuka lagi.
@@ -62,7 +62,7 @@ export function DepositItemEditor({
           }
         }
       } catch {
-        // draft rusak — pakai default
+        // draft rusak â€” pakai default
       }
     }
     return defaultRows && defaultRows.length > 0 ? defaultRows : [emptyRow(categories[0]?.id ?? "")];
@@ -73,7 +73,7 @@ export function DepositItemEditor({
     try {
       window.localStorage.setItem(draftKey, JSON.stringify(rows));
     } catch {
-      // storage penuh / private mode — abaikan
+      // storage penuh / private mode â€” abaikan
     }
   }, [draftKey, rows]);
 
@@ -123,7 +123,7 @@ export function DepositItemEditor({
               {categories.length === 0 ? <option value="">(kategori kosong)</option> : null}
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} — {c.buyPricePerKg ? formatIDR(Number(c.buyPricePerKg)) : "Rp 0"}/kg
+                  {c.name} â€” {c.buyPricePerKg ? formatIDR(Number(c.buyPricePerKg)) : "Rp 0"}/kg
                 </option>
               ))}
             </select>
@@ -158,7 +158,7 @@ export function DepositItemEditor({
               className="h-8 w-8 rounded-lg text-neutral-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-30"
               title="Hapus baris"
             >
-              ✕
+              âœ•
             </button>
           </div>
         ))}
@@ -169,10 +169,11 @@ export function DepositItemEditor({
           + Tambah Item
         </SecondaryButton>
         <p className="text-sm">
-          Total: <strong>{formatKg(totals.weight)}</strong> ·{" "}
-          <strong className="text-emerald-700">{formatIDR(totals.amount)}</strong>
+          Total: <strong>{formatKg(totals.weight)}</strong> Â·{" "}
+          <strong className="text-blue-700">{formatIDR(totals.amount)}</strong>
         </p>
       </div>
     </div>
   );
 }
+

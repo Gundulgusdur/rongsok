@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useActionState } from "react";
 import { createShipmentAction, type FormState } from "../actions";
@@ -36,7 +36,7 @@ export function ShipmentForm({ offtakers, lots }: { offtakers: OfftakerOption[];
             onChange={(e) => setOfftakerId(e.target.value)}
             className={selectCls}
           >
-            <option value="" disabled>— pilih offtaker —</option>
+            <option value="" disabled>â€” pilih offtaker â€”</option>
             {offtakers.map((o) => (
               <option key={o.id} value={o.id}>
                 {o.name}{o.capacityKg ? ` (kapasitas ${o.capacityKg} kg)` : ""}
@@ -61,10 +61,10 @@ export function ShipmentForm({ offtakers, lots }: { offtakers: OfftakerOption[];
                   className={selectCls}
                   required
                 >
-                  <option value="">— pilih lot —</option>
+                  <option value="">â€” pilih lot â€”</option>
                   {lots.map((l) => (
                     <option key={l.id} value={l.id} disabled={l.balanceKg <= 0}>
-                      {l.label} — saldo {l.balanceKg.toFixed(2)} kg{l.balanceKg <= 0 ? " (kosong)" : ""}
+                      {l.label} â€” saldo {l.balanceKg.toFixed(2)} kg{l.balanceKg <= 0 ? " (kosong)" : ""}
                     </option>
                   ))}
                 </select>
@@ -92,7 +92,7 @@ export function ShipmentForm({ offtakers, lots }: { offtakers: OfftakerOption[];
                   disabled={rows.length === 1}
                   className="h-8 w-8 rounded-lg text-neutral-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30"
                 >
-                  ✕
+                  âœ•
                 </button>
               </div>
             );
@@ -131,7 +131,7 @@ export function ShipmentForm({ offtakers, lots }: { offtakers: OfftakerOption[];
             overCapacity ? (
               <span className="ml-2 text-red-600">melebihi kapasitas armada {capacity} kg!</span>
             ) : (
-              <span className="ml-2 text-emerald-700">(kapasitas {capacity} kg ✓)</span>
+              <span className="ml-2 text-blue-700">(kapasitas {capacity} kg âœ“)</span>
             )
           ) : null}
         </p>
@@ -149,3 +149,4 @@ export function ShipmentForm({ offtakers, lots }: { offtakers: OfftakerOption[];
     </form>
   );
 }
+
